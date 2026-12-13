@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kalkulator Panel Lantai Citicon: Hitung Kebutuhan per m²</title>
+<meta name="description" content="Hitung berapa biji panel lantai Citicon untuk lantai atau dak kamu. Masukkan ukuran ruangan, pilih panjang panel, lihat jumlah, berat, dan volumenya, lalu minta harga lewat WhatsApp.">
+<link rel="canonical" href="https://panellantaiciticon.com/kalkulator/">
+<meta name="theme-color" content="#0A0F0D">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kalkulator panel lantai Citicon">
+<meta property="og:description" content="Ukuran ruangan masuk, jumlah panel keluar. Lalu minta harga sampai lokasi.">
+<meta property="og:url" content="https://panellantaiciticon.com/kalkulator/">
+<meta property="og:image" content="https://panellantaiciticon.com/assets/images/foto/panel-terpasang-800.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/assets/favicons/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/archivo-var.v1.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://panellantaiciticon.com/kalkulator/", "url": "https://panellantaiciticon.com/kalkulator/", "name": "Kalkulator panel lantai Citicon", "inLanguage": "id-ID", "isPartOf": {"@id": "https://panellantaiciticon.com/#org"}, "about": {"@id": "https://panellantaiciticon.com/#panel-lantai"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Panel Lantai Citicon", "item": "https://panellantaiciticon.com/"}, {"@type": "ListItem", "position": 2, "name": "Kalkulator", "item": "https://panellantaiciticon.com/kalkulator/"}]}]}
+</script>
+<style>
+@font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(/assets/fonts/archivo-var.v1.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(/assets/fonts/jbmono-500.v1.woff2) format("woff2")}
+@font-face{font-family:"Archivo Fb A";src:local("Arial"),local("ArialMT"),local("Liberation Sans");size-adjust:98.28%;ascent-override:89.34%;descent-override:21.37%}
+:root{--bg:#0A0F0D;--bg2:#101714;--ink:#ECEFEA;--mute:#A6B0AA;--dim:#8A948E;--line:rgba(236,239,234,.13);--y:#3DDC84;--g2:#1E6B43;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;color-scheme:dark}
+a,button,input{touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font-family:"Archivo","Archivo Fb A",Arial,sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;overflow-x:clip}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.02em;color:var(--mute)}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px;border-radius:6px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,3vw,40px);background:linear-gradient(var(--bg) 60%,rgba(10,15,13,0))}
+.back{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 16px 0 6px;border-radius:999px;color:var(--ink);text-decoration:none;font:600 14px/1 "Archivo",sans-serif;box-shadow:inset 0 0 0 1.5px rgba(236,239,234,.22);transition:box-shadow .3s}
+.back svg{width:32px;height:32px;padding:7px;border-radius:50%;background:var(--y);fill:var(--bg)}
+.back:hover{box-shadow:inset 0 0 0 1.5px var(--y)}
+.top img{width:112px;display:block}
+.btn{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 22px 0 6px;border-radius:999px;font:650 15px/1 "Archivo",sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--y);color:var(--bg);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.btn svg{width:42px;height:42px;padding:11px;border-radius:50%;background:var(--bg);fill:var(--y);color:var(--y);flex:none;transition:transform .6s var(--ease)}
+.btn:hover{transform:translate3d(-3px,-3px,0);box-shadow:5px 5px 0 0 var(--ink)}
+.btn:hover svg{transform:rotate(-14deg)}
+.btn:active{transform:none;box-shadow:none}
+main{max-width:1240px;margin:0 auto;padding:clamp(12px,3vw,40px) clamp(16px,3vw,40px) 120px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,80px);align-items:start}
+h1{font-weight:850;font-variation-settings:"wdth" 112;font-size:clamp(40px,5.4vw,80px);line-height:.94;letter-spacing:-.035em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--y)}
+.lead{margin-top:18px;font-size:17px;line-height:1.6;color:var(--mute);max-width:42ch}
+form{margin-top:36px;display:grid;gap:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label,.lbl{display:block;font:500 12px/1 "JetBrains Mono",monospace;color:var(--mute);margin-bottom:10px}
+.inp{position:relative}
+.inp input{width:100%;height:64px;border-radius:16px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:750 26px "Archivo",sans-serif;font-variant-numeric:tabular-nums;padding:0 52px 0 18px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield;transition:border-color .3s}
+.inp input::-webkit-outer-spin-button,.inp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.inp input:focus{outline:none;border-color:var(--y)}
+.inp span{position:absolute;right:18px;top:50%;transform:translateY(-50%);font:500 14px "JetBrains Mono",monospace;color:var(--dim);pointer-events:none}
+.area{margin-top:-12px}
+.area b{color:var(--ink);font-weight:500}
+.chips{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chips button{position:relative;z-index:1;height:46px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--mute);font:500 13px "JetBrains Mono",monospace;cursor:pointer;transition:color .3s,box-shadow .3s}
+.chips button:hover{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(236,239,234,.4)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+.hint{margin-top:10px;font-size:13.5px;line-height:1.5;color:var(--dim)}
+.out{position:sticky;top:84px;background:var(--bg2);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:inset 0 0 0 1px var(--line)}
+.big{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big b{font-weight:850;font-variation-settings:"wdth" 116;font-size:clamp(84px,11vw,150px);line-height:.8;letter-spacing:-.045em;color:var(--y);font-variant-numeric:tabular-nums}
+.big span{font-size:18px;color:var(--mute)}
+.plan{margin:26px 0 8px;aspect-ratio:16/10;border-radius:16px;background:#0c1210;box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;overflow:hidden;padding:14px}
+.plan svg{width:100%;height:100%;display:block}
+.plan rect{fill:#E6E9E3;stroke:#0c1210}
+.plan .x{fill:#3DDC84}
+.cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+dl{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+dl div{padding:16px 12px 0 0}
+dt{font:500 11.5px/1.3 "JetBrains Mono",monospace;color:var(--dim)}
+dd{margin-top:6px;font-weight:750;font-size:clamp(18px,2vw,24px);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.send{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.note{font-size:13px;line-height:1.55;color:var(--dim);max-width:52ch}
+@media (max-width:900px){
+ main{grid-template-columns:1fr;padding-bottom:140px}
+ .out{position:static}
+ .top img{width:100px}
+}
+@media (max-width:380px){
+ .chips{grid-template-columns:repeat(4,1fr);gap:6px}.chips button{font-size:11.5px;height:44px}
+ .inp input{font-size:22px;height:58px}
+ dl{grid-template-columns:1fr 1fr}
+ .back{padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.85Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.71-1.32.08-.16.04-.3-.02-.42-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.68 2.56 4.06 3.6 1.5.64 2.1.7 2.86.59.46-.07 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol><symbol id="i-calc" viewBox="0 0 24 24"><path d="M19 2H5c-1.103 0-2 .897-2 2v16c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zM5 20V4h14l.001 16H5z"/><path d="M7 12h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zM7 6h10v4H7zm4 10h2v2h-2zm4-4h2v6h-2z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M21 11H6.414l5.293-5.293-1.414-1.414L2.586 12l7.707 7.707 1.414-1.414L6.414 13H21z"/></symbol></svg>
+<header class="top">
+ <a class="back" href="/"><svg aria-hidden="true"><use href="#i-back"/></svg>Kembali</a>
+ <a href="/" aria-label="Panel Lantai Citicon, halaman utama"><img src="/assets/images/citicon-logo-white.svg" alt="CITICON" width="112" height="28"></a>
+</header>
+<main>
+ <section aria-labelledby="t">
+  <h1 id="t">Hitung panel lantai <em>untuk dakmu.</em></h1>
+  <p class="lead">Masukkan ukuran ruangan dan panjang panel. Jumlah biji, berat, dan volumenya langsung keluar, siap dikirim ke admin untuk minta harga.</p>
+  <form id="f" novalidate onsubmit="return false">
+   <div class="two">
+    <div><label for="pr">Panjang ruangan</label><div class="inp"><input id="pr" type="number" inputmode="decimal" min="0" step="0.1" value="8" autocomplete="off"><span>m</span></div></div>
+    <div><label for="lr">Lebar ruangan</label><div class="inp"><input id="lr" type="number" inputmode="decimal" min="0" step="0.1" value="5" autocomplete="off"><span>m</span></div></div>
+   </div>
+   <p class="mono area" id="area" aria-live="polite">Luas lantai <b>40</b> m²</p>
+   <div role="group" aria-labelledby="lp">
+    <span class="lbl" id="lp">Panjang panel</span>
+    <div class="chips" id="chips"></div>
+    <p class="hint">Pilih panjang yang sama dengan jarak antar balok penumpu. Lebar panel selalu 60 cm, tebal 12,5 cm.</p>
+   </div>
+  </form>
+ </section>
+ <section class="out" aria-label="Hasil hitungan" aria-live="polite">
+  <div class="big"><b id="n">0</b><span>biji panel</span></div>
+  <div class="plan" aria-hidden="true"><svg id="plan" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="cap mono"><span id="pk">—</span><span id="sz">—</span></div>
+  <dl>
+   <div><dt>Berat total</dt><dd id="brt">—</dd></div>
+   <div><dt>Volume</dt><dd id="vol">—</dd></div>
+   <div><dt>Per biji</dt><dd id="per">—</dd></div>
+  </dl>
+  <div class="send">
+   <a class="btn wa" id="wa" href="https://wa.me/628113237070"><svg aria-hidden="true"><use href="#wa"/></svg>Kirim hitungan, minta harga</a>
+   <p class="note">Panel disusun melintang searah lebar ruangan. Panel hijau di denah perlu dipotong, jadi admin bisa sarankan panjang lain supaya sisa potong lebih sedikit. Hitungan akhir dicek dari gambar proyekmu.</p>
+  </div>
+ </section>
+</main>
+<script>
+(function(){
+ var WA='628113237070',LENS=[1470,1720,1970,2220,2470,2720,2970,3220],KG=[86,100.62,115.25,129.87,144.5,159.12,173.75,188.37],M3=[9.07,7.75,6.77,6.01,5.4,4.9,4.49,4.14];
+ var nf=function(n,d){return n.toLocaleString('id-ID',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})},$=function(i){return document.getElementById(i)};
+ var RM=matchMedia('(prefers-reduced-motion: reduce)').matches,cur=4,chips=$('chips'),pr=$('pr'),lr=$('lr'),plan=$('plan'),wa=$('wa');
+ LENS.forEach(function(l,i){var b=document.createElement('button');b.type='button';b.textContent=nf(l/1000,2)+' m';b.setAttribute('aria-pressed',i===cur?'true':'false');
+  b.addEventListener('click',function(){cur=i;[].forEach.call(chips.children,function(c,k){c.setAttribute('aria-pressed',k===i?'true':'false')});calc()});chips.appendChild(b)});
+ function num(el){var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>0?Math.min(v,200):0}
+ function tween(el,a,z){cancelAnimationFrame(el._r);if(RM||a===z){el.textContent=nf(z);return}var s=performance.now();(function f(t){var k=Math.min(1,(t-s)/380),e=1-Math.pow(1-k,4);el.textContent=nf(Math.round(a+(z-a)*e));if(k<1)el._r=requestAnimationFrame(f)})(s)}
+ function draw(W,D,P){
+  /* panel melintang searah lebar ruangan (bentang = panjang panel), berjajar sepanjang ruangan */
+  var cols=Math.ceil(W/.6-1e-9),rows=Math.ceil(D/P-1e-9),cap=cols*rows>600;if(!W||!D){plan.innerHTML='';plan.removeAttribute('viewBox');return}
+  var vb=[-.15,-.15,W+.3,D+.3],h='',ns='http://www.w3.org/2000/svg';
+  if(!cap){for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){var x=c*.6,y=r*P,w=Math.min(.6,W-x),hh=Math.min(P,D-y),cut=w<.599||hh<P-.001;
+   h+='<rect class="'+(cut?'x':'')+'" x="'+x.toFixed(3)+'" y="'+y.toFixed(3)+'" width="'+w.toFixed(3)+'" height="'+hh.toFixed(3)+'" stroke-width="'+(Math.max(W,D)/260).toFixed(4)+'"/>'}}
+  else h='<rect x="0" y="0" width="'+W+'" height="'+D+'" stroke-width="0"/>';
+  plan.setAttribute('viewBox',vb.join(' '));plan.innerHTML=h;
+ }
+ function calc(){
+  var W=num(pr),D=num(lr),L=W*D,P=LENS[cur]/1000,per=.6*P,n=L>0?Math.ceil(W/.6-1e-9)*Math.ceil(D/P-1e-9):0,ne=$('n');
+  $('area').innerHTML='Luas lantai <b>'+nf(L,L%1?1:0)+'</b> m²';
+  tween(ne,+(ne.dataset.v||0),n);ne.dataset.v=n;
+  $('brt').textContent=n?'± '+nf(n*KG[cur]/1000,1)+' ton':'—';
+  $('vol').textContent=n?'± '+nf(n/M3[cur],1)+' m³':'—';
+  $('per').textContent=nf(per,2)+' m²';
+  $('pk').textContent='PLC '+nf(LENS[cur],0)+' · ± '+nf(KG[cur],0)+' kg/biji';
+  $('sz').textContent=W&&D?nf(W,1)+' × '+nf(D,1)+' m':'Isi ukuran ruangan';
+  draw(W,D,P);
+  wa.dataset.msg=n?'Halo, saya mau tanya harga panel lantai Citicon. Ukuran lantai '+nf(W,1)+' × '+nf(D,1)+' m (sekitar '+nf(L,1)+' m²), panel panjang '+nf(P,2)+' m tebal 125 mm, perkiraan '+nf(n)+' biji. Lokasi proyek di …':'Halo, saya mau tanya harga panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …';
+ }
+ pr.addEventListener('input',calc);lr.addEventListener('input',calc);calc();
+ wa.addEventListener('click',function(e){e.preventDefault();var u='https://wa.me/'+WA+'?text='+encodeURIComponent(wa.dataset.msg);var w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=u;try{if(typeof gtag==='function')gtag('event','klik_wa',{sumber:'kalkulator'})}catch(x){}});
+})();
+</script>
+</body>
+</html>
