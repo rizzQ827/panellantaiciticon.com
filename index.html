@@ -81,10 +81,12 @@ h1,h2,h3{font-weight:760;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .ready .mark i{transform:none}
 .scrim{display:none}
 #tags{position:fixed;inset:0;z-index:2;pointer-events:none}
-.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font:500 12px/1.2 "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .4s,clip-path .8s var(--ease);will-change:transform}
+.tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font:500 12px/1.2 "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap;text-shadow:0 0 2px rgba(10,15,13,.95),0 0 7px rgba(10,15,13,.9),0 0 14px rgba(10,15,13,.7);opacity:0;clip-path:inset(0 100% 0 0);transition:opacity .4s,clip-path .8s var(--ease);will-change:transform}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px rgba(61,220,132,.2)}
 .tag i{display:block;width:34px;height:1px;background:rgba(236,239,234,.5)}
 .tag.on{opacity:1;clip-path:inset(-4px -4px -4px -4px)}
+.tag.l{flex-direction:row-reverse}
+.tag.l:not(.on){clip-path:inset(0 0 0 100%)}
 .tag.big{font-size:clamp(15px,1.4vw,20px);color:var(--y)}
 .tag.big::before,.tag.big i{display:none}
 
@@ -106,7 +108,7 @@ h1,h2,h3{font-weight:760;line-height:1.02;letter-spacing:-.025em;text-wrap:balan
 .bar{display:none}
 
 /* beat: panggung 3D + teks melayang */
-main{position:relative;z-index:3}
+main{position:relative;z-index:3;overflow-x:clip}
 main:focus{outline:none}
 .beat{position:relative;height:210vh}
 .beat.short{height:160vh}
@@ -247,6 +249,7 @@ main:focus{outline:none}
  .top .mono{display:none}
  .top .btn{height:44px;padding:0 16px}
  .mark{top:86px;font-size:9.4vw}
+ .copy::before{inset:-10% -16px}
  .scrim{display:block;position:fixed;left:0;right:0;bottom:0;height:62svh;z-index:2;pointer-events:none;background:linear-gradient(rgba(10,15,13,0),rgba(10,15,13,.82) 42%,rgba(10,15,13,.96))}
  .beat{height:190vh}.beat.short{height:150vh}
  .pin,.pin.r{align-items:flex-end;justify-content:flex-start;padding:0 18px 86px}
@@ -809,7 +812,8 @@ function tagAt(k,x,y,z,w,big){const el=tagEls[k];if(!el)return;let on=w>=.55;
   if(on!==tagState[k]){tagState[k]=on;el.classList.toggle('on',on)}
   if(!on)return;
   if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}
-  let sx=(Q.x*.5+.5)*vw,syy=(-Q.y*.5+.5)*vh;if(big){sx-=el._w/2;syy-=el._h+10}else syy-=6;
+  let sx=(Q.x*.5+.5)*vw,syy=(-Q.y*.5+.5)*vh;if(big){sx-=el._w/2;syy-=el._h+10}else{syy-=6;const fl=sx+el._w>vw-12;if(fl!==el._fl){el._fl=fl;el.classList.toggle('l',fl)}if(fl)sx-=el._w}
+  sx=Math.max(12,Math.min(sx,vw-el._w-12));
   el.style.transform=`translate3d(${sx.toFixed(1)}px,${syy.toFixed(1)}px,0)`}
 const LV=new THREE.Vector3();const local=(x,y,z)=>LV.set(x,y,z).applyMatrix4(hero.matrixWorld);
 
