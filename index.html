@@ -485,6 +485,14 @@ html{scroll-snap-type:y mandatory}
 }
 @media (prefers-reduced-motion:reduce){.mq-t{animation:none}.menu{transition:none}.nt-d{animation:none}}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}}
+/* ===== v11: HP lembar teks solid sampai bawah, tinggi ikut layar yang benar-benar terlihat (dvh) ===== */
+@media (max-width:900px){
+ .beat,.beat.short,.pin{min-height:100vh;min-height:100dvh}
+ #pasang{height:320vh;height:320dvh}
+ #pasang .pin{height:100vh;height:100dvh}
+ .snapm{top:calc((100% - 100dvh)*var(--i)/3)}
+ .beat:not(.hero) .copy{background:linear-gradient(180deg,rgba(7,10,9,0),#070A09 40px,#070A09)}
+}
 </style>
 </head>
 <body>
@@ -882,6 +890,20 @@ function Kit(renderer){
       for(const y of[y1,y2])bar(new THREE.Vector3(-3.0+dx,y,z+(z>0?.105:-.105)),new THREE.Vector3(3.3+dx,y,z+(z>0?.105:-.105)),rH)});
     const l=label(clay?'panel_c':'panel',clay?6.4:(o.ls||6.7),clay);l.position.set(clay?.05:(o.lx??.05),clay?1.62:(o.ly??1.95),T/2+(clay?.012:.035));if(o.lr)l.rotation.z=o.lr;g.add(l);g.userData.label=l;
     g.userData.top=top;return g}
+  /* panel terpotong sesuai sketsa: ujung dipotong bertangga (step, miring, ledge), jaring tulangan mengisi bagian yang terpotong sampai garis panel asli */
+  function panelCut(o={}){const g=new THREE.Group(),W=6,L=o.L||21,T=1.25,X=u=>-W/2+u*W,Y=d=>L-d*W/6.0;
+    /* proporsi dari sketsa (lebar 185px = 1): step 0,232 di jarak 0,79; miring sampai 0,53 di jarak 0,27 */
+    const s0=.232,s1=.53,d0=.789,d1=.27;
+    const sh=new THREE.Shape([[X(0),0],[X(1),0],[X(1),L],[X(s1),L],[X(s1),Y(d1*6)],[X(s0),Y(d0*6)],[X(0),Y(d0*6)]].map(q=>new THREE.Vector2(q[0],q[1])));
+    const e=new THREE.ExtrudeGeometry(sh,{depth:T-.06,bevelEnabled:true,bevelThickness:.03,bevelSize:.03,bevelOffset:-.03,bevelSegments:2,curveSegments:1});e.computeVertexNormals();e.translate(0,0,-T/2+.03);
+    const m=new THREE.Mesh(e,[surf(1/TILE,1/TILE),surf(1/TILE,1/TILE)]);m.castShadow=m.receiveShadow=true;g.add(m);
+    const st=steelC(),r=.05;
+    const bar=(a,b)=>{const len=a.distanceTo(b),c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,12),st);c.position.copy(a).lerp(b,.5);c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());c.castShadow=true;g.add(c)};
+    const surfD=u=>u<s0?d0:u<s1?d0-(u-s0)/(s1-s0)*(d0-d1):0,surfU=d=>d>=d1?s0+(d0-d)/(d0-d1)*(s1-s0):s1;
+    for(const z of[T*.22,-T*.22]){
+      for(const u of[.151,.341])bar(new THREE.Vector3(X(u),Y(surfD(u)*6)-.7,z),new THREE.Vector3(X(u),Y(.065*6),z));
+      for(const d of[.557,.362,.146])bar(new THREE.Vector3(X(-.01),Y(d*6),z+(z>0?.1:-.1)),new THREE.Vector3(X(surfU(d))+.5,Y(d*6),z+(z>0?.1:-.1)))}
+    const l=label('panel',o.ls||8.6);l.position.set(X(.5),L*.42,T/2+.035);l.rotation.z=-Math.PI/2;g.add(l);g.userData.label=l;g.userData.tip=new THREE.Vector3(X(.1),Y(.1*6),0);return g}
   /* panel utuh (untuk viewer produk) */
   function panelFull(L){const g=new THREE.Group(),W=6,T=1.25,cover=.28,yB=-T/2+cover,yT=T/2-cover;
     const prof=(()=>{const h=T/2,w=W/2,c=.06,d=.16,a=T*.24,b=T*.15;return[[-w+c,-h],[w-c,-h],[w,-h+c],[w,-a],[w+d,-b],[w+d,b],[w,a],[w,h-c],[w-c,h],[-w+c,h],[-w,h-c],[-w,a],[-w+d,b],[-w+d,-b],[-w,-a],[-w,-h+c]]})();
@@ -901,7 +923,7 @@ function Kit(renderer){
       mg.userData={base:T/2+y,dir};mg.position.y=mg.userData.base;return mg};
     parts.meshes=[mesh(yB,6,.04,.026,-1),mesh(yT,4,.03,.026,1)];parts.meshes.forEach(m=>g.add(m));
     g.userData.parts=parts;return g}
-  return{brick,panelPiece,panelFull,surf}
+  return{brick,panelPiece,panelCut,panelFull,surf}
 }
 function roundBox(sx,sy,sz,r,sg=[12,6,4]){const g=new THREE.BoxGeometry(sx,sy,sz,...sg),p=g.attributes.position,h=[sx/2-r,sy/2-r,sz/2-r],v=[0,0,0];
   for(let i=0;i<p.count;i++){v[0]=p.getX(i);v[1]=p.getY(i);v[2]=p.getZ(i);const c=v.map((x,j)=>Math.max(-h[j],Math.min(h[j],x))),d=v.map((x,j)=>x-c[j]),l=Math.hypot(d[0],d[1],d[2])||1;
@@ -995,12 +1017,12 @@ const plM=new THREE.MeshStandardMaterial({color:0x151d19,roughness:.9,metalness:
 const EZ=36,SL=24.7;
 /* susunan seperti foto produk: panel utuh rebah di depan, panel yang lapisan atasnya digeser (kawat terlihat) di belakang, potongan miring berdiri di atasnya */
 /* etalase produk (mengikuti foto referensi): panel utuh rebah di belakang, potongan berdiri di atasnya, panel panjang ujung terpotong (tulangan mencuat) rebah miring di depan */
-const gA=K.panelFull(SL),bW=new THREE.Group(),gB=K.panelPiece({hl:21,hr:17.2,up:1.7,ly:9.2,lr:-Math.PI/2,ls:9}),gP=K.panelPiece();show.add(gA,bW,gP);show.position.z=EZ;
+const gA=K.panelFull(SL),bW=new THREE.Group(),gB=K.panelCut({L:21}),gP=K.panelPiece();show.add(gA,bW,gP);show.position.z=EZ;
 gA.position.set(2,0,-3.6);gA.rotation.set(0,-.15,0);
-gB.rotation.x=-Math.PI/2-.066;gB.position.set(0,.65,0);bW.add(gB);bW.position.set(-2,1.25,-3.4);bW.rotation.y=2.12;
+gB.rotation.set(-Math.PI/2-.066,-.24,0);gB.position.set(0,1.3,0);bW.add(gB);bW.position.set(1,1.25,-3.2);bW.rotation.y=2.0;/* sedikit dimiringkan ke kamera supaya potongan & kawat terbaca */
 gP.scale.set(-1.25,1.25,1.25);gP.userData.label.scale.x=-1;gP.position.set(7.5,T,-4.8);gP.rotation.y=-.25;
 const anc3=(g,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);g.add(o);return o};
-const aU=anc3(gA,10.5,T+.1,1.6),aK=anc3(gB,-2.4,21.4,0),aP=anc3(gP,-1.5,7.4,0);
+const aU=anc3(gA,10.5,T+.1,1.6),aK=anc3(gB,gB.userData.tip.x,gB.userData.tip.y,.7),aP=anc3(gP,-1.5,7.4,0);
 /* --- tag yang menempel ke objek 3D --- */
 const tagEls={};document.querySelectorAll('#tags .tag').forEach(el=>tagEls[el.dataset.t]=el);
 const v3=new THREE.Vector3();
@@ -1013,12 +1035,12 @@ const SH={
  isi:    {c:[-24,18,35],  t:[0,9.6,0],   f:30,ox:.25,k:1.2,  oy:.01, p:[0,9.5,0], r:[0,.38,0],     d:[-6,-2,5]},
  ukuran: {c:[-2,62,27],   t:[-2,2,2],    f:30,ox:-.25,k:1.3, oy:0,   p:[0,4,0],   r:[0,0,0],       d:[6,-4,-6]},
  pasang: {c:[-52,H+18,64],t:[0,H+3,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
- penutup:{c:[-4,22,52],  t:[-1,2.4,EZ],f:30,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
+ penutup:{c:[4,10.5,60],  t:[-1,2.6,EZ+.5],f:24,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
 };
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[26.5,13,20],t:[2,9.4,0],k:1},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
- ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[-6,25,58],t:[-3,2.4,EZ],k:1}};
-const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:25,penutup:16};
+ ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[2.5,10.5,60],t:[-2.8,2.6,EZ+.5],k:1}};
+const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:25,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
@@ -1037,7 +1059,7 @@ const lp=(i,y)=>clamp((y+vh/2-geo[i].top)/geo[i].h);
 let pick=-1,pickT=0;window.PL_pick=i=>{pick=i;pickT=performance.now()};
 
 /* HP: jarak kamera dihitung supaya objek (bola radius MR) pas di ruang antara header dan teks, di ukuran layar apa pun */
-const fitD=(k,i,fov)=>{const RR=MR[k]*(MOBL?1:.8);const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*(MK[i]||vh*.4)/vh),b=Math.atan(tv*vw/vh*.92);return RR/Math.sin(Math.min(a,b))};
+const fitD=(k,i,fov)=>{const RR=(MOBL&&k==='penutup'?15:MR[k])*(MOBL?1:.8);const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*(MK[i]||vh*.4)/vh),b=Math.atan(tv*vw/vh*.92);return RR/Math.sin(Math.min(a,b))};
 /* desktop: objek pas di area kosong di samping kolom teks, tidak terpotong kolom */
 const fitW=(k,i,fov)=>{const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*.8),b=Math.atan(tv*(FW[i]||vw*.5)/vh*.86);return (DR[k]||MR[k])/Math.sin(Math.min(a,b))};
 const DR={banding:10,isi:12.5,ukuran:17,pasang:24};
@@ -1058,7 +1080,7 @@ function tagAt(k,x,y,z,w,big){const el=tagEls[k];if(!el)return;let on=w>=.55;
   if(!on)return;
   if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}
   const ci=Math.round(u);let lo=12,hi=vw-12;if(!MOBL&&FW[ci]&&ci>0&&ci<NK){lo=Math.max(12,FX[ci]-FW[ci]/2-80);hi=Math.min(vw-12,FX[ci]+FW[ci]/2+80)}/* desktop: label tidak masuk ke kolom teks */
-  let sx=(Q.x*.5+.5)*vw,syy=(-Q.y*.5+.5)*vh;if(big){sx-=el._w/2;syy-=el._h+10}else{syy-=6;const fl=sx+el._w>hi;if(fl!==el._fl){el._fl=fl;el.classList.toggle('l',fl)}if(fl)sx-=el._w}
+  let sx=(Q.x*.5+.5)*vw,syy=(-Q.y*.5+.5)*vh;if(big){sx-=el._w/2;syy-=el._h+10}else{syy-=6;const fl=(k==='kawat'&&sx-el._w-14>=lo)||sx+el._w>hi;if(fl!==el._fl){el._fl=fl;el.classList.toggle('l',fl)}if(fl)sx-=el._w}
   sx=Math.max(lo,Math.min(sx,hi-el._w));
   el.style.transform=`translate3d(${sx.toFixed(1)}px,${syy.toFixed(1)}px,0)`}
 const LV=new THREE.Vector3();const local=(x,y,z)=>LV.set(x,y,z).applyMatrix4(hero.matrixWorld);
@@ -1070,22 +1092,22 @@ if(R.extensions.has('KHR_parallel_shader_compile'))await R.compileAsync(S,cam);e
 {const TX=new Set();S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{for(const k of['map','normalMap','roughnessMap','alphaMap'])if(m[k])TX.add(m[k])})});for(const t of TX){R.initTexture(t);await yieldM()}}
 measure();R.render(S,cam);V.forEach((g,i)=>g.visible=i===vi);asm.visible=false;
 
-let u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,bid=0;
+let u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
 function frame(now,sy){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(introT<1)introT=Math.min(1,introT+dt/2.4);
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
-  if(RM){u=tgt;uv=0}else{const sl=(tgt>4||u>4.02)&&!(tgt<4&&u<4.5),k=sl?5:15,c=sl?4.5:7.6;/* cara pasang -> proyek: kamera bergerak lebih pelan */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
+  if(RM){u=tgt;uv=0}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
   /* urutan pasang berjalan sendiri saat bagian pasang aktif */
   {const pp=tgt>4?1:tgt===4?(window.PL_pp||0):0;/* posisi timeline 0..1 -> fase animasi pasang */
    const pw=pp<.33?mix(.05,.53,pp/.33):pp<.66?mix(.53,.82,(pp-.33)/.33):mix(.82,1,(pp-.66)/.34),tg=tgt<4?0:pw;
-   pT+=(tg-pT)*(RM?1:1-Math.exp(-dt*(tgt<4?3:tgt>4?2.2:7)));if(Math.abs(tg-pT)<.0005)pT=tg}
+   pT+=(tg-pT)*(RM?1:1-Math.exp(-dt*(tgt<4?3:tgt>4?2.2:2.6)));if(Math.abs(tg-pT)<.0005)pT=tg}
   /* ukuran: panjang berganti sendiri, atau sesuai pilihan pengunjung */
   let want=BASE;
-  if(tgt===3&&u>2.6&&u<3.2){if(pick>=0&&now-pickT<9000)want=pick;else{cycT+=dt;want=(BASE+Math.floor(cycT/1.6))%8}}else{cycT=0;if(tgt!==3)pick=-1}
+  if(tgt===3&&u>2.6&&u<3.2){if(pick>=0&&now-pickT<3500){want=pick;cyc=pick;cycT=0}else{pick=-1;cycT+=dt;if(cycT>=.9){cycT=0;cyc=(cyc+1)%8}want=cyc}}else{cycT=0;if(tgt!==3)pick=-1}/* ganti tiap 0,9 dtk; dipilih pengunjung = jeda 3,5 dtk lalu lanjut dari situ */
   if(want!==vi){const Lo=LENS[vi];setV(want);lenS=Lo/LENS[vi]}
   lenS+=(1-lenS)*(1-Math.exp(-dt*7));if(Math.abs(1-lenS)<.0005)lenS=1;
   spx+=(px-spx)*(1-Math.exp(-dt*3));spy+=(py-spy)*(1-Math.exp(-dt*3));
@@ -1137,7 +1159,7 @@ function frame(now,sy){
   {const y=P.y-T/2+.05,t=LENS[vi].toLocaleString('id-ID')+' mm';if(tagEls.len.textContent!==t){tagEls.len.textContent=t;tagEls.len._w=0}
    tagAt('len',P.x,y,P.z+4.6,wU,true);tagAt('lebar',P.x-L/2-1.6,y,P.z+3.2,wU,true)}
   tagAt('balok',BX,H-1.3,-12,W('pasang')*(pT>.12?1:0));
-  {const wp=W('penutup');if(wp>.5)show.updateMatrixWorld(true);for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,wp)}}
+  {const wp=W('penutup');if(wp>.5)show.updateMatrixWorld(true);for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp)}/* HP: cukup 2 label supaya tidak bertumpuk */}
   const t0=performance.now();R.render(S,cam);dirty=false;
   ftA=ftA*.9+(1000*dt)*.1;if(++fc%24===0){const nd=ftA>(MOB?20:18.5)?Math.max(DPRMIN,dpr-(ftA>26?.25:.12)):(ftA<15.2&&fc>240?Math.min(DPRMAX,dpr+.05):dpr);if(Math.abs(nd-dpr)>.01){dpr=nd;R.setPixelRatio(dpr);R.setSize(vw,vh,false);dirty=true}}
   if(!document.documentElement.classList.contains('gl'))document.documentElement.classList.add('gl');
