@@ -880,7 +880,7 @@ function Kit(renderer){
       const xs=[-2.78,-1.26,.42,2.38].map(x=>x+dx),yTop=hl+up+dy,y1=hl+.08+dy,y2=hl+1.0+dy;
       xs.forEach(x=>bar(new THREE.Vector3(x,.5,z),new THREE.Vector3(x,yTop,z),rV));
       for(const y of[y1,y2])bar(new THREE.Vector3(-3.0+dx,y,z+(z>0?.105:-.105)),new THREE.Vector3(3.3+dx,y,z+(z>0?.105:-.105)),rH)});
-    const l=label(clay?'panel_c':'panel',clay?6.4:6.7,clay);l.position.set(clay?.05:(o.lx??.05),clay?1.62:1.95,T/2+(clay?.012:.035));g.add(l);
+    const l=label(clay?'panel_c':'panel',clay?6.4:(o.ls||6.7),clay);l.position.set(clay?.05:(o.lx??.05),clay?1.62:(o.ly??1.95),T/2+(clay?.012:.035));if(o.lr)l.rotation.z=o.lr;g.add(l);g.userData.label=l;
     g.userData.top=top;return g}
   /* panel utuh (untuk viewer produk) */
   function panelFull(L){const g=new THREE.Group(),W=6,T=1.25,cover=.28,yB=-T/2+cover,yT=T/2-cover;
@@ -994,13 +994,13 @@ const show=new THREE.Group();S.add(show);show.visible=false;
 const plM=new THREE.MeshStandardMaterial({color:0x151d19,roughness:.9,metalness:0});
 const EZ=36,SL=24.7;
 /* susunan seperti foto produk: panel utuh rebah di depan, panel yang lapisan atasnya digeser (kawat terlihat) di belakang, potongan miring berdiri di atasnya */
-const gA=K.panelFull(SL),bW=new THREE.Group(),gB=K.panelPiece({hl:21,hr:17.2,up:1.7}),gP=K.panelPiece();show.add(gA,bW,gP);show.position.z=EZ;
-/* panel panjang ujung terpotong miring, kawat mencuat (seperti foto pabrik) */
-gB.rotation.x=-Math.PI/2;gB.position.set(0,.65,10.5);bW.add(gB);bW.position.set(4,0,-5.5);bW.rotation.y=Math.PI/2+.32;
-gA.position.set(-4,.42,5.6);gA.rotation.set(0,.28,.03);
-gP.scale.setScalar(1.25);gP.position.set(-6.5,1.3,-9.5);gP.rotation.y=-.42;
+/* etalase produk (mengikuti foto referensi): panel utuh rebah di belakang, potongan berdiri di atasnya, panel panjang ujung terpotong (tulangan mencuat) rebah miring di depan */
+const gA=K.panelFull(SL),bW=new THREE.Group(),gB=K.panelPiece({hl:21,hr:17.2,up:1.7,ly:9.2,lr:-Math.PI/2,ls:9}),gP=K.panelPiece();show.add(gA,bW,gP);show.position.z=EZ;
+gA.position.set(2,0,-3.6);gA.rotation.set(0,-.15,0);
+gB.rotation.x=-Math.PI/2-.066;gB.position.set(0,.65,0);bW.add(gB);bW.position.set(-2,1.25,-3.4);bW.rotation.y=2.12;
+gP.scale.set(-1.25,1.25,1.25);gP.userData.label.scale.x=-1;gP.position.set(7.5,T,-4.8);gP.rotation.y=-.25;
 const anc3=(g,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);g.add(o);return o};
-const aU=anc3(gA,-6,T+.2,2.4),aK=anc3(gB,2.2,19.6,0),aP=anc3(gP,-1.5,7.6,0);
+const aU=anc3(gA,10.5,T+.1,1.6),aK=anc3(gB,-2.4,21.4,0),aP=anc3(gP,-1.5,7.4,0);
 /* --- tag yang menempel ke objek 3D --- */
 const tagEls={};document.querySelectorAll('#tags .tag').forEach(el=>tagEls[el.dataset.t]=el);
 const v3=new THREE.Vector3();
@@ -1013,12 +1013,12 @@ const SH={
  isi:    {c:[-24,18,35],  t:[0,9.6,0],   f:30,ox:.25,k:1.2,  oy:.01, p:[0,9.5,0], r:[0,.38,0],     d:[-6,-2,5]},
  ukuran: {c:[-2,62,27],   t:[-2,2,2],    f:30,ox:-.25,k:1.3, oy:0,   p:[0,4,0],   r:[0,0,0],       d:[6,-4,-6]},
  pasang: {c:[-52,H+18,64],t:[0,H+3,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
- penutup:{c:[-8,30,80],  t:[2,2.5,EZ],f:30,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
+ penutup:{c:[-4,22,52],  t:[-1,2.4,EZ],f:30,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
 };
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[26.5,13,20],t:[2,9.4,0],k:1},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
- ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[-8,36,90],t:[-2.5,2.5,EZ],k:1}};
-const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:25,penutup:15};
+ ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[-6,25,58],t:[-3,2.4,EZ],k:1}};
+const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:25,penutup:16};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
