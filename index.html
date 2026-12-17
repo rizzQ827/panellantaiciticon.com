@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panel Lantai Citicon: Harga, Ukuran &amp; Kirim Jawa Timur</title>
+<meta name="claude:search" content="Demo interaktif website panel lantai Citicon dengan panel 3D yang bisa diganti tiga tema desain: Cetak Biru, Beton Sinematik, dan Lab Putih. Pengunjung menggulir cerita produk per section dan memilih tema lewat tombol di pojok. Mirip landing page produk 3D.">
 <meta name="description" content="Panel lantai Citicon pengganti dak cor, tanpa bekisting. Lebar 60 cm, panjang 1,47–3,22 m. Hitung kebutuhan per m² dan tanya harga sampai lokasi lewat WhatsApp.">
 <link rel="canonical" href="https://panellantaiciticon.com/">
-<meta name="theme-color" content="#0D2A1F">
+<meta name="theme-color" content="#F3F5F2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Panel Lantai Citicon: dak tanpa bekisting">
 <meta property="og:description" content="Panel lantai beton ringan Citicon, datang sudah jadi dari pabrik Mojokerto. Hitung kebutuhan dan tanya harga sampai lokasi.">
@@ -36,6 +37,8 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Organization", "@id": "https://panellantaiciticon.com/#org", "name": "Procon Persada", "url": "https://panellantaiciticon.com/", "logo": "https://panellantaiciticon.com/assets/images/citicon-logo.svg", "description": "Penjualan panel lantai Citicon (panel beton ringan AAC bertulang untuk dak), melayani pengiriman ke proyek di Jawa Timur.", "address": {"@type": "PostalAddress", "addressLocality": "Krian, Sidoarjo", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "areaServed": "Jawa Timur", "contactPoint": {"@type": "ContactPoint", "telephone": "+62-811-3237-070", "contactType": "sales", "availableLanguage": "Indonesian"}, "knowsAbout": ["panel lantai", "panel lantai AAC", "dak panel beton ringan", "panel lantai Citicon"], "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Panel Lantai Citicon", "brand": {"@type": "Brand", "name": "CITICON"}, "manufacturer": {"@type": "Organization", "name": "PT Citicon Nusantara Industries", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Pacet KM 3, Pungging", "addressLocality": "Mojokerto", "addressRegion": "Jawa Timur", "addressCountry": "ID"}}, "category": "Panel lantai AAC (beton ringan aerasi)", "description": "Panel lantai beton ringan AAC pengganti dak cor. Lebar 600 mm, tebal 125/150/175 mm, panjang 1.470–3.220 mm, berat jenis kering 700 kg/m³, kuat tekan 6,2 N/mm².", "width": {"@type": "QuantitativeValue", "value": 600, "unitCode": "MMT"}, "@id": "https://panellantaiciticon.com/#panel-lantai", "url": "https://panellantaiciticon.com/", "image": ["https://panellantaiciticon.com/assets/images/foto/panel-terpasang-800.webp", "https://panellantaiciticon.com/assets/images/foto/panel-stok-800.webp"]}, "areaServed": "Jawa Timur", "url": "https://panellantaiciticon.com/"}}
 </script>
+<script>(function(){window.PL_TEMA='terang';window.PL_SPLIT=true;document.documentElement.classList.add('t-f','t-r');
+window.PL_T={fog:0xF3F5F2,ground:0xdfe3df,floor:'#F7F8F6',tick:'rgba(0,0,0,0)',line:'.09,.13,.11',lw:[.0,.05],edge:[0x8E9993,.5],steel:0,exp:1.0};})();</script>
 <style>
 @font-face{font-family:"Archivo";font-style:normal;font-weight:400 900;font-stretch:100% 125%;font-display:swap;src:url(assets/fonts/archivo-var.v1.woff2) format("woff2")}
 @font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400 500;font-display:swap;src:url(assets/fonts/jbmono-500.v1.woff2) format("woff2")}
@@ -495,9 +498,9 @@ html{scroll-snap-type:y mandatory}
 }
 /* ===== v12: tema Cetak Biru (gambar kerja) ===== */
 :root{--a:#8BE3AE;--grid:rgba(242,238,227,.05);--gridB:rgba(242,238,227,.085)}
-body{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
- radial-gradient(120% 90% at 50% 38%,rgba(32,86,62,.55),rgba(13,42,31,0) 62%),
+body{background:radial-gradient(120% 90% at 50% 38%,rgba(32,86,62,.55),rgba(13,42,31,0) 62%) fixed,var(--bg)}
+/* grid kertas memudar di tengah supaya tidak bertabrakan dengan grid lantai 3D */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;-webkit-mask:radial-gradient(70% 60% at 50% 46%,transparent 35%,#000 80%);mask:radial-gradient(70% 60% at 50% 46%,transparent 35%,#000 80%);background:
  linear-gradient(var(--gridB) 1px,transparent 1px) 0 0/160px 160px,
  linear-gradient(90deg,var(--gridB) 1px,transparent 1px) 0 0/160px 160px,
  linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px,
@@ -523,7 +526,7 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .tag::before{width:9px;height:9px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--y),0 0 0 3px rgba(139,227,174,.25);animation:none}
 .tag i{width:46px;height:1px;border-radius:0;background:var(--y)}
 .tag.l i{background:var(--y)}
-.tag span{border-radius:2px;background:rgba(13,42,31,.94);box-shadow:inset 0 0 0 1px rgba(242,238,227,.55);font-size:11px;letter-spacing:.07em;text-transform:uppercase;padding:6px 10px}
+.tag span{border-radius:2px;background:rgba(13,42,31,.94);box-shadow:inset 0 0 0 1px rgba(242,238,227,.55);font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding:6px 10px}
 .tag.big{font:500 clamp(14px,1.25vw,18px)/1 "JetBrains Mono",monospace;letter-spacing:.04em;color:var(--y);background:var(--bg);padding:3px 8px}
 /* wordmark latar: tinta krem tipis */
 .mark span{color:rgba(242,238,227,.075)}
@@ -536,13 +539,13 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
  .hud .hc::before,.hud .hc::after{content:"";position:absolute;background:rgba(242,238,227,.6)}
  .hud .hc::before{left:10px;top:0;width:1px;height:22px}.hud .hc::after{top:10px;left:0;height:1px;width:22px}
  .hud .h1c{left:-11px;top:-11px}.hud .h2c{right:-11px;top:-11px}.hud .h3c{left:-11px;bottom:-11px}.hud .h4c{right:-11px;bottom:-11px}
- .hud .tb{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;border:1px solid rgba(242,238,227,.28);background:rgba(13,42,31,.86);font:500 10.5px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
+ .hud .tb{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;border:1px solid rgba(242,238,227,.28);background:rgba(13,42,31,.86);font:500 12px/1 "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
  .hud .tb span{padding:8px 12px;border-left:1px solid rgba(242,238,227,.28)}
  .hud .tb span:first-child{border-left:0}
  .hud .tb b{color:var(--y);font-weight:500}
  .hud .tb em{font-style:normal;color:var(--ink);display:inline-block}
  .hud .tb em.sw{animation:sw .5s var(--ease)}
- .hud .sc{position:absolute;right:18px;bottom:18px;display:flex;align-items:flex-end;gap:8px;font:500 10px/1 "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.06em}
+ .hud .sc{position:absolute;right:18px;bottom:18px;display:flex;align-items:flex-end;gap:8px;font:500 12px/1 "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.04em}
  .hud .sc i{display:block;width:120px;height:7px;border:1px solid rgba(242,238,227,.5);border-top:0;background:linear-gradient(90deg,rgba(242,238,227,.5) 25%,transparent 25% 50%,rgba(242,238,227,.5) 50% 75%,transparent 75%) 0 100%/100% 3px no-repeat}
  .hud .sc{transition:opacity .4s}
  body.fabon .hud .sc{opacity:0}
@@ -569,8 +572,7 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .ph{counter-reset:f}
 .ph figure{border-radius:2px;box-shadow:0 0 0 1px rgba(242,238,227,.22);counter-increment:f}
 .anim .ph:not(.in) figure{clip-path:inset(14% 10% 14% 10% round 2px)}
-.ph figcaption{border-radius:2px;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;background:rgba(13,42,31,.88);box-shadow:inset 0 0 0 1px rgba(242,238,227,.35)}
-.ph figcaption::before{content:"FOTO " counter(f,decimal-leading-zero) " · ";color:var(--a)}
+.ph figcaption{border-radius:2px;font-size:12px;background:rgba(13,42,31,.88);box-shadow:inset 0 0 0 1px rgba(242,238,227,.35)}
 .qs details[open] summary::after{color:var(--a)}
 .tl-ic{border-radius:8px}
 .tl-t li.on .tl-ic,.tl-t li.done .tl-ic{background:var(--y)}
@@ -579,6 +581,162 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 @media (prefers-reduced-motion:reduce){.hud .tb em.sw{animation:none}}
 .btn .lg{margin-left:-6px}
 
+
+/* ===== DEMO: pemilih tema ===== */
+
+/* ===== TEMA 2: Beton Sinematik ===== */
+
+/* ===== TEMA 3: Lab Putih ===== */
+
+/* ===================== FORMAL SANTAI (rombak total) ===================== */
+.t-f{--bg:#F3F5F2;--sf:#FFFFFF;--sf2:#EAEEEA;--ink:#16201B;--mute:#4D5A53;--dim:#66736C;--line:rgba(22,32,27,.12);--line2:rgba(22,32,27,.22);--br:#0D7D3E;--brh:#0A6532;--deep:#0B3D27;--hl:#0D7D3E;--y:#16201B;--a:#0D7D3E;color-scheme:light}
+.t-f body{background:var(--bg);font-variation-settings:"wdth" 100}
+.t-f body::before,.t-f body::after,.t-f .hud,.t-f .mark,.t-f .mq,.t-f .scrim{display:none!important}
+.t-f h1,.t-f h2,.t-f h3{font-weight:620;font-variation-settings:"wdth" 100;letter-spacing:-.028em;line-height:1.06}
+.t-f .h1{font-size:clamp(40px,4.4vw,62px)}
+.t-f .h2{font-size:clamp(30px,3vw,44px)}
+.t-f .p{font-size:17px;line-height:1.65;color:var(--mute)}
+.t-f .hl{color:var(--hl)}
+.t-f ::selection{background:color-mix(in srgb,var(--br) 22%,transparent);color:inherit}
+.t-f :focus-visible{outline:2px solid var(--br);outline-offset:3px}
+.t-f option{background:var(--sf);color:var(--ink)}
+/* header */
+.t-f .top{padding:14px clamp(16px,4vw,56px);gap:24px;transition:background .3s,box-shadow .3s}
+.t-f .top.s{background:color-mix(in srgb,var(--bg) 92%,transparent);box-shadow:0 1px 0 var(--line)}
+.t-f .lg-c{display:block}.t-f .lg-w{display:none}.t-fd .lg-c{display:none}.t-fd .lg-w{display:block}
+.t-f .top img{width:116px}
+.hn,.hk{display:none}
+@media (min-width:1101px){
+ .t-f .hn{display:flex;gap:clamp(18px,2vw,30px);margin-right:auto;margin-left:clamp(24px,3vw,48px)}
+ .t-f .hn a,.t-f .hk{display:block;font:500 15px/1 "Archivo",sans-serif;color:var(--mute);text-decoration:none;padding:12px 0;transition:color .2s}
+ .t-f .hn a:hover,.t-f .hk:hover{color:var(--ink)}
+ .t-f .hn a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--br)}
+}
+@media (min-width:901px){.t-f .hk{display:block;font:500 15px/1 "Archivo",sans-serif;color:var(--mute);text-decoration:none;padding:12px 4px}.t-f .rail{display:none!important}}
+/* tombol */
+.t-f .btn{height:50px;padding:0 22px;border-radius:10px;gap:10px;font:600 15px/1 "Archivo",sans-serif;transition:background .2s,box-shadow .2s,transform .2s,color .2s}
+.t-f .btn svg{width:18px;height:18px;padding:0;border-radius:0;background:none;fill:currentColor;color:currentColor;transform:none!important}
+.t-f .btn-g{background:var(--br);color:#fff;box-shadow:none}
+.t-f .btn-g:hover{background:var(--brh);color:#fff;box-shadow:none;transform:translateY(-1px)}
+.t-f .btn-g svg{background:none;fill:#fff}
+.t-f .btn-o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.t-f .btn-o:hover{background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-1px)}
+.t-f .btn:active{transform:scale(.98)}
+.t-f .top .btn{height:42px;padding:0 16px;font-size:14px}
+.t-f .fab,.t-f .fab.btn-g{border-radius:50%;background:var(--br);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.t-f .fab.btn-g svg{width:26px;height:26px;padding:0;fill:#fff;color:#fff;background:none}
+.t-f .cfab{border-radius:999px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px rgba(0,0,0,.12);font-weight:600}
+.t-f .cfab svg{fill:var(--br)}
+/* label 3D */
+.t-f .tag{color:var(--ink);text-shadow:none;gap:0}
+.t-f .tag::before{width:10px;height:10px;background:var(--br);box-shadow:0 0 0 4px color-mix(in srgb,var(--br) 22%,transparent);animation:none}
+.t-f .tag i,.t-f .tag.l i{width:40px;height:1px;background:var(--line2)}
+.t-f .tag span{border-radius:8px;background:var(--sf);color:var(--ink);box-shadow:0 1px 0 var(--line),0 8px 20px rgba(0,0,0,.08);font:500 13px/1.2 "Archivo",sans-serif;text-transform:none;letter-spacing:0;padding:7px 11px}
+.t-f .tag.big{font:600 15px/1 "Archivo",sans-serif;letter-spacing:0;color:var(--ink);background:var(--sf);border-radius:6px;padding:5px 9px;box-shadow:0 1px 0 var(--line)}
+/* hero: kiri teks, kanan panel */
+.t-f .copy::before{display:none!important}
+.t-f .copy h1,.t-f .hero .copy h1,.t-f .hero .copy p{text-shadow:none}
+@media (min-width:901px){
+ .t-f .hero .pin{justify-content:flex-start;align-items:center;text-align:left;padding:96px clamp(24px,6vw,96px) 56px}
+ .t-f .hero .copy{max-width:min(560px,44vw);align-items:flex-start}
+ .t-f .hero .h1{font-size:clamp(40px,4.4vw,62px)}
+ .t-f .hero .p{margin-inline:0;max-width:46ch;margin-top:20px}
+ .t-f .hero .cta{justify-content:flex-start;margin-top:32px;gap:12px}
+ .t-f .beat:not(.hero):not(.end) .pin{padding-left:clamp(24px,6vw,96px)}
+ .t-f .beat:not(.hero):not(.end) .pin.r{padding-right:clamp(24px,6vw,96px)}
+ .t-f .beat:not(.hero):not(.end) .copy{max-width:min(calc(47vw - 120px),500px)}
+ .t-f .beat:not(.hero):not(.end) .pin::before{background:var(--sf);box-shadow:1px 0 0 var(--line)}
+ .t-f .beat:not(.hero):not(.end) .pin.r::before{box-shadow:-1px 0 0 var(--line)}
+ .t-f .beat .pin::after{display:none!important}
+ .t-f .end .copy .p{max-width:52ch}
+}
+.t-f .fx{display:flex;flex-wrap:wrap;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);gap:0}
+.t-f .fx div{padding:0 28px 0 0;margin-right:28px;border-right:1px solid var(--line)}
+.t-f .fx div:last-child{border:0;margin:0;padding:0}
+.t-f .fx dt{font-size:13px;color:var(--dim)}
+.t-f .fx dd{margin-top:4px;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.fx{display:none}
+/* HP */
+@media (max-width:900px){
+ .t-f .fx{display:none}
+ .t-f .beat:not(.hero) .copy{background:linear-gradient(180deg,color-mix(in srgb,var(--sf) 0%,transparent),var(--sf) 36px,var(--sf));box-shadow:none}
+ .t-f .beat:not(.hero) .copy::after{display:none!important}
+ .t-f .hero .copy{text-align:left;align-items:flex-start;padding-left:20px;padding-right:20px}
+ .t-f .hero .cta{justify-content:flex-start}
+ .t-f .nt{border-radius:10px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(0,0,0,.08);font:600 13px/1 "Archivo",sans-serif}
+ .t-f .nt-b{border-radius:8px;background:var(--br)}.t-f .nt-b b{background:#fff}.t-f .nt-ic{fill:var(--br)}.t-f .nt-d{display:none}
+ .t-f .menu{background:var(--sf);color:var(--ink);border-radius:14px;box-shadow:0 1px 0 var(--line),0 24px 60px rgba(0,0,0,.18)}
+ .t-f .menu-l a,.t-f .menu-l a.ext{color:var(--ink);font-weight:600;font-variation-settings:"wdth" 100;border-color:var(--line)}
+ .t-f .menu-l a svg{fill:var(--br)}.t-f .menu-l a.on{color:var(--br)}.t-f .menu-l a.on::after{background:var(--br)}
+ .t-f .mopen .top img{filter:none}
+ .t-f .bar{background:var(--br)}
+}
+/* angka & isi */
+.t-f .wt span,.t-f .rd span,.t-f .kv span,.t-f .chips button,.t-f .note,.t-f .mono{font-family:"Archivo",sans-serif;letter-spacing:0}
+.t-f .wt span,.t-f .rd span,.t-f .kv span{font-size:14px}
+.t-f .wt b,.t-f .rd b{font-weight:640;font-variation-settings:"wdth" 100;letter-spacing:-.035em}
+.t-f .wt .c b{color:var(--dim)}
+.t-f .wt em{height:6px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.t-f .wt em::after{background:var(--br);border-radius:3px}.t-f .wt .c em::after{background:var(--dim)}
+.t-f .kv span b{font-weight:600}
+.t-f .chips button{border-radius:8px;font-size:14px;font-weight:500;color:var(--mute);border-color:var(--line)}
+.t-f .chips button:hover{color:var(--ink);border-color:var(--line2)}
+.t-f .chips .pill{background:var(--br);border-radius:8px}
+.t-f .chips button.on{color:#fff}
+.t-f .tl-bar{background:var(--line)}.t-f .tl-bar i{background:var(--br)}
+.t-f .tl-ic{border-radius:50%;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line2)}
+.t-f .tl-ic svg{fill:var(--mute)}
+.t-f .tl-t li.on .tl-ic,.t-f .tl-t li.done .tl-ic{background:var(--br);box-shadow:none}
+.t-f .tl-t li.on .tl-ic svg,.t-f .tl-t li.done .tl-ic svg{fill:#fff;transform:none}
+.t-f .tl-t b{font-weight:600}
+/* bagian padat */
+.t-f .solid{background:var(--sf);background-image:none}
+.t-f #faq{background:var(--bg)}
+.t-f .hd{display:block}
+.t-f .hd .h2{max-width:none}
+.t-f .kt{margin-top:14px;font-size:17px;line-height:1.6;color:var(--mute);max-width:62ch}
+.t-f .ph{margin-top:40px;gap:12px}
+.t-f .ph figure{border-radius:12px;box-shadow:none;background:var(--sf2)}
+.t-f .anim .ph:not(.in) figure{clip-path:inset(8% 6% 8% 6% round 12px)}
+.t-f .ph figcaption{border-radius:999px;background:var(--sf);color:var(--ink);box-shadow:none;font:500 13px/1 "Archivo",sans-serif;padding:8px 12px;left:14px;bottom:14px}
+.t-f .ph figcaption::before{content:none}
+.t-f .qs summary{font-weight:600}
+.t-f .qs summary::after{color:var(--br);font-family:"Archivo",sans-serif}
+.t-f .qs details[open] summary::after{color:var(--br)}
+.t-f .faq-h .btn{margin-top:28px}
+.t-f .foot{background:var(--deep);background-image:none;color:rgba(255,255,255,.72)}
+.t-f .foot small{color:rgba(255,255,255,.55);font-family:"Archivo",sans-serif;font-size:13px}
+.t-f .foot a:hover{color:#fff}.t-f .foot-bot{border-color:rgba(255,255,255,.14);color:rgba(255,255,255,.55)}
+
+
+/* tombol melayang: desktop cuma kalkulator, HP diperbesar */
+@media (min-width:901px){.t-f .fab{display:none!important}.t-f .cfab{right:calc(24px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 16px;font-size:15px}}
+@media (max-width:900px){
+ .t-f .fab,.t-f .fab.btn-g{width:172px;height:60px;border-radius:14px;padding:0 18px;gap:10px;justify-content:center;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+ .t-f .fab span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font:650 16px/1 "Archivo",sans-serif;color:#fff;white-space:nowrap}
+ .t-f .fab.btn-g svg{width:24px;height:24px}
+ .t-f .cfab{height:60px;right:calc(14px + 172px + 8px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));padding:0 18px 0 14px;border-radius:14px;font-size:16px}
+ .t-f .cfab svg{width:24px;height:24px}
+ .t-k .fab,.t-k .fab.btn-g,.t-k .cfab{border-radius:3px}
+ .t-s .fab,.t-s .fab.btn-g,.t-s .cfab{border-radius:999px}
+ .t-h .fab span{color:#0B3D27}
+ .t-f .foot{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+}
+@media (min-width:901px){.t-f .foot{padding-bottom:112px}}
+
+
+/* mode foto (tanpa 3D) untuk tema rapi */
+.no3d.t-f .copy{--k:1!important;max-height:none!important}
+.no3d.t-f .beat,.no3d.t-f #pasang{min-height:0!important;height:auto!important}
+.no3d.t-f .beat .pin{position:relative!important;height:auto!important;min-height:0!important;padding-top:clamp(72px,10vh,120px);padding-bottom:clamp(56px,8vh,96px)}
+.no3d.t-f .beat:not(.hero) .pin{border-top:1px solid var(--line)}
+@media (min-width:901px){
+ .no3d.t-f .hero .pin{min-height:100vh!important;min-height:100svh!important;padding-top:96px}
+ .no3d.t-f .hero .copy{position:static}
+ .no3d.t-f .hero .fb{position:absolute;right:clamp(24px,6vw,96px);top:50%;transform:translateY(-46%);width:min(42vw,600px);height:auto;margin:0;border-radius:14px}
+ .no3d.t-f .beat:not(.hero):not(.end) .pin::before{display:none}
+}
+@media (max-width:900px){.no3d.t-f .hero .fb{position:static;transform:none;width:100%;max-width:420px;margin-top:24px}.no3d.t-f .hero .pin{padding-top:96px}.no3d.t-f .hero .copy{padding-top:0}}
 </style>
 </head>
 <body>
@@ -617,9 +775,11 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <a class="skip" href="#isi-utama">Lewati ke isi halaman</a>
 <header class="top" id="top">
- <a href="#atas" aria-label="Panel Lantai Citicon, ke atas"><img src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"></a>
+ <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a>
+ <nav class="hn" aria-label="Menu utama"><a href="#banding">Keunggulan</a><a href="#isi">Isi panel</a><a href="#ukuran">Ukuran</a><a href="#pasang">Cara pasang</a><a href="#proyek">Proyek</a><a href="#faq">Tanya jawab</a></nav>
  <div class="r">
-  <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Chat admin</a>
+  <a class="hk" href="kalkulator/">Kalkulator</a>
+  <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a>
   <button class="nt" id="nt" type="button" aria-expanded="false" aria-controls="menu" tabindex="-1"><svg class="nt-ic" aria-hidden="true"><use id="ntu" href="#i-home"/></svg><span class="nt-l" id="ntl">Menu</span><span class="nt-b" aria-hidden="true"><b></b><b></b></span><span class="sr">Buka menu</span></button>
  </div>
 </header>
@@ -649,6 +809,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
     <a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya harga panel lantai Citicon sampai lokasi."><svg><use href="#wa"/></svg>Tanya harga<span class="lg"> sampai lokasi</span></a>
     <a class="btn btn-o" href="kalkulator/"><svg><use href="#i-calc"/></svg>Hitung<span class="lg"> kebutuhan</span></a>
    </div>
+   <dl class="fx"><div><dt>Lebar</dt><dd>60 cm</dd></div><div><dt>Panjang</dt><dd>1,47–3,22 m</dd></div><div><dt>Berat</dt><dd>± 98 kg/m²</dd></div></dl>
    <img class="fb" loading="lazy" src="assets/images/kenal-panel.webp" alt="Panel lantai Citicon dengan tulangan baja" width="1000" height="750"><script>if(document.documentElement.classList.contains('no3d')){var f=document.currentScript.previousElementSibling;f.loading='eager';f.fetchPriority='high'}</script>
   </div>
  </div>
@@ -709,7 +870,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="solid" id="proyek">
  <div class="mq"><p class="mq-t"><span class="sr">Kirim ke: </span><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i><span aria-hidden="true" class="mq-d"><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i></span></p></div>
  <div class="wrap">
-  <div class="hd"><h2 class="h2">Sudah terpasang di proyek Jawa Timur.</h2></div>
+  <div class="hd"><h2 class="h2">Sudah terpasang di proyek Jawa Timur.</h2><p class="kt">Kirim langsung dari pabrik ke Surabaya, Sidoarjo, Gresik, Malang, Mojokerto, Pasuruan, Jombang, dan Kediri.</p></div>
   <div class="ph">
    <figure><img src="assets/images/foto/panel-terpasang-800.webp" srcset="assets/images/foto/panel-terpasang-400.webp 400w, assets/images/foto/panel-terpasang-800.webp 800w" sizes="(max-width:900px) 100vw, 560px" width="800" height="600" loading="lazy" alt="Tukang berdiri di atas hamparan panel lantai Citicon yang sudah terpasang"><figcaption>Sudah terpasang</figcaption></figure>
    <figure><img src="assets/images/foto/panel-gresik-400.webp" srcset="assets/images/foto/panel-gresik-400.webp 400w, assets/images/foto/panel-gresik-800.webp 800w" sizes="(max-width:900px) 50vw, 340px" width="400" height="300" loading="lazy" alt="Panel lantai Citicon di atas rangka baja, proyek di Gresik"><figcaption>Gresik</figcaption></figure>
@@ -760,7 +921,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  </div>
 </footer>
 
-<aside aria-label="Aksi cepat"><a class="cfab" id="cfab" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Hitung</span></a><a class="btn btn-g fab wa" id="fab" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon." aria-label="Chat WhatsApp"><svg><use href="#wa"/></svg><span>Chat WhatsApp</span></a></aside>
+<aside aria-label="Aksi cepat"><a class="cfab" id="cfab" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg><span>Hitung</span></a><a class="btn btn-g fab wa" id="fab" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon." aria-label="Chat WhatsApp"><svg><use href="#wa"/></svg><span>Tanya harga</span></a></aside>
 
 <script>
 (function(){
@@ -993,7 +1154,7 @@ function Kit(renderer){
     const l=label('panel',o.ls||8.6);l.position.set(X(.5),L*.42,T/2+.035);l.rotation.z=-Math.PI/2;g.add(l);g.userData.label=l;g.userData.tip=new THREE.Vector3(X(.1),Y(.1*6),0);return g}
   /* panel utuh (untuk viewer produk) */
   /* garis tepi gambar kerja (tema cetak biru) */
-  const BPL=new THREE.LineBasicMaterial({color:0x1F5A41,transparent:true,opacity:.55,toneMapped:false,fog:false});
+  const BPL=new THREE.LineBasicMaterial({color:window.PL_T.edge[0],transparent:true,opacity:window.PL_T.edge[1],visible:window.PL_T.edge[1]>0,toneMapped:false,fog:false});
   function panelFull(L){const g=new THREE.Group(),W=6,T=1.25,cover=.28,yB=-T/2+cover,yT=T/2-cover;
     const prof=(()=>{const h=T/2,w=W/2,c=.06,d=.16,a=T*.24,b=T*.15;return[[-w+c,-h],[w-c,-h],[w,-h+c],[w,-a],[w+d,-b],[w+d,b],[w,a],[w,h-c],[w-c,h],[-w+c,h],[-w,h-c],[-w,a],[-w+d,b],[-w+d,-b],[-w,-a],[-w,-h+c]]})();
     const clip=(poly,y,above)=>{const out=[],ins=p=>above?p[1]>=y:p[1]<=y;for(let i=0;i<poly.length;i++){const A=poly[i],B=poly[(i+1)%poly.length],ia=ins(A),ib=ins(B);if(ia)out.push(A);if(ia!==ib){const t=(y-A[1])/(B[1]-A[1]);out.push([A[0]+(B[0]-A[0])*t,y])}}return out};
@@ -1041,12 +1202,12 @@ R.setClearColor(0x000000,0);R.toneMappingExposure=.92;
 const DPRMAX=Math.min(devicePixelRatio,LOW?1.25:(MOB?1.75:1.6)),DPRMIN=Math.min(DPRMAX,MOB?1.2:1);let dpr=Math.min(DPRMAX,MOB?1.5:1.4);R.setPixelRatio(dpr);
 if(MOB||LOW)R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;
 const S=new THREE.Scene();
-S.fog=new THREE.Fog(0x0D2A1F,170,720);
+const PT=window.PL_T;S.fog=new THREE.Fog(PT.fog,170,720);
 const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(new RoomEnvironment(R),.04).texture;
 const sun=new THREE.DirectionalLight(0xfff1de,2.7);sun.castShadow=true;sun.shadow.mapSize.set(SHM,SHM);sun.shadow.radius=5;sun.shadow.bias=-.0004;sun.shadow.normalBias=.03;
 Object.assign(sun.shadow.camera,{left:-46,right:46,top:46,bottom:-46,near:1,far:240});sun.shadow.camera.updateProjectionMatrix();S.add(sun,sun.target);
 const rim=new THREE.DirectionalLight(0xa6f0c8,1.15);rim.position.set(40,25,-50);S.add(rim);
-S.add(new THREE.HemisphereLight(0xdfe8e2,0x0d2a1f,.22));
+S.add(new THREE.HemisphereLight(0xdfe8e2,PT.ground,.22));R.toneMappingExposure=PT.exp;
 const SUNOFF=new THREE.Vector3(-34,62,30);
 await yieldM();const K=Kit(R);
 const cam=new THREE.PerspectiveCamera(30,1,.5,700);
@@ -1056,8 +1217,8 @@ const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},sm=t=>t*t*t*(t
 let GR=null;
 /* --- lantai kerja: grid gambar kerja yang memudar ke gelap --- */
 {const N=LOW?1024:2048,U=300,px=N/U,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d');
- g.fillStyle='#123528';g.fillRect(0,0,N,N);
- g.fillStyle='rgba(242,238,227,.5)';g.font=`${Math.round(px*1.5)}px "JetBrains Mono",monospace`;
+ g.fillStyle=PT.floor;g.fillRect(0,0,N,N);
+ g.fillStyle=PT.tick;g.font=`${Math.round(px*1.5)}px "JetBrains Mono",monospace`;
  for(let u=-60;u<=60;u+=10){const x=(U/2+u)*px;g.fillRect(x-1,(U/2+30)*px,2,px*1.2);if(u%20===0)g.fillText(String((u+60)*100),x+px*.5,(U/2+33)*px)}
  g.globalCompositeOperation='destination-in';const rg=g.createRadialGradient(N/2,N/2,N*.06,N/2,N/2,N*.5);rg.addColorStop(0,'rgba(0,0,0,1)');rg.addColorStop(.2,'rgba(0,0,0,.8)');rg.addColorStop(.36,'rgba(0,0,0,.28)');rg.addColorStop(.5,'rgba(0,0,0,0)');g.fillStyle=rg;g.fillRect(0,0,N,N);
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(MOB?4:8,R.capabilities.getMaxAnisotropy());
@@ -1067,7 +1228,7 @@ let GR=null;
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 varying vec2 vGP;
 float gLine(vec2 q,float w){vec2 d=fwidth(q);vec2 a=abs(fract(q-.5)-.5)/max(d,vec2(1e-4));float l=min(a.x,a.y);return (1.-smoothstep(w-.5,w+.5,l))*(1.-smoothstep(.18,.5,max(d.x,d.y)));}`).replace('#include <map_fragment>',`#include <map_fragment>
-{float mi=gLine(vGP*.5,.75),ma=gLine(vGP*.1,1.1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.95,.93,.87),max(mi*.045,ma*.1));}`)};
+{float mi=gLine(vGP*.5,.75),ma=gLine(vGP*.1,1.1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${PT.line}),max(mi*${PT.lw[0].toFixed(3)},ma*${PT.lw[1].toFixed(3)}));}`)};
  gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;gr.renderOrder=-1;S.add(gr);GR=gr}
 
 await yieldM();
@@ -1090,7 +1251,7 @@ await yieldM();
 const H=32,BX=11.75,BZ=21;
 const asm=new THREE.Group();S.add(asm);asm.visible=false;
 const stM=new THREE.MeshStandardMaterial({color:0x2c3532,metalness:.62,roughness:.42});
-const BPS=new THREE.LineBasicMaterial({color:0xF2EEE3,transparent:true,opacity:.3,toneMapped:false});
+const BPS=new THREE.LineBasicMaterial({color:0xF2EEE3,transparent:true,opacity:PT.steel,visible:PT.steel>0,toneMapped:false});
 const sh=m=>{m.castShadow=m.receiveShadow=true;m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry,30),BPS));return m};
 const wf=(len,along)=>{const g=new THREE.Group(),h=2.5,f=1.5,tf=.2,tw=.16;
   const mk=(a,b,c,y)=>{const m=sh(new THREE.Mesh(along==='z'?new THREE.BoxGeometry(a,b,c):new THREE.BoxGeometry(c,b,a),stM));m.position.y=y;g.add(m)};
@@ -1100,6 +1261,41 @@ for(const x of[-BX,BX])for(const z of[-BZ,BZ]){const c=sh(new THREE.Mesh(new THR
 for(const x of[-BX,BX]){const b=wf(BZ*2+1.8,'z');b.position.set(x,H,0);asm.add(b);beams.push(b)}
 for(const z of[-BZ,BZ]){const b=wf(BX*2-1.5,'x');b.position.set(0,H,z);asm.add(b);beams.push(b)}
 const ORDER=[0,6,1,5,2,4],others=ORDER.map(i=>{const g=K.panelFull(24.7);g.userData.parts.label.visible=false;g.userData.z=(i-3)*6;g.position.set(0,H,g.userData.z);asm.add(g);return g});
+/* --- konteks bangunan: lantai dasar, dinding bata ringan, jendela, pintu, tangga, stek kolom lantai 3, panel di palet --- */
+const bld=new THREE.Group();asm.add(bld);
+const jt=(()=>{const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.fillStyle='#E6E8E4';x.fillRect(0,0,256,128);x.strokeStyle='rgba(80,90,85,.32)';x.lineWidth=2;
+  for(let r=0;r<2;r++){const y=r*64;x.beginPath();x.moveTo(0,y+1);x.lineTo(256,y+1);x.stroke();for(let k=0;k<3;k++){const xx=((k*128)+(r?64:0))%256;x.beginPath();x.moveTo(xx,y);x.lineTo(xx,y+64);x.stroke()}}
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t})();
+const wallM=(w,h)=>{const t=jt.clone();t.needsUpdate=true;t.repeat.set(w/12,h/4);return new THREE.MeshStandardMaterial({map:t,roughness:.95,metalness:0})};
+const conM=new THREE.MeshStandardMaterial({color:0xCDD1CD,roughness:.92});
+const frM=new THREE.MeshStandardMaterial({color:0x3B4440,roughness:.5,metalness:.3});
+const glM=new THREE.MeshStandardMaterial({color:0x9DB3AA,roughness:.15,metalness:.1,transparent:true,opacity:.55});
+const box=(w,h,d,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;return o};
+const WH=H-2.5,WY=.4;
+/* pelat lantai dasar */
+bld.add(box(BX*2+12,.8,BZ*2+10,conM,2,0,0));
+/* dinding: belakang (z=-BZ) dengan 2 jendela, kanan (x=+BX) dengan pintu; dibangun dari potongan agar ada lubang */
+const wb=new THREE.Group(),wr=new THREE.Group();bld.add(wb,wr);
+const segX=(x0,x1,y0,y1)=>{const w=x1-x0,h=y1-y0;wb.add(box(w,h,1.2,wallM(w,h),(x0+x1)/2,WY+(y0+y1)/2,-BZ))};
+{const L0=-BX+.9,L1=BX-.9,w1=[-7.5,-1.5],w2=[1.5,7.5],s0=9,s1=21;
+ segX(L0,L1,0,s0);segX(L0,L1,s1,WH);segX(L0,w1[0],s0,s1);segX(w1[1],w2[0],s0,s1);segX(w2[1],L1,s0,s1);
+ for(const w of[w1,w2]){const cx=(w[0]+w[1])/2,ww=w[1]-w[0],hh=s1-s0,cy=WY+(s0+s1)/2;
+  wb.add(box(ww,hh,.25,glM,cx,cy,-BZ));wb.add(box(ww+.5,.5,1.6,frM,cx,WY+s0,-BZ+.2));for(const dx of[-ww/2,0,ww/2])wb.add(box(.35,hh,.6,frM,cx+dx,cy,-BZ))}}
+const segZ=(z0,z1,y0,y1)=>{const w=z1-z0,h=y1-y0;wr.add(box(1.2,h,w,wallM(w,h),BX,WY+(y0+y1)/2,(z0+z1)/2))};
+{const L0=-BZ+.9,L1=BZ-.9,d=[4,13],dh=21;segZ(L0,d[0],0,WH);segZ(d[1],L1,0,WH);segZ(d[0],d[1],dh,WH);
+ wr.add(box(.3,dh,d[1]-d[0],new THREE.MeshStandardMaterial({color:0x6E5A45,roughness:.7}),BX+.2,WY+dh/2,(d[0]+d[1])/2))}
+/* tangga beton di luar sisi kiri, naik dari depan ke belakang */
+const stair=new THREE.Group();bld.add(stair);
+{const n=16,rise=(H-1)/n,run=2.3,w=6,x0=-BX-2.2-w;for(let k=0;k<n;k++){const z=BZ-4-k*run;stair.add(box(w,rise*(k+1),run,conM,x0+w/2,WY+rise*(k+1)/2,z))}
+ const zt=BZ-4-n*run;stair.add(box(w+2.2,1,6,conM,x0+w/2+1.1,H-.5,zt-1.8));
+ const ln=Math.hypot(n*run,H),rl=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,ln,8),frM);rl.position.set(x0+.3,WY+H/2+4,BZ-4-n*run/2);rl.rotation.x=-Math.atan2(n*run,H);rl.castShadow=true;stair.add(rl);
+ for(let k=0;k<=n;k+=4){const z=BZ-4-k*run,y=WY+rise*k;stair.add(box(.25,4,.25,frM,x0+.3,y+2,z))}}
+/* stek kolom untuk lantai 3 */
+const stub=[];for(const x of[-BX,BX])for(const z of[-BZ,BZ]){const c=box(1.8,5,1.8,stM,x,H+2.5,z);bld.add(c);stub.push(c)}
+/* tumpukan panel di palet, siap dinaikkan */
+const pal=new THREE.Group();bld.add(pal);pal.position.set(-BX-14,0,BZ-6);pal.rotation.y=.12;
+{const woodM=new THREE.MeshStandardMaterial({color:0x8B7355,roughness:.85});pal.add(box(25,1,7,woodM,0,.9,0));
+ const pM=new THREE.MeshStandardMaterial({color:0xEDEEEA,roughness:.95});for(let k=0;k<4;k++)pal.add(box(24.7,1.25,6,pM,0,2.05+k*1.3,0))}
 
 /* --- etalase penutup: tumpukan utuh, panel dibuka (tulangan terlihat), potongan ikonik --- */
 const show=new THREE.Group();S.add(show);show.visible=false;
@@ -1124,13 +1320,13 @@ const SH={
  banding:{c:[21,11.5,13],  t:[2,8.9,0],f:26,ox:-.25,oy:0,k:1.85,   p:[0,9,0],   r:[0,0,0],       d:[3,2,-9]},
  isi:    {c:[-24,18,35],  t:[0,9.6,0],   f:30,ox:.25,k:1.2,  oy:.01, p:[0,9.5,0], r:[0,.38,0],     d:[-6,-2,5]},
  ukuran: {c:[-2,62,27],   t:[-2,2,2],    f:30,ox:-.25,k:1.3, oy:0,   p:[0,4,0],   r:[0,0,0],       d:[6,-4,-6]},
- pasang: {c:[-52,H+18,64],t:[0,H+3,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
+ pasang: {c:[-52,H+18,64],t:[-2,H-6,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
  penutup:{c:[4,10.5,60],  t:[-1,2.6,EZ+.5],f:24,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
 };
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[26.5,13,20],t:[2,9.4,0],k:1},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
  ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[2.5,10.5,60],t:[-2.8,2.6,EZ+.5],k:1}};
-const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:25,penutup:13};
+const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:33,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
@@ -1152,11 +1348,11 @@ let pick=-1,pickT=0;window.PL_pick=i=>{pick=i;pickT=performance.now()};
 const fitD=(k,i,fov)=>{const RR=(MOBL&&k==='penutup'?15:MR[k])*(MOBL?1:.8);const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*(MK[i]||vh*.4)/vh),b=Math.atan(tv*vw/vh*.92);return RR/Math.sin(Math.min(a,b))};
 /* desktop: objek pas di area kosong di samping kolom teks, tidak terpotong kolom */
 const fitW=(k,i,fov)=>{const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*.8),b=Math.atan(tv*(FW[i]||vw*.5)/vh*.86);return (DR[k]||MR[k])/Math.sin(Math.min(a,b))};
-const DR={banding:10,isi:12.5,ukuran:17,pasang:24};
+const DR={hero:11,banding:10,isi:12.5,ukuran:17,pasang:33};
 const shot=k=>{const s=SH[k],m=MOBL?MSH[k]:null,i=KEYS.indexOf(k),cc=m?m.c:s.c,tt=m?m.t:s.t;let kk=s.k||1;
  if(m||k==='penutup'){const dx=cc[0]-tt[0],dy=cc[1]-tt[1],dz=cc[2]-tt[2],dl=Math.hypot(dx,dy,dz);kk=fitD(k,i,s.f+(m?6:0))/dl}
- else if(k!=='hero'&&FW[i]){const dx=cc[0]-tt[0],dy=cc[1]-tt[1],dz=cc[2]-tt[2],dl=Math.hypot(dx,dy,dz);kk=Math.max(kk,fitW(k,i,s.f)/dl)}
- return{c:cc.map((v,j)=>tt[j]+(v-tt[j])*kk),t:m?m.t:s.t,f:s.f+(MOBL?6:0),ox:MOBL?0:((k==='hero'||k==='penutup'||!FW[i])?s.ox:(FX[i]-vw/2)/vw),oy:MOBL?(MOY[i]??.19):((k==='hero'||k==='penutup')?(MOY[i]??s.oy):s.oy),p:s.p,r:m&&m.r?m.r:s.r,d:s.d}};
+ else if((k!=='hero'||window.PL_SPLIT)&&FW[i]){const dx=cc[0]-tt[0],dy=cc[1]-tt[1],dz=cc[2]-tt[2],dl=Math.hypot(dx,dy,dz);kk=Math.max(kk,fitW(k,i,s.f)/dl)}
+ return{c:cc.map((v,j)=>tt[j]+(v-tt[j])*kk),t:m?m.t:s.t,f:s.f+(MOBL?6:0),ox:MOBL?0:(((k==='hero'&&!window.PL_SPLIT)||k==='penutup'||!FW[i])?s.ox:(FX[i]-vw/2)/vw),oy:MOBL?(MOY[i]??.19):(k==='hero'&&window.PL_SPLIT?.02:(k==='hero'||k==='penutup')?(MOY[i]??s.oy):s.oy),p:s.p,r:m&&m.r?m.r:s.r,d:s.d}};
 const C=new THREE.Vector3(),TG=new THREE.Vector3(),P=new THREE.Vector3(),Rr=new THREE.Euler(),Q=new THREE.Vector3();
 let last=performance.now(),px=0,py=0,spx=0,spy=0,stepOn=-1,lastKey='',introT=RM?1:0,ftA=16,fc=0,lastShadow='',shF=0,ambF=0;
 if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{px=e.clientX/vw-.5;py=e.clientY/vh-.5},{passive:true});
@@ -1223,7 +1419,7 @@ function frame(now,sy){
   /* pasang */
   const wAsm=clamp((u-3.12)/.88);
   asm.visible=wAsm>0&&u<4.75;hero.visible=u<4.75;
-  if(asm.visible){const g=eOut(clamp(wAsm*1.25));cols.forEach(c=>c.scale.y=Math.max(.001,g));beams.forEach(b=>b.position.y=H+(1-eOut(clamp(wAsm*1.4-.15)))*26);
+  if(asm.visible){const g=eOut(clamp(wAsm*1.25));cols.forEach(c=>c.scale.y=Math.max(.001,g));wb.scale.y=wr.scale.y=stair.scale.y=Math.max(.001,g);stub.forEach(c=>c.visible=g>.98);beams.forEach(b=>b.position.y=H+(1-eOut(clamp(wAsm*1.4-.15)))*26);
     const dropT=u>4.2?Math.max(pT,clamp((u-4)*4)):pT*clamp(wAsm*2-1);
     others.forEach((o,j)=>{const d=eOut(clamp((dropT-.1-j*.06)/.13));o.position.y=H+(1-d)*44;o.rotation.z=(1-d)*.25*(j%2?1:-1);o.visible=d>0})}
   if(u>3&&u<4){P.z+=34*Math.sin(Math.PI*clamp((fe-.12)/.8))}
@@ -1264,5 +1460,8 @@ var L={atas:'Tampak utama',banding:'Perbandingan berat',isi:'Potongan A-A',ukura
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var id=e.target.id;if(id===cur)return;cur=id;n.textContent=String(ids.indexOf(id)+1).padStart(2,'0');k.textContent=L[id];k.classList.remove('sw');void k.offsetWidth;k.classList.add('sw')})},{rootMargin:'-45% 0px -45% 0px'});
 ids.forEach(function(id){var el=document.getElementById(id);el&&io.observe(el)});
 var f=document.getElementById('fab');if(f&&'MutationObserver' in window)new MutationObserver(function(){document.body.classList.toggle('fabon',f.classList.contains('show'))}).observe(f,{attributes:true,attributeFilter:['class']});})();</script>
+
+
+
 </body>
 </html>
