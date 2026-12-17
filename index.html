@@ -737,6 +737,94 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
  .no3d.t-f .beat:not(.hero):not(.end) .pin::before{display:none}
 }
 @media (max-width:900px){.no3d.t-f .hero .fb{position:static;transform:none;width:100%;max-width:420px;margin-top:24px}.no3d.t-f .hero .pin{padding-top:96px}.no3d.t-f .hero .copy{padding-top:0}}
+
+/* ===== v14: revisi tema Rapi ===== */
+.t-f .lg-a{display:flex;align-items:center;flex:none}
+.t-f .lg-a img{transform-origin:left center;transition:transform .7s var(--ease)}
+.hsec{display:none}
+/* hover & aktif menu desktop */
+.t-f .hn a{position:relative}
+.t-f .hn a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--br);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.t-f .hn a:hover::after{transform:scaleX(1);transform-origin:left}
+.t-f .hn a.on{color:var(--ink);box-shadow:none}
+.t-f .hn a.on::after{transform:scaleX(1)}
+.t-f .hn a.on::before{content:"";position:absolute;left:50%;top:-2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--br)}
+@media (min-width:901px){.t-f .hk{display:inline-flex!important;align-items:center;gap:8px;height:42px;padding:0 14px!important;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line2);color:var(--ink)!important;font-weight:600!important;transition:box-shadow .2s,background .2s,opacity .35s,transform .5s var(--ease)!important}
+.t-f .hk svg{width:18px;height:18px;fill:var(--br)}
+.t-f .hk:hover{box-shadow:inset 0 0 0 1px var(--ink);background:var(--sf)}}
+@media (max-width:900px){.t-f .hk{display:none!important}}
+@media (min-width:901px){
+ .t-f .top:not(.past) .lg-a img{transform:scale(1.42)}
+ .t-f .top .hb{display:inline-flex}
+ .t-f .top .hk,.t-f .top .hb{transition:opacity .35s,transform .5s var(--ease),visibility 0s .5s}
+ .t-f .top:not(.past) .r{position:absolute;right:clamp(16px,4vw,56px)}
+ .t-f .top:not(.past) .hk,.t-f .top:not(.past) .hb{opacity:0;transform:translate3d(0,-10px,0);visibility:hidden;pointer-events:none}
+ .t-f .top.past .hk,.t-f .top.past .hb{opacity:1;transform:none;visibility:visible;transition-delay:.1s,.1s,0s}
+ .t-f .cfab{display:none!important}
+}
+@media (min-width:1101px){
+ .t-f .top:not(.past) .hn{margin-left:auto;margin-right:0}
+ .t-f .top.past .hn{margin-left:clamp(28px,3vw,52px);margin-right:auto}
+}
+@media (min-width:901px) and (max-width:1100px){.t-f .top:not(.past) .r{position:static}}
+/* kolom teks desktop: putih, memudar di atas & bawah (cara pasang tetap padat karena menyambung ke proyek) */
+@media (min-width:901px){
+ .t-f .beat:not(.hero):not(.end) .pin::before{background:linear-gradient(180deg,rgba(255,255,255,0),#fff 22%,#fff 78%,rgba(255,255,255,0));box-shadow:none!important}
+ .t-f #pasang .pin::before{background:#fff!important}
+}
+/* scroll hint cara pasang */
+.sh-hint{display:flex;align-items:center;gap:12px;margin-top:26px;font-size:14px;line-height:1.4;color:var(--mute);transition:opacity .4s}
+.sh-hint.done{opacity:0}
+.sh-m{position:relative;flex:none;width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--br)}
+.sh-m i{position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--br);animation:shm 1.6s var(--ease) infinite}
+@keyframes shm{0%{transform:translateY(0);opacity:1}70%{transform:translateY(11px);opacity:0}100%{transform:translateY(0);opacity:0}}
+/* FAQ & footer */
+.t-f .foot{border-radius:28px 28px 0 0;margin-top:-28px;position:relative;z-index:5}
+.t-f #faq{padding-bottom:calc(clamp(64px,9vh,112px) + 28px)}
+/* HP */
+@media (max-width:900px){
+ .sh-m{width:20px;height:30px}
+ .sh-hint span:last-child::after{content:" (bukan geser ke samping)"}
+ /* header hero: tanpa CTA, logo besar */
+ .t-f .top .hb{display:none!important}
+ .t-f .top:not(.past) .lg-a img{transform:scale(1.38)}
+ .t-f .top{transition:background .3s,box-shadow .3s}
+ .t-f .top.past{background:rgba(255,255,255,.96);box-shadow:0 1px 0 var(--line)}
+ .t-f .hsec{display:block;margin-left:12px;padding-left:12px;border-left:1px solid var(--line2);font:600 14px/1 "Archivo",sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw;opacity:0;transition:opacity .3s}
+ .t-f .top.past .hsec{opacity:1}
+ .t-f .hsec.sw{animation:sw .5s var(--ease)}
+ .t-f .top .lg-a{margin-right:auto}
+ /* navbar HP baru: dok bawah = Menu | Hitung | Tanya harga */
+ .t-f .nt{position:fixed;right:auto;left:calc(14px + env(safe-area-inset-left));top:auto;bottom:calc(14px + env(safe-area-inset-bottom));width:60px;height:60px;padding:0;gap:0;justify-content:center;flex-direction:column;border-radius:14px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line),0 10px 24px rgba(0,0,0,.12);transform:translate3d(0,120px,0)!important;transition:transform .6s var(--ease),opacity .3s,visibility 0s .6s;z-index:31}
+ .t-f .top.past .nt{transform:none!important;transition:transform .6s var(--ease),opacity .3s,visibility 0s}
+ .t-f .nt-ic,.t-f .nt-l{display:none}
+ .t-f .nt-b{width:auto;height:auto;background:none;gap:5px;display:grid}
+ .t-f .nt-b b{width:22px;height:2px;background:var(--ink)}
+ .t-f .nt::after{content:"Menu";font:600 11px/1 "Archivo",sans-serif;color:var(--mute);margin-top:7px}
+ .t-f.mopen .nt{background:var(--ink)}
+ .t-f.mopen .nt-b b{background:#fff}.t-f.mopen .nt::after{content:"Tutup";color:rgba(255,255,255,.8)}
+ .t-f.mopen .nt-b b:first-child{transform:translate3d(0,3.5px,0) rotate(45deg)}
+ .t-f.mopen .nt-b b:last-child{transform:translate3d(0,-3.5px,0) rotate(-45deg)}
+ .t-f .fab,.t-f .fab.btn-g{width:150px;padding:0 12px;gap:8px}
+ .t-f .cfab{right:calc(14px + 150px + 8px + env(safe-area-inset-right))}
+ /* menu jadi lembar dari bawah */
+ .t-f .menu{inset:auto calc(12px + env(safe-area-inset-right)) calc(86px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));top:auto;width:auto;max-height:calc(100svh - 170px);padding:8px;border-radius:20px;background:var(--sf);box-shadow:0 1px 0 var(--line),0 -10px 60px rgba(0,0,0,.18);clip-path:inset(100% 0 0 0 round 20px);transition:clip-path .55s var(--ease)}
+ .t-f .menu.on{clip-path:inset(0 0 0 0 round 20px)}
+ .t-f .menu-l a{align-items:center;gap:14px;font:600 17px/1.2 "Archivo",sans-serif;padding:14px 14px;border:0;border-radius:12px;transform:translate3d(0,14px,0);transition:opacity .35s,transform .5s var(--ease),background .2s,color .2s}
+ .t-f .menu.on .menu-l a{transform:none;transition-delay:calc(.05s + var(--i)*35ms),calc(.05s + var(--i)*35ms),0s,0s}
+ .t-f .menu-l a svg{width:22px;height:22px;fill:var(--mute)}
+ .t-f .menu-l a:active{background:var(--sf2);transform:scale(.98)}
+ .t-f .menu-l a.on{background:color-mix(in srgb,var(--br) 10%,transparent);color:var(--br)}
+ .t-f .menu-l a.on svg{fill:var(--br)}
+ .t-f .menu-l a.on::after{width:8px;height:8px}
+ .t-f .menu-l a.ext{margin-top:6px;box-shadow:inset 0 1px 0 var(--line);border-radius:0 0 12px 12px}
+ .t-f.mopen .top{background:rgba(255,255,255,.96)}
+ /* ruang lembar teks */
+ .t-f .beat:not(.hero) .copy{padding-top:44px;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .t-f .hero .copy{padding-bottom:28px}
+}
+@media (max-width:370px){.t-f .fab,.t-f .fab.btn-g{width:132px}.t-f .fab span{font-size:15px}.t-f .cfab{right:calc(14px + 132px + 8px)}.t-f .hsec{max-width:34vw}}
+@media (prefers-reduced-motion:reduce){.sh-m i{animation:none}}
 </style>
 </head>
 <body>
@@ -775,10 +863,10 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <a class="skip" href="#isi-utama">Lewati ke isi halaman</a>
 <header class="top" id="top">
- <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a>
+ <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a><span class="hsec" id="hsec" aria-hidden="true"></span>
  <nav class="hn" aria-label="Menu utama"><a href="#banding">Keunggulan</a><a href="#isi">Isi panel</a><a href="#ukuran">Ukuran</a><a href="#pasang">Cara pasang</a><a href="#proyek">Proyek</a><a href="#faq">Tanya jawab</a></nav>
  <div class="r">
-  <a class="hk" href="kalkulator/">Kalkulator</a>
+  <a class="hk" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg>Hitung kebutuhan</a>
   <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a>
   <button class="nt" id="nt" type="button" aria-expanded="false" aria-controls="menu" tabindex="-1"><svg class="nt-ic" aria-hidden="true"><use id="ntu" href="#i-home"/></svg><span class="nt-l" id="ntl">Menu</span><span class="nt-b" aria-hidden="true"><b></b><b></b></span><span class="sr">Buka menu</span></button>
  </div>
@@ -863,6 +951,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
      <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t4"/></svg></span><b>Siap finishing</b><p>Permukaan diratakan, lanjut pasang keramik atau lantai pilihanmu.</p></li>
     </ol>
    </div>
+   <p class="sh-hint" id="shh"><span class="sh-m" aria-hidden="true"><i></i></span><span>Scroll ke bawah untuk lanjut ke langkah berikutnya</span></p>
   </div>
  </div>
 </section>
@@ -896,14 +985,14 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   <div class="faq">
    <div class="faq-h"><h2 class="h2">Yang sering ditanyakan.</h2><p class="p">Belum terjawab? Tanya langsung, admin balas di jam kerja.</p><a class="btn btn-o wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya admin</a></div>
    <div class="qs">
-    <details open><summary>Berapa harga panel lantai Citicon per m²?</summary><p>Harga kami harga sampai lokasi, jadi tergantung kota tujuan, panjang dan tebal panel, serta jumlah pesanan, dan mengikuti harga pabrik. Satu biji panel menutup 0,6 m x panjangnya (misalnya 1,48 m² untuk panjang 2,47 m). Kirim luas lantai dan lokasi lewat WhatsApp 0811-3237-070, admin kirim harga per m² dan totalnya.</p></details>
-    <details><summary>Berapa harga panel lantai per biji?</summary><p>Harga per biji tergantung panjang panelnya, dari 1,47 m sampai 3,22 m, dan lokasi pengiriman. Untuk tebal 125 mm beratnya sekitar 86 kg (1,47 m) sampai 188 kg (3,22 m) per biji. Tanyakan lewat WhatsApp untuk harga sampai lokasi.</p></details>
-    <details><summary>Ukuran panel lantai Citicon berapa?</summary><p>Lebar 600 mm, tebal 125, 150, atau 175 mm, dan panjang 1.470, 1.720, 1.970, 2.220, 2.470, 2.720, 2.970, atau 3.220 mm. Pilih panjang yang sesuai jarak antar balok.</p></details>
-    <details><summary>1 kubik panel lantai jadi berapa meter persegi?</summary><p>Untuk tebal 125 mm, 1 m³ panel menjadi sekitar 8 m² lantai, sesuai data pabrik.</p></details>
-    <details><summary>Lebih hemat mana, panel lantai atau cor dak?</summary><p>Tergantung bentang dan kondisi proyek. Panel tidak butuh bekisting, perancah, dan waktu tunggu beton kering, jadi biaya itu hilang dari hitungan. Kirim ukuran lantaimu, admin bantu hitung perbandingannya.</p></details>
-    <details><summary>Apakah panel lantai masih perlu dicor?</summary><p>Pelatnya tidak perlu dicor. Celah antar panel diisi mortar grouting dan permukaannya diratakan, lalu bisa langsung dilanjut finishing seperti keramik.</p></details>
-    <details><summary>Panel lantai Citicon bisa dipasang di balok baja?</summary><p>Bisa, di balok baja (WF) maupun balok beton. Detail tumpuan dan besi pengikatnya mengikuti gambar kerja pabrik, admin bisa kirimkan.</p></details>
-    <details><summary>Pabrik panel lantai Citicon di mana?</summary><p>Diproduksi PT Citicon Nusantara Industries di Jl. Raya Pacet KM 3, Pungging, Mojokerto, Jawa Timur. Kami di Krian, Sidoarjo, membantu hitung kebutuhan, kirim harga, dan atur pengiriman ke proyekmu.</p></details>
+    <details name="faq" open><summary>Berapa harga panel lantai Citicon per m²?</summary><p>Harga kami harga sampai lokasi, jadi tergantung kota tujuan, panjang dan tebal panel, serta jumlah pesanan, dan mengikuti harga pabrik. Satu biji panel menutup 0,6 m x panjangnya (misalnya 1,48 m² untuk panjang 2,47 m). Kirim luas lantai dan lokasi lewat WhatsApp 0811-3237-070, admin kirim harga per m² dan totalnya.</p></details>
+    <details name="faq"><summary>Berapa harga panel lantai per biji?</summary><p>Harga per biji tergantung panjang panelnya, dari 1,47 m sampai 3,22 m, dan lokasi pengiriman. Untuk tebal 125 mm beratnya sekitar 86 kg (1,47 m) sampai 188 kg (3,22 m) per biji. Tanyakan lewat WhatsApp untuk harga sampai lokasi.</p></details>
+    <details name="faq"><summary>Ukuran panel lantai Citicon berapa?</summary><p>Lebar 600 mm, tebal 125, 150, atau 175 mm, dan panjang 1.470, 1.720, 1.970, 2.220, 2.470, 2.720, 2.970, atau 3.220 mm. Pilih panjang yang sesuai jarak antar balok.</p></details>
+    <details name="faq"><summary>1 kubik panel lantai jadi berapa meter persegi?</summary><p>Untuk tebal 125 mm, 1 m³ panel menjadi sekitar 8 m² lantai, sesuai data pabrik.</p></details>
+    <details name="faq"><summary>Lebih hemat mana, panel lantai atau cor dak?</summary><p>Tergantung bentang dan kondisi proyek. Panel tidak butuh bekisting, perancah, dan waktu tunggu beton kering, jadi biaya itu hilang dari hitungan. Kirim ukuran lantaimu, admin bantu hitung perbandingannya.</p></details>
+    <details name="faq"><summary>Apakah panel lantai masih perlu dicor?</summary><p>Pelatnya tidak perlu dicor. Celah antar panel diisi mortar grouting dan permukaannya diratakan, lalu bisa langsung dilanjut finishing seperti keramik.</p></details>
+    <details name="faq"><summary>Panel lantai Citicon bisa dipasang di balok baja?</summary><p>Bisa, di balok baja (WF) maupun balok beton. Detail tumpuan dan besi pengikatnya mengikuti gambar kerja pabrik, admin bisa kirimkan.</p></details>
+    <details name="faq"><summary>Pabrik panel lantai Citicon di mana?</summary><p>Diproduksi PT Citicon Nusantara Industries di Jl. Raya Pacet KM 3, Pungging, Mojokerto, Jawa Timur. Kami di Krian, Sidoarjo, membantu hitung kebutuhan, kirim harga, dan atur pengiriman ke proyekmu.</p></details>
    </div>
   </div>
  </div>
@@ -968,7 +1057,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var mkn=0;[].forEach.call(document.querySelectorAll('.mark span'),function(mk){mk.innerHTML=mk.textContent.split('').map(function(c){var k=mkn++;return c===' '?' ':'<i style="--i:'+k+'">'+c+'</i>'}).join('')});
  requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('ready')})});
  var top=document.getElementById('top'),rail=document.getElementById('rail'),fab=document.getElementById('fab'),bar=document.getElementById('bar'),mark=document.querySelectorAll('.mark');
- var links=[].slice.call(rail.querySelectorAll('a')),ids=links.map(function(a){return a.getAttribute('href').slice(1)});
+ var links=[].slice.call(rail.querySelectorAll('a')),ids=links.map(function(a){return a.getAttribute('href').slice(1)});links=links.concat([].slice.call(document.querySelectorAll('.hn a')));
  var tlEl=document.getElementById('pasang'),tlT=document.getElementById('tlt'),tlB=document.getElementById('tlb'),tlI=[].slice.call(document.querySelectorAll('[data-tl]')),tlOn=-1,tlP=-1;
  var beats=[].slice.call(document.querySelectorAll('.beat')),copies=beats.map(function(b){return b.querySelector('.copy')}),G=[],SEC=[],TLW=0,PR=null,VH=1,DH=1;
  function meas(){var y=PL_sy();VH=innerHeight;DH=de.scrollHeight-VH;G=beats.map(function(b){var r=b.getBoundingClientRect();return{t:r.top+y,h:b.offsetHeight}});
@@ -982,14 +1071,15 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   if(o){menu.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('on');mls[0].focus({preventScroll:true})})})}else{menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},RMm?0:700);nt.focus({preventScroll:true})}}
  nt.addEventListener('click',function(){mset(menu.hidden||!menu.classList.contains('on'))});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)mset(false)});
+ [].forEach.call(document.querySelectorAll('.qs details'),function(d,_,all){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('.qs details'),function(o){if(o!==d&&o.open)o.open=false})})});
  mls.forEach(function(a){a.addEventListener('click',function(){de.classList.remove('lock');if(lenis)lenis.start();menu.classList.remove('on');menu.hidden=true;de.classList.remove('mopen');nt.setAttribute('aria-expanded','false')},true)});
  function ui(y){
   if(tlEl){var pg=G[4]||{t:tlEl.offsetTop,h:tlEl.offsetHeight},pp=Math.min(1,Math.max(0,(y-pg.t)/Math.max(1,pg.h-VH)));window.PL_pp=pp;
-   if(Math.abs(pp-tlP)>.0005){tlP=pp;tlB.style.transform='scaleX('+pp.toFixed(4)+')';
+   if(Math.abs(pp-tlP)>.0005){tlP=pp;tlB.style.transform='scaleX('+pp.toFixed(4)+')';var shh=document.getElementById('shh');if(shh)shh.classList.toggle('done',pp>.97);
     var on=Math.round(pp*(tlI.length-1));if(on!==tlOn){tlOn=on;var sw=tlI.length>1?tlI[1].offsetLeft-tlI[0].offsetLeft:0;tlT.style.transform='translate3d('+(-on*sw)+'px,0,0)';tlI.forEach(function(li,k){li.classList.toggle('on',k===on);li.classList.toggle('done',k<on)})}}}
   var s=y>40;if(prev.s!==s){prev.s=s;top.classList.toggle('s',s)}
-  var pa=y>VH*.8;if(prev.pa!==pa){prev.pa=pa;top.classList.toggle('past',pa);nt.tabIndex=pa?0:-1;if(!pa&&!menu.hidden)mset(false)}
-  var ma='';MS.forEach(function(t,k){if(t-y<VH*.5)ma=mids[k]});if(prev.ma!==ma){prev.ma=ma;var lab='Menu',ic='home';mls.forEach(function(l){var on=l.getAttribute('href')==='#'+ma;l.classList.toggle('on',on);if(on){lab=l.lastChild.textContent;ic=l.dataset.ic||ic}});document.getElementById('ntu').setAttribute('href','#i-'+ic);if(ntl.textContent!==lab){ntl.textContent=lab;ntl.classList.remove('sw');void ntl.offsetWidth;ntl.classList.add('sw')}}
+  var pa=y>VH*.8;if(prev.pa!==pa){prev.pa=pa;var hnv=top.querySelector('.hn'),bx0=hnv&&hnv.offsetParent?hnv.getBoundingClientRect().left:null;top.classList.toggle('past',pa);if(bx0!==null&&!RMm){var bx1=hnv.getBoundingClientRect().left;hnv.style.transition='none';hnv.style.transform='translate3d('+(bx0-bx1)+'px,0,0)';void hnv.offsetWidth;hnv.style.transition='transform .8s cubic-bezier(.16,1,.3,1)';hnv.style.transform=''}nt.tabIndex=pa?0:-1;if(!pa&&!menu.hidden)mset(false)}
+  var ma='';MS.forEach(function(t,k){if(t-y<VH*.5)ma=mids[k]});if(prev.ma!==ma){prev.ma=ma;var lab='Menu',ic='home';mls.forEach(function(l){var on=l.getAttribute('href')==='#'+ma;l.classList.toggle('on',on);if(on){lab=l.lastChild.textContent;ic=l.dataset.ic||ic}});document.getElementById('ntu').setAttribute('href','#i-'+ic);var hs=document.getElementById('hsec');if(hs&&hs.textContent!==(ma?lab:'')){hs.textContent=ma?lab:'';hs.classList.remove('sw');void hs.offsetWidth;hs.classList.add('sw')}if(ntl.textContent!==lab){ntl.textContent=lab;ntl.classList.remove('sw');void ntl.offsetWidth;ntl.classList.add('sw')}}
   var f=y>VH*.8;if(prev.f!==f){prev.f=f;fab.classList.toggle('show',f);document.getElementById('cfab').classList.toggle('show',f)}
   var bs='scaleX('+(DH>0?Math.min(1,y/DH):0).toFixed(4)+')';if(prev.bs!==bs){prev.bs=bs;bar.style.transform=bs}
   var act='';SEC.forEach(function(t,k){if(t-y<VH*.5)act=ids[k]});
@@ -1317,16 +1407,16 @@ const v3=new THREE.Vector3();
 const HY=H+T/2;
 const SH={
  hero:   {c:[12,24,52],   t:[0,8.6,0],   f:30,ox:0,oy:.2,  p:[0,9.6,0], r:[.18,1.0,-.12], d:[-8,3,4]},
- banding:{c:[21,11.5,13],  t:[2,8.9,0],f:26,ox:-.25,oy:0,k:1.85,   p:[0,9,0],   r:[0,0,0],       d:[3,2,-9]},
+ banding:{c:[-10,12.5,24],  t:[0,9.8,0],f:28,ox:-.25,oy:0,k:1.6,   p:[0,10.6,0],   r:[.38,.72,-.22],       d:[4,1,-6]},
  isi:    {c:[-24,18,35],  t:[0,9.6,0],   f:30,ox:.25,k:1.2,  oy:.01, p:[0,9.5,0], r:[0,.38,0],     d:[-6,-2,5]},
  ukuran: {c:[-2,62,27],   t:[-2,2,2],    f:30,ox:-.25,k:1.3, oy:0,   p:[0,4,0],   r:[0,0,0],       d:[6,-4,-6]},
  pasang: {c:[-52,H+18,64],t:[-2,H-6,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
  penutup:{c:[4,10.5,60],  t:[-1,2.6,EZ+.5],f:24,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
 };
 const MSH={/* HP: objek di separuh atas layar */
- hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[26.5,13,20],t:[2,9.4,0],k:1},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
- ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.55},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[2.5,10.5,60],t:[-2.8,2.6,EZ+.5],k:1}};
-const MR={hero:12.5,banding:10.5,isi:12,ukuran:16,pasang:33,penutup:13};
+ hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[-11,13,28],t:[0,10.2,0],k:1,r:[.38,.72,-.22]},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
+ ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[2.5,10.5,60],t:[-2.8,2.6,EZ+.5],k:1}};
+const MR={hero:12.5,banding:10.5,isi:12,ukuran:20,pasang:33,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
@@ -1381,7 +1471,7 @@ measure();R.render(S,cam);V.forEach((g,i)=>g.visible=i===vi);asm.visible=false;
 let u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
 function frame(now,sy){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(introT<1)introT=Math.min(1,introT+dt/2.4);
+  if(introT<1)introT=Math.min(1,introT+dt/3.2);
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
@@ -1415,22 +1505,29 @@ function frame(now,sy){
   Rr.set(mix(A.r[0],B.r[0],fe),mix(A.r[1],B.r[1],fe),mix(A.r[2],B.r[2],fe));
   P.y+=Math.sin(tt*1.05)*.3*idle;Rr.y+=Math.sin(tt*.45)*.05*idle+(i0<3?Math.sin(fe*Math.PI)*.35:0);Rr.z+=Math.sin(tt*.8)*.014*idle;
   /* intro: panel datang dari tiga lapis yang menyatu */
-  const it=eOut(introT);P.y+=(1-it)*-3;Rr.y+=(1-it)*-1.2;
+  const it=eOut(introT);P.y+=(1-it)*-3;Rr.y+=(1-it)*-1.6;Rr.x+=(1-it)*(1-it)*.5;
+  {const wb=W('banding');P.y+=Math.sin(tt*1.3)*.55*wb;Rr.z+=Math.sin(tt*.9)*.03*wb;Rr.x+=Math.sin(tt*1.1)*.025*wb}/* lebih ringan: panel melayang pelan */
+  if(introT<1){const r=1-it;TG.y+=0;C.x=TG.x+(C.x-TG.x)*(1+r*.45);C.y=TG.y+(C.y-TG.y)*(1+r*.45);C.z=TG.z+(C.z-TG.z)*(1+r*.45)}
   /* pasang */
   const wAsm=clamp((u-3.12)/.88);
-  asm.visible=wAsm>0&&u<4.75;hero.visible=u<4.75;
+  const away=sm(clamp((u-4.15)/.7));asm.visible=wAsm>0&&away<.999;hero.visible=away<.999;asm.position.set(-away*90,0,-away*600);
   if(asm.visible){const g=eOut(clamp(wAsm*1.25));cols.forEach(c=>c.scale.y=Math.max(.001,g));wb.scale.y=wr.scale.y=stair.scale.y=Math.max(.001,g);stub.forEach(c=>c.visible=g>.98);beams.forEach(b=>b.position.y=H+(1-eOut(clamp(wAsm*1.4-.15)))*26);
     const dropT=u>4.2?Math.max(pT,clamp((u-4)*4)):pT*clamp(wAsm*2-1);
     others.forEach((o,j)=>{const d=eOut(clamp((dropT-.1-j*.06)/.13));o.position.y=H+(1-d)*44;o.rotation.z=(1-d)*.25*(j%2?1:-1);o.visible=d>0})}
   if(u>3&&u<4){P.z+=34*Math.sin(Math.PI*clamp((fe-.12)/.8))}
   if(u>3&&u<=4.0001){const land=sm(clamp((pT-.58)/.24));P.y=mix(P.y,HY,u>=3.98?land:0)}
   if(u>4)P.y=mix(mix(H+17,HY,sm(clamp((pT-.58)/.24))),HY,clamp((u-4)*3));
+  if(away>0){P.x-=away*90;P.z-=away*600}
     show.visible=u>4.2;
   if(GR)GR.material.opacity=.3+.7*sm(clamp(u*1.4));
   hero.position.copy(P);hero.rotation.copy(Rr);hero.scale.x=lenS;
   const wU=W('ukuran');
   const L=LENS[vi]/100*lenS;
-  const ex=1.7*ss(0,1,W('isi'))+Math.pow(1-it,1.4)*5.5;explode(V[vi],ex);
+  const ex=1.7*ss(0,1,W('isi'))+Math.pow(1-it,1.4)*3;explode(V[vi],ex);
+  if(introT<1||!V[vi].userData.introDone){const Pp=V[vi].userData.parts,all=[Pp.slices[0],Pp.meshes[0],Pp.slices[1],Pp.meshes[1],Pp.slices[2]];
+   all.forEach((m,k)=>{const a=eOut(clamp((introT-k*.1)/.6)),r=1-a,sg=k%2?-1:1;if(m.userData.bx===undefined)m.userData.bx=m.position.x;
+    m.position.x=m.userData.bx+sg*r*r*13;m.position.y+=(k-2)*r*5+r*r*4;m.position.z=sg*-r*r*6;m.rotation.z=sg*r*r*.7;m.rotation.y=(k-2)*r*.35});
+   if(introT>=1)V[vi].userData.introDone=true}
   hero.updateMatrixWorld(true);
   dimM.opacity=ss(.35,.8,wU);dims.visible=dimM.opacity>0;
   if(dims.visible){const y=P.y-T/2+.05,z=4.6;dL.scale.x=L;dL.position.set(P.x,y,P.z+z);dA.position.set(P.x-L/2,y,P.z+z);dB.position.set(P.x+L/2,y,P.z+z);
