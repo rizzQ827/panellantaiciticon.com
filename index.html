@@ -35,7 +35,7 @@
 ]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Organization", "@id": "https://panellantaiciticon.com/#org", "name": "Procon Persada", "url": "https://panellantaiciticon.com/", "logo": "https://panellantaiciticon.com/assets/images/citicon-logo.svg", "description": "Penjualan panel lantai Citicon (panel beton ringan AAC bertulang untuk dak), melayani pengiriman ke proyek di Jawa Timur.", "address": {"@type": "PostalAddress", "addressLocality": "Krian, Sidoarjo", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "areaServed": "Jawa Timur", "contactPoint": {"@type": "ContactPoint", "telephone": "+62-811-3237-070", "contactType": "sales", "availableLanguage": "Indonesian"}, "knowsAbout": ["panel lantai", "panel lantai AAC", "dak panel beton ringan", "panel lantai Citicon"], "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Panel Lantai Citicon", "brand": {"@type": "Brand", "name": "CITICON"}, "manufacturer": {"@type": "Organization", "name": "PT Citicon Nusantara Industries", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Pacet KM 3, Pungging", "addressLocality": "Mojokerto", "addressRegion": "Jawa Timur", "addressCountry": "ID"}}, "category": "Panel lantai AAC (beton ringan aerasi)", "description": "Panel lantai beton ringan AAC pengganti dak cor. Lebar 600 mm, tebal 125/150/175 mm, panjang 1.470–3.220 mm, berat jenis kering 700 kg/m³, kuat tekan 6,2 N/mm².", "width": {"@type": "QuantitativeValue", "value": 600, "unitCode": "MMT"}, "@id": "https://panellantaiciticon.com/#panel-lantai", "url": "https://panellantaiciticon.com/", "image": ["https://panellantaiciticon.com/assets/images/foto/panel-terpasang-800.webp", "https://panellantaiciticon.com/assets/images/foto/panel-stok-800.webp"]}, "areaServed": "Jawa Timur", "url": "https://panellantaiciticon.com/"}}
+{"@context": "https://schema.org", "@type": "Organization", "@id": "https://panellantaiciticon.com/#org", "name": "Procon Persada", "url": "https://panellantaiciticon.com/", "logo": "https://panellantaiciticon.com/assets/images/citicon-logo.svg", "description": "Penjualan panel lantai Citicon (panel beton ringan AAC bertulang untuk dak), melayani pengiriman ke proyek di Jawa Timur.", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Flamboyan, Perumahan Puri Bagus A7/23", "addressLocality": "Krian, Sidoarjo", "postalCode": "61262", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "areaServed": "Jawa Timur", "contactPoint": {"@type": "ContactPoint", "telephone": "+62-811-3237-070", "contactType": "sales", "availableLanguage": "Indonesian"}, "knowsAbout": ["panel lantai", "panel lantai AAC", "dak panel beton ringan", "panel lantai Citicon"], "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Product", "name": "Panel Lantai Citicon", "brand": {"@type": "Brand", "name": "CITICON"}, "manufacturer": {"@type": "Organization", "name": "PT Citicon Nusantara Industries", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Raya Pacet KM 3, Pungging", "addressLocality": "Mojokerto", "addressRegion": "Jawa Timur", "addressCountry": "ID"}}, "category": "Panel lantai AAC (beton ringan aerasi)", "description": "Panel lantai beton ringan AAC pengganti dak cor. Lebar 600 mm, tebal 125/150/175 mm, panjang 1.470–3.220 mm, berat jenis kering 700 kg/m³, kuat tekan 6,2 N/mm².", "width": {"@type": "QuantitativeValue", "value": 600, "unitCode": "MMT"}, "@id": "https://panellantaiciticon.com/#panel-lantai", "url": "https://panellantaiciticon.com/", "image": ["https://panellantaiciticon.com/assets/images/foto/panel-terpasang-800.webp", "https://panellantaiciticon.com/assets/images/foto/panel-stok-800.webp"]}, "areaServed": "Jawa Timur", "url": "https://panellantaiciticon.com/"}}
 </script>
 <script>(function(){window.PL_TEMA='terang';window.PL_SPLIT=true;document.documentElement.classList.add('t-f','t-r');
 window.PL_T={fog:0xF3F5F2,ground:0xdfe3df,floor:'#F7F8F6',tick:'rgba(0,0,0,0)',line:'.09,.13,.11',lw:[.0,.05],edge:[0x8E9993,.5],steel:0,exp:1.0};})();</script>
@@ -825,22 +825,240 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 }
 @media (max-width:370px){.t-f .fab,.t-f .fab.btn-g{width:132px}.t-f .fab span{font-size:15px}.t-f .cfab{right:calc(14px + 132px + 8px)}.t-f .hsec{max-width:34vw}}
 @media (prefers-reduced-motion:reduce){.sh-m i{animation:none}}
+/* ===== v15: finishing ===== */
+/* preloader: logo Citicon menyusun diri, lalu membuka rumah 3D */
+#pre{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--bg);transition:background 1s var(--ease),opacity .6s;pointer-events:none}
+#pre::before{content:"";position:absolute;left:50%;top:50%;width:min(720px,140vw);height:min(420px,90vw);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(243,245,242,.92),rgba(243,245,242,.7) 45%,rgba(243,245,242,0));opacity:0;transition:opacity .8s}
+#pre.house{background:rgba(243,245,242,0)}
+#pre.house::before{opacity:1}
+#pre.gone{opacity:0}
+.pre-l{position:relative;width:min(320px,64vw);transition:transform .7s var(--ease),opacity .5s,filter .6s}
+.pre-l svg{display:block;width:100%;height:auto;overflow:visible}
+.pre-l .pi{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:preA .9s var(--ease) forwards;animation-delay:calc(var(--i)*55ms)}
+.pre-l .pi.lo{--y:46px}.pre-l .pi.up{--y:-46px}
+@keyframes preA{from{opacity:0;transform:translate3d(0,var(--y),0) scale(.85)}to{opacity:1;transform:none}}
+.pre-l .pw{clip-path:inset(0 100% 0 0);animation:preW .9s var(--ease) .55s forwards}
+@keyframes preW{to{clip-path:inset(0 0 0 0)}}
+.pre-b{position:absolute;left:50%;bottom:-34px;width:120px;height:3px;margin-left:-60px;border-radius:3px;background:rgba(13,125,62,.14);overflow:hidden;opacity:0;transition:opacity .4s}
+.pre-b i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:3px;background:var(--br);animation:preB 1.1s ease-in-out infinite}
+@keyframes preB{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+#pre.wait .pre-b{opacity:1}
+#pre.house .pre-b{opacity:0}
+#pre.out .pre-l{transform:scale(.82) translate3d(0,-14px,0);opacity:0;filter:blur(6px)}
+#pre.out::before{opacity:0}
+.pre3 .hero .copy{opacity:0!important;transform:translate3d(0,26px,0)!important}
+.pre3 .top{opacity:0;transform:translate3d(0,-14px,0)}
+.t-f .top{transition:background .3s,box-shadow .3s,opacity .7s,transform .8s var(--ease)}
+.pre3 .fab,.pre3 .cfab{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.pre-l .pi,.pre-l .pw{animation:none;opacity:1;clip-path:none}}
+
+/* navbar desktop: Beranda + nama satu kata, penanda aktif berupa kapsul yang meluncur, teks berguling saat hover */
+@media (min-width:960px){
+ .t-f .hn{display:flex!important;position:relative;gap:2px;align-items:center}
+ .t-f .hn a{position:relative;z-index:1;text-decoration:none;padding:10px clamp(8px,.85vw,13px)!important;font:500 14.5px/1 "Archivo",sans-serif!important;color:var(--mute);border-radius:10px;transition:color .3s}
+ .t-f .hn a::before,.t-f .hn a::after{content:none!important}
+ .t-f .hn a b{display:block;height:1.2em;line-height:1.2em;overflow:hidden;font-weight:inherit}
+ .t-f .hn a b span{display:block;transition:transform .5s cubic-bezier(.65,0,.2,1)}
+ .t-f .hn a:hover b span,.t-f .hn a:focus-visible b span{transform:translate3d(0,-100%,0)}
+ .t-f .hn a b span+span{color:var(--br)}
+ .t-f .hn a.on{color:var(--br)}
+ .t-f .hn a.on b span+span{color:var(--brh)}
+ .hn-p{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:0;border-radius:11px;background:color-mix(in srgb,var(--br) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 20%,transparent);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1),opacity .3s,background .3s}
+ .hn-p.v{opacity:1}
+ .hn-p.hv{background:color-mix(in srgb,var(--br) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 14%,transparent)}
+ .hn-p::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--br);transition:transform .45s var(--ease),opacity .3s}
+ .hn-p.hv::after{transform:scaleX(0);opacity:0}
+ .t-f .top:not(.past) .hn{margin-left:auto;margin-right:0}
+ .t-f .top.past .hn{margin-left:clamp(16px,2vw,40px);margin-right:auto}
+ .t-f .top:not(.past) .r{position:absolute;right:clamp(16px,4vw,56px)}
+}
+@media (min-width:960px) and (max-width:1239px){.t-f .hk{display:none!important}.t-f .top img{width:104px}.t-f .top:not(.past) .lg-a img{transform:scale(1.25)}}
+@media (min-width:901px) and (max-width:959px){.t-f .hn{display:none!important}}
+
+/* navbar HP: tombol kanan atas, menu jadi sidebar kanan, halaman bergeser ke kiri */
+.mshade{display:none}
+@media (max-width:900px){
+ .t-f .nt{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;width:46px;height:46px;padding:0;border:0;border-radius:13px;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line),0 6px 18px rgba(0,0,0,.07);opacity:1!important;visibility:visible!important;transform:none!important;transition:background .35s,box-shadow .35s!important;z-index:42}
+ .t-f .nt::after{content:none!important}
+ .t-f .nt-b{display:block;position:relative;width:20px;height:14px;background:none;border-radius:0}
+ .t-f .nt-b b{position:absolute;right:0;height:2px;border-radius:2px;background:var(--ink);transition:transform .5s var(--ease),width .5s var(--ease),top .5s var(--ease),background .3s}
+ .t-f .nt-b b:first-child{top:2px;width:20px}
+ .t-f .nt-b b:last-child{top:10px;width:13px}
+ .t-f.mopen .nt{background:var(--ink);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+ .t-f.mopen .nt-b b{background:#fff}
+ .t-f.mopen .nt-b b:first-child{top:6px;width:20px;transform:rotate(45deg)}
+ .t-f.mopen .nt-b b:last-child{top:6px;width:20px;transform:rotate(-45deg)}
+ .t-f .top .r{position:static;margin-left:12px}
+ .t-f .menu{display:flex;flex-direction:column;justify-content:flex-start;position:fixed;inset:0 0 0 auto!important;width:min(80vw,330px)!important;max-height:none!important;height:100%;padding:calc(86px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))!important;border-radius:26px 0 0 26px!important;background:var(--sf);box-shadow:-24px 0 60px rgba(0,0,0,.14)!important;clip-path:none!important;transform:translate3d(104%,0,0);transition:transform .62s cubic-bezier(.7,0,.2,1)!important;z-index:19;overflow:auto;overscroll-behavior:contain}
+ .t-f .menu.on{transform:none}
+ .menu-h{position:absolute;left:20px;top:calc(26px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;opacity:0;transform:translate3d(16px,0,0);transition:opacity .4s,transform .6s var(--ease)}
+ .menu-h img{width:96px}.menu-h span{font:600 12px/1 "Archivo",sans-serif;color:var(--dim);padding-left:10px;border-left:1px solid var(--line2)}
+ .menu.on .menu-h{opacity:1;transform:none;transition-delay:.18s}
+ .t-f .menu-l{position:relative;display:flex;flex-direction:column;gap:2px}
+ .menu-p{position:absolute;left:0;right:0;top:0;height:0;border-radius:14px;background:color-mix(in srgb,var(--br) 10%,transparent);transition:transform .55s cubic-bezier(.34,1.3,.5,1),height .4s;pointer-events:none}
+ .menu-p::before{content:"";position:absolute;left:0;top:50%;width:4px;height:22px;margin-top:-11px;border-radius:0 4px 4px 0;background:var(--br)}
+ .t-f .menu-l a{position:relative;z-index:1;display:flex;align-items:center;gap:14px;padding:13px 14px!important;border-radius:14px!important;font:600 17px/1.2 "Archivo",sans-serif!important;color:var(--ink)!important;background:none!important;opacity:0;transform:translate3d(28px,0,0)!important;transition:opacity .4s,transform .6s var(--ease),color .25s!important}
+ .t-f .menu.on .menu-l a{opacity:1;transform:none!important;transition-delay:calc(.12s + var(--i)*40ms),calc(.12s + var(--i)*40ms),0s!important}
+ .t-f .menu-l a svg{width:22px;height:22px;fill:var(--mute)!important;transition:fill .25s,transform .45s var(--ease)}
+ .t-f .menu-l a.on{color:var(--br)!important}
+ .t-f .menu-l a.on svg{fill:var(--br)!important;transform:scale(1.12) rotate(-8deg)}
+ .t-f .menu-l a.on::after{content:none!important}
+ .t-f .menu-l a:active{transform:scale(.98)!important}
+ .menu-f{display:grid;gap:8px;margin-top:auto;padding-top:18px;padding-right:0!important;opacity:0;transition:opacity .5s .3s}
+ .menu.on .menu-f{opacity:1}
+ .menu-f a{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:14px;font:600 15.5px/1 "Archivo",sans-serif;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+ .menu-f a svg{width:20px;height:20px;fill:var(--br)}
+ .menu-f a.wa{background:var(--br);color:#fff;box-shadow:none}.menu-f a.wa svg{fill:#fff}
+ .mshade{display:block;position:fixed;inset:0;z-index:18;background:rgba(14,22,18,.28);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+ .mopen .mshade{opacity:1;visibility:visible;transition:opacity .5s,visibility 0s}
+ main,.foot,#stage,#tags,aside,.top .lg-a,.hsec{transition:transform .62s cubic-bezier(.7,0,.2,1)}
+ .mopen main,.mopen .foot,.mopen #stage,.mopen #tags,.mopen aside,.mopen .top .lg-a,.mopen .hsec{transform:translate3d(calc(min(80vw,330px)*-.42),0,0)}
+ .t-f.mopen .top{background:transparent!important;box-shadow:none!important}
+ .t-f .fab,.t-f .fab.btn-g{width:172px}
+ .mopen .fab,.mopen .cfab{opacity:0!important;pointer-events:none}
+ .t-f .cfab{right:calc(14px + 172px + 8px + env(safe-area-inset-right))}
+ .t-f .top:not(.past) .lg-a img{transform:scale(1.25)}
+}
+@media (max-width:370px){.t-f .fab,.t-f .fab.btn-g{width:140px}.t-f .cfab{right:calc(14px + 140px + 8px)}}
+
+/* watermark ikon besar tiap bagian (desktop) */
+.wmx{display:none}
+@media (min-width:901px){
+ .t-f .wmx{display:block;position:absolute;pointer-events:none;z-index:0;--s:clamp(250px,23vw,370px)}
+ .t-f .wm{position:absolute;width:var(--s);height:var(--s);fill:var(--br);opacity:.055;transform:rotate(-12deg)}
+ .t-f .beat:not(.hero):not(.end) .pin>.wmx{top:0;bottom:0;left:0;width:min(47vw,700px);overflow:hidden}
+ .t-f .beat:not(.hero):not(.end) .pin.r>.wmx{left:auto;right:0}
+ .t-f .pin>.wmx .wm{right:calc(var(--s)*-.2);top:calc(var(--s)*-.06 + 64px)}
+ .t-f .copy>.wmx{width:var(--s);height:var(--s);right:calc(var(--s)*-.12);top:calc(var(--s)*-.78);opacity:1!important;transform:none!important;zoom:1!important}
+ .t-f .copy>.wmx .wm{inset:0}
+ .t-f .end .copy>.wmx{right:calc(var(--s)*-.95);top:calc(var(--s)*-.1)}
+ .t-f .hero .copy>.wmx .wm,.t-f .end .copy>.wmx .wm{opacity:.04}
+ .t-f .copy>:not(.wmx){position:relative;z-index:1}
+ .t-f .solid{overflow:clip}
+ .t-f .solid>.wmx{inset:0;overflow:hidden}
+ .t-f .solid>.wmx .wm{right:calc(var(--s)*-.18);top:calc(var(--s)*-.12)}
+ .t-f .solid .wrap{position:relative;z-index:1}
+}
+
+/* keunggulan: survei gratis */
+.sv{display:flex;align-items:center;gap:14px;margin-top:22px;padding:12px 16px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--br) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 20%,transparent);font-size:15px;line-height:1.45;color:var(--mute);max-width:48ch}
+.sv b{color:var(--ink);font-weight:620}
+.sv-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--br)}
+.sv-i svg{width:21px;height:21px;fill:#fff}
+@media (max-width:900px){.sv{margin-top:12px;font-size:14.5px;padding:7px 12px 7px 7px;gap:10px;border-radius:12px}.sv-x{display:none}.sv-i{width:30px;height:30px;border-radius:9px}.sv-i svg{width:17px;height:17px}}
+
+/* petunjuk scroll cara pasang: kapsul kecil, muncul kalau pengunjung terlihat bingung */
+.sh-hint{display:none!important}
+.shh{position:absolute;z-index:6;left:clamp(24px,6vw,96px);bottom:clamp(28px,5vh,48px);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 14px 34px rgba(10,20,15,.25);opacity:0;transform:translate3d(0,14px,0) scale(.9);transform-origin:20% 50%;pointer-events:none;transition:opacity .35s,transform .55s cubic-bezier(.34,1.5,.5,1)}
+.shh.on{opacity:1;transform:none}
+.shh.nudge{animation:shhN .6s var(--ease)}
+@keyframes shhN{20%{transform:translate3d(-8px,0,0)}45%{transform:translate3d(7px,0,0)}70%{transform:translate3d(-4px,0,0)}}
+.shh-ic{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--br);overflow:hidden}
+.shh-w{position:relative;display:block;width:17px;height:26px;border-radius:9px;box-shadow:inset 0 0 0 2px #fff}
+.shh-w i{position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:shm 1.4s var(--ease) infinite}
+.shh-h{display:none;width:22px;height:22px;animation:shhS 1.6s var(--ease) infinite}
+.shh-h svg{width:22px;height:22px;fill:#fff}
+@keyframes shhS{0%{transform:translate3d(0,9px,0);opacity:0}25%{opacity:1}75%{transform:translate3d(0,-9px,0);opacity:1}100%{transform:translate3d(0,-9px,0);opacity:0}}
+.shh-t b{display:block;font:650 14.5px/1.2 "Archivo",sans-serif}
+.shh-t small{display:block;margin-top:2px;font:500 12.5px/1.3 "Archivo",sans-serif;color:rgba(255,255,255,.72)}
+.shh .m{display:none}
+@media (max-width:900px){
+ .shh{left:50%;bottom:auto;top:calc(76px + env(safe-area-inset-top));margin-left:-120px;width:240px;transform-origin:50% 0}
+ .shh .d{display:none}.shh .m{display:inline}
+ .shh-w{display:none}.shh-h{display:block}
+}
+@media (prefers-reduced-motion:reduce){.shh-w i,.shh-h{animation:none}}
+
+/* FAQ: ikon + ke x yang konsisten (diputar dari titik tengah yang sama) */
+.t-f .qs summary::after{content:""!important;flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:linear-gradient(var(--br),var(--br)) 50% 50%/12px 2px no-repeat,linear-gradient(var(--br),var(--br)) 50% 50%/2px 12px no-repeat,color-mix(in srgb,var(--br) 9%,transparent);transform:rotate(0);transition:transform .45s cubic-bezier(.34,1.4,.5,1),background-color .3s}
+.t-f .qs details[open] summary::after{transform:rotate(135deg)}
+/* FAQ: kartu CTA */
+.faq-c{position:relative;overflow:hidden;margin-top:28px;padding:26px;border-radius:22px;background:var(--deep);color:#fff;max-width:460px}
+.faq-c::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,220,132,.28),rgba(61,220,132,0))}
+.faq-av{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.1)}
+.faq-av svg{width:26px;height:26px;color:#fff;fill:#fff}
+.faq-av i{position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px var(--deep);animation:ping2 2.2s ease-out infinite}
+@keyframes ping2{0%{box-shadow:0 0 0 3px var(--deep),0 0 0 3px rgba(61,220,132,.5)}70%,100%{box-shadow:0 0 0 3px var(--deep),0 0 0 12px rgba(61,220,132,0)}}
+.faq-c b{display:block;margin-top:18px;font-size:21px;font-weight:620;letter-spacing:-.015em;line-height:1.25}
+.faq-c p{margin-top:8px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.74)}
+.faq-c .cta{margin-top:22px;gap:10px}
+.t-f .faq-c .btn-g{background:#fff;color:var(--deep)}.t-f .faq-c .btn-g svg{fill:var(--br)}
+.t-f .faq-c .btn-g:hover{background:#E8F3EC;color:var(--deep)}
+.t-f .faq-c .btn-o{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
+.t-f .faq-c .btn-o:hover{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px #fff}
+.t-f .faq-h .faq-c .btn{margin-top:0}
+.t-f #faq{padding-bottom:clamp(80px,12vh,140px)}
+@media (max-width:900px){.faq-c{margin-top:22px;padding:22px}.faq-c .cta .btn-o{display:inline-flex}.faq-c .cta{flex-wrap:wrap}}
+
+/* kontak */
+.t-f #kontak{background:var(--sf);padding-bottom:calc(clamp(80px,12vh,140px) + 28px)}
+.kt-g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,6vw,100px);align-items:start}
+.kt-h .h2{max-width:15ch}
+.kt-ph{position:relative;overflow:hidden;display:block;margin-top:32px;padding:26px 28px;border-radius:22px;background:var(--br);color:#fff;text-decoration:none;max-width:460px;transition:transform .3s var(--ease),background .3s}
+.kt-ph::after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0))}
+.kt-ph small{font-size:13.5px;color:rgba(255,255,255,.78)}
+.kt-ph b{display:block;margin-top:6px;font-size:clamp(34px,3.6vw,50px);font-weight:640;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.kt-ph span{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.15);font-weight:600;font-size:14.5px}
+.kt-ph span svg{width:18px;height:18px;fill:#fff;color:#fff}
+.kt-ph:hover{background:var(--brh);transform:translateY(-3px)}
+.kt-l{display:grid;gap:12px;padding-top:8px}
+.kt-i{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .25s,transform .35s var(--ease)}
+.kt-i:hover{box-shadow:inset 0 0 0 1.5px var(--br);transform:translate3d(4px,0,0)}
+.kt-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--br) 10%,transparent)}
+.kt-ic svg{width:22px;height:22px;fill:var(--br)}
+.kt-i small{display:block;font-size:13px;color:var(--dim)}
+.kt-i b{display:block;margin-top:4px;font-size:17px;font-weight:600;line-height:1.4}
+.kt-i em{display:inline-flex;align-items:center;gap:2px;margin-top:8px;font-style:normal;font-size:14px;font-weight:600;color:var(--br)}
+.kt-i em svg{width:18px;height:18px;fill:var(--br);transition:transform .35s var(--ease)}
+.kt-i:hover em svg{transform:translate3d(4px,0,0)}
+@media (max-width:900px){.kt-g{grid-template-columns:1fr;gap:20px}.kt-ph{margin-top:24px;padding:22px}.kt-i{padding:16px}.kt-i b{font-size:16px}}
+
+/* footer desktop: tidak ada tombol melayang, jarak bawah normal */
+@media (min-width:901px){.t-f .foot{padding-bottom:40px}}
+
+/* label 3D: garis lurus, miring, lurus (panjang menyesuaikan supaya label tidak menutupi produk) */
+.t-f .tag:not(.big){width:0;height:0;gap:0;padding:0;opacity:0;clip-path:none!important;transition:opacity .35s}
+.t-f .tag:not(.big).on{opacity:1}
+.t-f .tag:not(.big)::before{position:absolute;left:-5px;top:-5px;margin:0}
+.t-f .tag:not(.big)>i{display:none}
+.tag .ld{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible}
+.tag .ld path{fill:none;stroke:var(--br);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:var(--len,400);stroke-dashoffset:var(--len,400);transition:stroke-dashoffset .6s var(--ease)}
+.tag.on .ld path{stroke-dashoffset:0}
+.t-f .tag:not(.big) span{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .35s}
+.t-f .tag:not(.big).on span{opacity:1;transition-delay:.32s}
+.t-f .tag.pre span{background:var(--br);color:#fff;font-weight:600;box-shadow:0 10px 26px rgba(13,125,62,.3)}
 </style>
 </head>
 <body>
 <script>(function(){var de=document.documentElement,c=navigator.connection||{},q=/[?&]3d\b/.test(location.search);window.PL_LOW=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3||/2g|3g/.test(c.effectiveType||'');
 /* 3D hanya untuk perangkat dengan GPU sungguhan; render software (SwiftShader dll) & mode hemat data pakai foto */
 try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getContext('webgl2')||t.getContext('webgl');if(!g)throw 0;var d=g.getExtension('WEBGL_debug_renderer_info'),r=d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):'';if(!q&&/swiftshader|llvmpipe|softpipe|software|basic render/i.test(r))throw 0;var l=g.getExtension('WEBGL_lose_context');l&&l.loseContext()}catch(e){de.classList.add('no3d')}})();</script>
+<div id="pre" aria-hidden="true"><div class="pre-l"><svg viewBox="0 0 694.03 163.28" role="img" aria-label="CITICON"><path class="pi up" style="--i:3" fill="#A09C4D" d="M0 61.57L28.04 75.1L28.04 48.04Z"/><path class="pi up" style="--i:4" fill="#BEB632" d="M0 34.81L0 61.57L72.14 26.76L72.14 0Z"/><path class="pi up" style="--i:5" fill="#FAED1B" d="M72.14 0L72.14 26.76L72.53 26.94L100.26 13.56Z"/><path class="pi up" style="--i:6" fill="#0C5A32" d="M71.76 53.7L99.87 67.26L127.6 53.89L171.63 75.13L199.75 61.57L127.6 26.76ZM27.7 74.96L28.09 75.14L59.57 59.96L59.42 59.66Z"/><path class="pi up" style="--i:7" fill="#0D7D3E" d="M27.7 48.2L27.7 74.96L127.6 26.76L127.6 0Z"/><path class="pi up" style="--i:8" fill="#0CA64E" d="M127.6 26.76L199.75 61.57L199.75 34.81L127.6 0Z"/><path class="pi lo" style="--i:0" fill="#A09C4D" d="M0 115.08L99.9 163.28L172.04 128.47L171.63 128.28L99.85 162.91L28.04 128.27L28.04 101.56Z"/><path class="pi lo" style="--i:1" fill="#BEB632" d="M0 88.33L0 115.08L72.14 80.27L72.14 53.52Z"/><path class="pi lo" style="--i:2" fill="#FAED1B" d="M72.14 53.52L72.14 80.27L72.53 80.46L100.26 67.08Z"/><path class="pi lo" style="--i:3" fill="#0C5A32" d="M27.7 128.47L99.85 163.28L199.75 115.08L127.6 80.27Z"/><path class="pi lo" style="--i:4" fill="#0D7D3E" d="M27.7 101.72L27.7 128.47L127.6 80.27L127.6 53.52Z"/><path class="pi lo" style="--i:5" fill="#0CA64E" d="M127.6 53.52L199.75 88.33L199.75 115.08L127.6 80.27Z"/><path class="pw" fill="#0D7D3E" d="M298.24 57.42L298.24 58.68C298.24 42.46 292.14 35.99 276.81 35.99L246.96 35.99C230.74 35.99 224.27 42.46 224.27 58.68L224.27 71.5C224.27 87.72 230.74 94.19 246.96 94.19L275.87 94.19C292.09 94.19 298.56 87.77 298.56 71.66L298.56 71.66L280.93 71.66L280.93 72.1C280.93 77.32 278.85 79.4 273.63 79.4L252.75 79.4C245.29 79.4 242.32 76.43 242.32 68.97L242.32 61.23C242.32 53.77 245.29 50.8 252.75 50.8L273.63 50.8C278.85 50.8 280.93 52.88 280.93 58.1L280.93 57.42ZM308.46 35.99L326.51 35.99L326.51 94.19L308.46 94.19ZM336.17 35.99L404.63 35.99L404.63 50.49L379.44 50.49L379.44 94.19L361.33 94.19L361.33 50.49L336.17 50.49ZM414.33 35.99L432.37 35.99L432.37 94.19L414.33 94.19ZM516.23 57.42L516.23 58.68C516.23 42.46 510.12 35.99 494.8 35.99L464.97 35.99C448.75 35.99 442.28 42.46 442.28 58.68L442.28 71.5C442.28 87.72 448.75 94.19 464.97 94.19L493.86 94.19C510.08 94.19 516.54 87.77 516.54 71.66L516.54 71.66L498.94 71.66L498.94 72.1C498.94 77.32 496.86 79.4 491.64 79.4L470.76 79.4C463.3 79.4 460.33 76.43 460.33 68.97L460.33 61.23C460.33 53.77 463.3 50.8 470.76 50.8L491.64 50.8C496.86 50.8 498.94 52.88 498.94 58.1L498.94 57.42ZM526.33 58.68C526.33 42.46 532.79 35.99 549.01 35.99L582.1 35.99C598.32 35.99 604.78 42.46 604.78 58.68L604.78 71.5C604.78 87.72 598.32 94.19 582.1 94.19L549.01 94.19C532.79 94.19 526.33 87.72 526.33 71.5ZM544.55 61.23L544.55 68.97C544.55 76.43 547.52 79.4 554.98 79.4L576.1 79.4C583.56 79.4 586.53 76.43 586.53 68.97L586.53 61.23C586.53 53.77 583.56 50.8 576.1 50.8L554.98 50.8C547.52 50.8 544.55 53.77 544.55 61.23ZM614.54 94.19L614.54 35.99L642.44 35.99L676.07 78.31L676.07 35.99L694.03 35.99L694.03 94.19L666.13 94.19L632.53 51.86L632.53 94.19ZM224.4 121.99L224.4 104.05L233.33 104.05L239.16 114.42L244.99 104.05L253.92 104.05L253.92 121.99L248.39 121.99L248.39 109.26L241.22 121.99L237.09 121.99L229.93 109.26L229.93 121.99ZM257.57 104.05L277.59 104.05L277.59 108.37L263.2 108.37L263.2 111.19L276.55 111.19L276.55 114.81L263.2 114.81L263.2 117.66L277.59 117.66L277.59 121.99L257.57 121.99ZM280.83 121.99L280.83 104.05L289.75 104.05L295.58 114.42L301.41 104.05L310.34 104.05L310.34 121.99L304.81 121.99L304.81 109.26L297.65 121.99L293.52 121.99L286.35 109.26L286.35 121.99ZM314.1 104.05L331.1 104.05C334.83 104.05 336.31 105.53 336.31 109.26L336.31 108.74C336.31 109.93 336.2 110.68 335.93 111.38L335.66 112.05C335.38 112.74 335.44 113.26 335.88 113.86L336.54 114.78C336.97 115.38 337.15 116.1 337.15 117.29L337.15 116.25C337.15 120.35 335.51 121.99 331.41 121.99L314.1 121.99ZM319.78 108.37L319.78 111.24L329.01 111.24C329.91 111.24 330.26 110.89 330.26 109.99L330.26 109.63C330.26 108.73 329.91 108.37 329.01 108.37ZM319.78 114.86L319.78 117.69L329.43 117.69C330.32 117.69 330.68 117.33 330.68 116.44L330.68 116.11C330.68 115.22 330.32 114.86 329.43 114.86ZM338.5 121.99L347.99 104.05L355.82 104.05L365.31 121.99L358.74 121.99L357.09 118.88L346.72 118.88L345.07 121.99ZM351.91 109.07L348.8 114.93L355.01 114.93ZM367.29 121.99L367.29 104.05L375.95 104.05L386.27 116.8L386.27 104.05L391.9 104.05L391.9 121.99L383.25 121.99L372.92 109.23L372.92 121.99ZM418.61 110.2L418.61 111.03C418.61 106.04 416.85 104.05 412.45 104.05L402.13 104.05C397.13 104.05 395.14 106.04 395.14 111.03L395.14 115C395.14 119.99 397.13 121.99 402.13 121.99L411.62 121.99C416.61 121.99 418.61 119.99 418.61 115L418.61 111.56L406.09 111.56L406.09 115.31L412.35 115.31L412.35 117.81L404.11 117.81C401.8 117.81 400.87 116.89 400.87 114.58L400.87 111.5C400.87 109.19 401.8 108.27 404.11 108.27L412.45 108.27L412.45 110.2ZM421.73 104.05L427.58 104.05L427.58 114.27C427.58 116.58 428.5 117.5 430.81 117.5L435.82 117.5C438.13 117.5 439.05 116.58 439.05 114.27L439.05 104.05L444.58 104.05L444.58 115C444.58 119.99 442.58 121.99 437.59 121.99L428.72 121.99C423.73 121.99 421.73 119.99 421.73 115ZM448.23 121.99L448.23 104.05L456.88 104.05L467.21 116.8L467.21 104.05L472.84 104.05L472.84 121.99L464.18 121.99L453.86 109.23L453.86 121.99ZM488.49 104.05L494.43 104.05L494.43 117.36L506.84 117.36L506.84 121.99L488.49 121.99ZM508.93 104.05L528.96 104.05L528.96 108.37L514.56 108.37L514.56 111.19L527.91 111.19L527.91 114.81L514.56 114.81L514.56 117.66L528.96 117.66L528.96 121.99L508.93 121.99ZM532.19 104.05L549.19 104.05C552.92 104.05 554.4 105.53 554.4 109.26L554.4 108.74C554.4 109.93 554.29 110.68 554.02 111.38L553.75 112.05C553.47 112.74 553.54 113.26 553.97 113.86L554.63 114.78C555.07 115.38 555.24 116.1 555.24 117.29L555.24 116.25C555.24 120.35 553.6 121.99 549.5 121.99L532.19 121.99ZM537.87 108.37L537.87 111.24L547.1 111.24C548 111.24 548.36 110.89 548.36 109.99L548.36 109.63C548.36 108.73 548 108.37 547.1 108.37ZM537.87 114.86L537.87 117.69L547.52 117.69C548.42 117.69 548.77 117.33 548.77 116.44L548.77 116.11C548.77 115.22 548.42 114.86 547.52 114.86ZM558.89 104.05L564.63 104.05L564.63 121.99L558.89 121.99ZM568.48 104.05L574.01 104.05L574.01 110.41L585.38 110.41L585.38 104.05L591.12 104.05L591.12 121.99L585.38 121.99L585.38 115.41L574.01 115.41L574.01 121.99L568.48 121.99ZM607.08 104.05L624.08 104.05C627.81 104.05 629.29 105.53 629.29 109.26L629.29 108.74C629.29 109.93 629.18 110.68 628.9 111.38L628.64 112.05C628.36 112.74 628.42 113.26 628.86 113.86L629.52 114.78C629.95 115.38 630.13 116.1 630.13 117.29L630.13 116.25C630.13 120.35 628.49 121.99 624.39 121.99L607.08 121.99ZM612.76 108.37L612.76 111.24L621.99 111.24C622.89 111.24 623.24 110.89 623.24 109.99L623.24 109.63C623.24 108.73 622.89 108.37 621.99 108.37ZM612.76 114.86L612.76 117.69L622.41 117.69C623.3 117.69 623.66 117.33 623.66 116.44L623.66 116.11C623.66 115.22 623.3 114.86 622.41 114.86ZM632.21 121.99L641.7 104.05L649.53 104.05L659.02 121.99L652.45 121.99L650.8 118.88L640.43 118.88L638.78 121.99ZM645.61 109.07L642.51 114.93L648.72 114.93ZM660.48 104.05L666.21 104.05L666.21 121.99L660.48 121.99ZM670.07 104.05L675.91 104.05L675.91 110.56L678.31 110.56L685.25 104.05L692.81 104.05L683.32 113.02L692.81 121.99L685.25 121.99L678.31 115.47L675.91 115.47L675.91 121.99L670.07 121.99Z"/></svg><div class="pre-b"><i></i></div></div></div>
+<script>(function(){var de=document.documentElement,el=document.getElementById('pre'),t0=performance.now(),RMp=matchMedia('(prefers-reduced-motion: reduce)').matches,three=!de.classList.contains('no3d')&&!RMp,ready=false,gone=false;
+ if(three)de.classList.add('pre3');
+ function end(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.classList.add('gone')},350);setTimeout(function(){el.remove()},1000);if(!ready)de.classList.remove('pre3');if(window.PL_preGo)PL_preGo()}
+ window.PL_preGone=function(){return gone};window.PL_preFail=function(){ready=false;end()};
+ /* 3D siap: latar memudar, rumah 3D terlihat di belakang logo, lalu logo menghilang */
+ window.PL_preReady=function(){if(gone)return false;ready=true;el.classList.remove('wait');el.classList.add('house');var w=Math.max(0,1700-(performance.now()-t0));setTimeout(end,w+1300);return true};
+ function onLoad(){var e=performance.now()-t0;if(!three){setTimeout(end,Math.max(0,1500-e))}else{setTimeout(function(){if(!ready)el.classList.add('wait')},Math.max(0,1700-e));setTimeout(function(){if(!ready)end()},7000)}}
+ document.readyState==='complete'?onLoad():addEventListener('load',onLoad);
+ setTimeout(function(){if(!ready)end();de.classList.remove('pre3')},14000);
+ addEventListener('error',function(){},true);
+})();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 1 1 6.97 3.85Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.53.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.71-1.32.08-.16.04-.3-.02-.42-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.47c-.16 0-.42.06-.64.3-.22.25-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.68 2.56 4.06 3.6 1.5.64 2.1.7 2.86.59.46-.07 1.46-.6 1.66-1.18.2-.58.2-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M12.71 2.29a1 1 0 0 0-1.42 0l-9 9a1 1 0 0 0 0 1.42A1 1 0 0 0 3 13h1v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1 1 1 0 0 0-.29-.71zM6 20v-9.59l6-6 6 6V20z"/></symbol>
-<symbol id="i-berat" viewBox="0 0 24 24"><path d="M6 5v14h3v-6h6v6h3V5h-3v6H9V5zM3 15a1 1 0 0 0 1 1h1V8H4a1 1 0 0 0-1 1v2H2v2h1v2zm18-6a1 1 0 0 0-1-1h-1v8h1a1 1 0 0 0 1-1v-2h1v-2h-1V9z"/></symbol>
+<symbol id="i-berat" viewBox="0 0 24 24"><path d="M11.42 3.99 5.99 9.42c-2.27 2.27-2.6 5.71-.93 8.11L2.29 20.3l1.41 1.41 2.77-2.77c1 .7 2.19 1.06 3.4 1.06 1.67 0 3.39-.67 4.71-1.98l5.43-5.43c2.53-2.53 2.66-6.51.29-8.88s-6.35-2.24-8.88.29ZM7.4 10.83l5.43-5.43c1.48-1.48 3.64-1.79 5.24-.89L6.51 16.07c-.9-1.6-.59-3.76.89-5.24m5.77 5.77c-1.48 1.48-3.64 1.79-5.24.89L11.42 14h4.35zm5.43-5.43-.83.83h-4.35l6.07-6.07c.9 1.6.59 3.76-.89 5.24"/></symbol>
 <symbol id="i-isi" viewBox="0 0 24 24"><path d="M22 7.999a1 1 0 0 0-.516-.874l-9.022-5a1.003 1.003 0 0 0-.968 0l-8.978 4.96a1 1 0 0 0-.003 1.748l9.022 5.04a.995.995 0 0 0 .973.001l8.978-5A1 1 0 0 0 22 7.999zm-9.977 3.855L5.06 7.965l6.917-3.822 6.964 3.859-6.918 3.852z"/><path d="M20.515 11.126 12 15.856l-8.515-4.73-.971 1.748 9 5a1 1 0 0 0 .971 0l9-5-.97-1.748z"/><path d="M20.515 15.126 12 19.856l-8.515-4.73-.971 1.748 9 5a1 1 0 0 0 .971 0l9-5-.97-1.748z"/></symbol>
 <symbol id="i-ukur" viewBox="0 0 24 24"><path d="M20.875 7H3.125C1.953 7 1 7.897 1 9v6c0 1.103.953 2 2.125 2h17.75C22.047 17 23 16.103 23 15V9c0-1.103-.953-2-2.125-2zm0 8H3.125c-.057 0-.096-.016-.113-.016-.007 0-.011.002-.012.008l-.012-5.946c.007-.01.052-.046.137-.046H5v3h2V9h2v4h2V9h2v3h2V9h2v4h2V9h1.875c.079.001.122.028.125.008l.012 5.946c-.007.01-.052.046-.137.046z"/></symbol>
 <symbol id="i-pasang" viewBox="0 0 24 24"><path d="M5.122 21c.378.378.88.586 1.414.586S7.572 21.378 7.95 21l4.336-4.336a7.495 7.495 0 0 0 2.217.333 7.446 7.446 0 0 0 5.302-2.195 7.484 7.484 0 0 0 1.632-8.158l-.57-1.388-4.244 4.243-2.121-2.122 4.243-4.243-1.389-.571A7.478 7.478 0 0 0 14.499 2c-2.003 0-3.886.78-5.301 2.196a7.479 7.479 0 0 0-1.862 7.518L3 16.05a2.001 2.001 0 0 0 0 2.828L5.122 21zm4.548-8.791-.254-.616a5.486 5.486 0 0 1 1.196-5.983 5.46 5.46 0 0 1 4.413-1.585l-3.353 3.353 4.949 4.95 3.355-3.355a5.49 5.49 0 0 1-1.587 4.416c-1.55 1.55-3.964 2.027-5.984 1.196l-.615-.255-5.254 5.256h.001l-.001 1v-1l-2.122-2.122 5.256-5.255z"/></symbol>
 <symbol id="i-proyek" viewBox="0 0 24 24"><path d="M19 2H9c-1.103 0-2 .897-2 2v6H5c-1.103 0-2 .897-2 2v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4c0-1.103-.897-2-2-2zM5 12h6v8H5v-8zm14 8h-6v-8c0-1.103-.897-2-2-2H9V4h10v16z"/><path d="M11 6h2v2h-2zm4 0h2v2h-2zm0 4.031h2V12h-2zM15 14h2v2h-2zm-8 .001h2v2H7z"/></symbol>
 <symbol id="i-produk" viewBox="0 0 24 24"><path d="M22 8a.76.76 0 0 0 0-.21v-.08a.77.77 0 0 0-.07-.16.35.35 0 0 0-.05-.08l-.1-.13-.08-.06-.12-.09-9-5a1 1 0 0 0-1 0l-9 5-.09.07-.11.08a.41.41 0 0 0-.07.11.39.39 0 0 0-.08.1.59.59 0 0 0-.06.14.3.3 0 0 0 0 .1A.76.76 0 0 0 2 8v8a1 1 0 0 0 .52.87l9 5a.75.75 0 0 0 .13.06h.1a1.06 1.06 0 0 0 .5 0h.1l.14-.06 9-5A1 1 0 0 0 22 16V8zm-10 3.87L5.06 8l2.76-1.52 6.83 3.9zm0-7.72L18.94 8 16.7 9.25 9.87 5.34zM4 9.7l7 3.92v5.68l-7-3.89zm9 9.6v-5.68l3-1.68V15l2-1v-3.18l2-1.11v5.7z"/></symbol>
 <symbol id="i-t1" viewBox="0 0 24 24"><path d="M19.893 3.001H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h15.893c1.103 0 2-.897 2-2V5a2.003 2.003 0 0 0-2-1.999zM8 19.001H4V8h4v11.001zm6 0h-4V8h4v11.001zm2 0V8h3.893l.001 11.001H16z"/></symbol><symbol id="i-t2" viewBox="0 0 24 24"><path d="M12 1.993C6.486 1.994 2 6.48 2 11.994c0 5.513 4.486 9.999 10 10 5.514 0 10-4.486 10-10s-4.485-10-10-10.001zm0 18.001c-4.411-.001-8-3.59-8-8 0-4.411 3.589-8 8-8.001 4.411.001 8 3.59 8 8.001s-3.589 8-8 8z"/><path d="M13 8h-2v4H7.991l4.005 4.005L16 12h-3z"/></symbol><symbol id="i-t3" viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm6 10 .002 8H6v-8h12zm-9-2V7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9z"/></symbol><symbol id="i-t4" viewBox="0 0 24 24"><path d="M13.707 2.293a.999.999 0 0 0-1.414 0l-5.84 5.84c-.015-.001-.029-.009-.044-.009a.997.997 0 0 0-.707.293L4.288 9.831a2.985 2.985 0 0 0-.878 2.122c0 .802.313 1.556.879 2.121l.707.707-2.122 2.122A2.92 2.92 0 0 0 2 19.012a2.968 2.968 0 0 0 1.063 2.308c.519.439 1.188.68 1.885.68.834 0 1.654-.341 2.25-.937l2.04-2.039.707.706c1.134 1.133 3.109 1.134 4.242.001l1.415-1.414a.997.997 0 0 0 .293-.707c0-.026-.013-.05-.015-.076l5.827-5.827a.999.999 0 0 0 0-1.414l-8-8zm-.935 16.024a1.023 1.023 0 0 1-1.414-.001l-1.414-1.413a.999.999 0 0 0-1.414 0l-2.746 2.745a1.19 1.19 0 0 1-.836.352.91.91 0 0 1-.594-.208A.978.978 0 0 1 4 19.01a.959.959 0 0 1 .287-.692l2.829-2.829a.999.999 0 0 0 0-1.414L5.701 12.66a.99.99 0 0 1-.292-.706c0-.268.104-.519.293-.708l.707-.707 7.071 7.072-.708.706zm1.889-2.392L8.075 9.339 13 4.414 19.586 11l-4.925 4.925z"/></symbol><symbol id="i-faq" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12c0 2.14.69 4.22 1.96 5.93l-1.77 2.48A.997.997 0 0 0 3 21.99h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.94l1.08-1.52c.27-.38.24-.89-.06-1.24A8 8 0 0 1 3.99 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8Z"/><path d="M12 7.5c-1.65 0-3 1.35-3 3h2c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1h-1v2h1c1.65 0 3-1.35 3-3s-1.35-3-3-3"/><path d="M11 14.5h2v2h-2z"/></symbol>
+<symbol id="i-kontak" viewBox="0 0 24 24"><path d="M17.707 12.293a.999.999 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a.999.999 0 0 0 0-1.414l-4-4a.999.999 0 0 0-1.414 0L3.581 5.005c-.38.38-.594.902-.586 1.435.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a.999.999 0 0 0 0-1.414l-4-4.001zm-.127 6.712c-1.248-.021-5.518-.356-8.873-3.712-3.366-3.366-3.692-7.651-3.712-8.874L7 4.414 9.586 7 8.293 8.293a1 1 0 0 0-.272.912c.024.115.611 2.842 2.271 4.502s4.387 2.247 4.502 2.271a.991.991 0 0 0 .912-.271L17 14.414 19.586 17l-2.006 2.005z"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 14c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2z"/><path d="M11.42 21.814a.998.998 0 0 0 1.16 0C12.884 21.599 20.029 16.44 20 10c0-4.411-3.589-8-8-8S4 5.589 4 9.995c-.029 6.445 7.116 11.604 7.42 11.819zM12 4c3.309 0 6 2.691 6 6.005.021 4.438-4.388 8.423-6 9.73-1.611-1.308-6.021-5.294-6-9.735 0-3.309 2.691-6 6-6z"/></symbol>
+<symbol id="i-time" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v6h6v-2h-4z"/></symbol>
+<symbol id="i-arr" viewBox="0 0 24 24"><path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><path d="M19 2H5c-1.103 0-2 .897-2 2v16c0 1.103.897 2 2 2h14c1.103 0 2-.897 2-2V4c0-1.103-.897-2-2-2zM5 20V4h14l.001 16H5z"/><path d="M7 12h2v2H7zm0 4h2v2H7zm4-4h2v2h-2zM7 6h10v4H7zm4 10h2v2h-2zm4-4h2v6h-2z"/></symbol>
 <symbol id="i-back" viewBox="0 0 24 24"><path d="M21 11H6.414l5.293-5.293-1.414-1.414L2.586 12l7.707 7.707 1.414-1.414L6.414 13H21z"/></symbol>
 </svg>
@@ -857,6 +1075,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  <div class="tag" data-t="utuh"><i></i><span>Panel utuh, siap kirim</span></div>
  <div class="tag" data-t="kawat"><i></i><span>Tulangan di dalam panel</span></div>
  <div class="tag" data-t="potong"><i></i><span>Potongan panel</span></div>
+ <div class="tag pre" data-t="pre"><i></i><span>Lantai ini pakai panel Citicon</span></div>
 </div>
 <div class="hud" aria-hidden="true"><i class="hc h1c"></i><i class="hc h2c"></i><i class="hc h3c"></i><i class="hc h4c"></i><div class="tb"><span>Gbr. panel lantai Citicon</span><span>Lbr <b id="sn">01</b>/08</span><span><em id="sk">Tampak utama</em></span></div><div class="sc"><i></i>Satuan mm</div></div>
 <div class="bar" id="bar"></div>
@@ -864,25 +1083,30 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <a class="skip" href="#isi-utama">Lewati ke isi halaman</a>
 <header class="top" id="top">
  <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a><span class="hsec" id="hsec" aria-hidden="true"></span>
- <nav class="hn" aria-label="Menu utama"><a href="#banding">Keunggulan</a><a href="#isi">Isi panel</a><a href="#ukuran">Ukuran</a><a href="#pasang">Cara pasang</a><a href="#proyek">Proyek</a><a href="#faq">Tanya jawab</a></nav>
+ <nav class="hn" id="hn" aria-label="Menu utama"><i class="hn-p" aria-hidden="true"></i><a href="#atas"><b data-t="Beranda">Beranda</b></a><a href="#banding"><b data-t="Keunggulan">Keunggulan</b></a><a href="#isi"><b data-t="Isi">Isi</b></a><a href="#ukuran"><b data-t="Ukuran">Ukuran</b></a><a href="#pasang"><b data-t="Pemasangan">Pemasangan</b></a><a href="#proyek"><b data-t="Proyek">Proyek</b></a><a href="#produk"><b data-t="Produk">Produk</b></a><a href="#faq"><b data-t="FAQ">FAQ</b></a><a href="#kontak"><b data-t="Kontak">Kontak</b></a></nav>
  <div class="r">
-  <a class="hk" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg>Hitung kebutuhan</a>
+  <a class="hk" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg>Kalkulator</a>
   <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a>
-  <button class="nt" id="nt" type="button" aria-expanded="false" aria-controls="menu" tabindex="-1"><svg class="nt-ic" aria-hidden="true"><use id="ntu" href="#i-home"/></svg><span class="nt-l" id="ntl">Menu</span><span class="nt-b" aria-hidden="true"><b></b><b></b></span><span class="sr">Buka menu</span></button>
+  <button class="nt" id="nt" type="button" aria-expanded="false" aria-controls="menu"><svg class="nt-ic" aria-hidden="true"><use id="ntu" href="#i-home"/></svg><span class="nt-l" id="ntl">Menu</span><span class="nt-b" aria-hidden="true"><b></b><b></b></span><span class="sr">Buka menu</span></button>
  </div>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu bagian halaman" hidden>
+ <div class="menu-h"><img src="assets/images/citicon-logo.svg" alt="" width="110" height="26"><span>Panel lantai</span></div>
  <nav class="menu-l">
-  <a href="#banding" data-ic="berat"><svg><use href="#i-berat"/></svg>Lebih ringan</a>
-  <a href="#isi" data-ic="isi"><svg><use href="#i-isi"/></svg>Isi panel</a>
+  <i class="menu-p" aria-hidden="true"></i>
+  <a href="#atas" data-ic="home"><svg><use href="#i-home"/></svg>Beranda</a>
+  <a href="#banding" data-ic="berat"><svg><use href="#i-berat"/></svg>Keunggulan</a>
+  <a href="#isi" data-ic="isi"><svg><use href="#i-isi"/></svg>Isi</a>
   <a href="#ukuran" data-ic="ukur"><svg><use href="#i-ukur"/></svg>Ukuran</a>
-  <a href="#pasang" data-ic="pasang"><svg><use href="#i-pasang"/></svg>Cara pasang</a>
+  <a href="#pasang" data-ic="pasang"><svg><use href="#i-pasang"/></svg>Pemasangan</a>
   <a href="#proyek" data-ic="proyek"><svg><use href="#i-proyek"/></svg>Proyek</a>
   <a href="#produk" data-ic="produk"><svg><use href="#i-produk"/></svg>Produk</a>
-  <a href="#faq" data-ic="faq"><svg><use href="#i-faq"/></svg>Tanya jawab</a>
-  <a href="kalkulator/" class="ext"><svg><use href="#i-calc"/></svg>Kalkulator</a>
+  <a href="#faq" data-ic="faq"><svg><use href="#i-faq"/></svg>FAQ</a>
+  <a href="#kontak" data-ic="kontak"><svg><use href="#i-kontak"/></svg>Kontak</a>
  </nav>
+ <div class="menu-f"><a href="kalkulator/" class="ext"><svg><use href="#i-calc"/></svg>Kalkulator</a><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>0811-3237-070</a></div>
 </div>
+<div class="mshade" id="mshade" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="Bagian halaman">
  <a style="--n:0" href="#banding"><svg aria-hidden="true"><use href="#i-berat"/></svg><span>Lebih ringan</span></a><a style="--n:1" href="#isi"><svg aria-hidden="true"><use href="#i-isi"/></svg><span>Isi panel</span></a><a style="--n:2" href="#ukuran"><svg aria-hidden="true"><use href="#i-ukur"/></svg><span>Ukuran</span></a><a style="--n:3" href="#pasang"><svg aria-hidden="true"><use href="#i-pasang"/></svg><span>Cara pasang</span></a><a style="--n:4" href="#proyek"><svg aria-hidden="true"><use href="#i-proyek"/></svg><span>Proyek</span></a><a style="--n:5" href="#produk"><svg aria-hidden="true"><use href="#i-produk"/></svg><span>Produk</span></a><a style="--n:6" href="#faq"><svg aria-hidden="true"><use href="#i-faq"/></svg><span>Tanya jawab</span></a>
 </nav>
@@ -891,6 +1115,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="beat hero" id="atas" data-k="hero">
  <div class="pin">
   <div class="copy">
+   <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-home"/></svg></span>
    <h1 class="h1">Ngedak tanpa bekisting, <em class="hl">tanpa nunggu kering.</em></h1>
    <p class="p">Panel lantai Citicon datang sudah jadi dan bertulang dari pabrik. Tidak perlu ngecor pelat, dan kira-kira tiga kali lebih ringan dari cor dak.</p>
    <div class="cta">
@@ -905,9 +1130,11 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <section class="beat" id="banding" data-k="banding">
  <div class="pin r">
+  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-berat"/></svg></span>
   <div class="copy">
    <h2 class="h2">Panel lantai vs cor dak: sepertiga beratnya.</h2>
    <p class="p">Cor dak butuh bekisting, perancah, rakit besi di lokasi, lalu menunggu beton kering. Panel datang sudah bertulang, tinggal diletakkan di atas balok.</p>
+   <p class="sv"><span class="sv-i"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Gratis survei lokasi se-Jawa Timur.</b><span class="sv-x"> Tim kami cek proyekmu dulu sebelum kamu pesan.</span></span></p>
    <div class="wt" aria-label="Perkiraan berat per meter persegi">
     <div><b>98</b><span>kg/m² · panel 12,5 cm</span><em style="--w:34%"></em></div>
     <div class="c"><b>288</b><span>kg/m² · cor dak 12 cm</span><em style="--w:100%"></em></div>
@@ -919,6 +1146,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <section class="beat" id="isi" data-k="isi">
  <div class="pin">
+  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-isi"/></svg></span>
   <div class="copy">
    <h2 class="h2">Beton ringan di luar, baja di dalam.</h2>
    <p class="p">Dibuat dari AAC (beton ringan aerasi), bahan yang sama dengan bata ringan, dan sering disebut dak hebel. Pori halusnya bikin ringan, dua lapis tulangan baja yang memikul beban lantai.</p>
@@ -929,6 +1157,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <section class="beat" id="ukuran" data-k="ukuran">
  <div class="pin r">
+  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-ukur"/></svg></span>
   <div class="copy">
    <h2 class="h2">Ukuran panel lantai Citicon, ada delapan panjang.</h2>
    <div class="rd"><b id="lenBig">2,47 m</b><span id="lenSub">PLC 2500 R 125 · ± 145 kg/biji</span></div>
@@ -940,6 +1169,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <section class="beat" id="pasang" data-k="pasang"><i class="snapm" style="--i:1"></i><i class="snapm" style="--i:2"></i><i class="snapm" style="--i:3"></i>
  <div class="pin">
+  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-pasang"/></svg></span>
   <div class="copy">
    <h2 class="h2">Cara pasang panel lantai, satu per satu.</h2>
    <div class="tl" id="tl">
@@ -951,12 +1181,13 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
      <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t4"/></svg></span><b>Siap finishing</b><p>Permukaan diratakan, lanjut pasang keramik atau lantai pilihanmu.</p></li>
     </ol>
    </div>
-   <p class="sh-hint" id="shh"><span class="sh-m" aria-hidden="true"><i></i></span><span>Scroll ke bawah untuk lanjut ke langkah berikutnya</span></p>
   </div>
+  <div class="shh" id="shh" role="status" aria-live="polite"><span class="shh-ic" aria-hidden="true"><i class="shh-w"><i></i></i><i class="shh-h"><svg viewBox="0 0 24 24"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74c-3.6-.76-3.54-.75-3.67-.75-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></i></span><span class="shh-t"><b><span class="d">Scroll ke bawah</span><span class="m">Usap layar ke atas</span></b><small><span class="d">untuk lanjut ke langkah berikutnya</span><span class="m">bukan geser ke samping</span></small></span></div>
  </div>
 </section>
 
 <section class="solid" id="proyek">
+ <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-proyek"/></svg></span>
  <div class="mq"><p class="mq-t"><span class="sr">Kirim ke: </span><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i><span aria-hidden="true" class="mq-d"><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i></span></p></div>
  <div class="wrap">
   <div class="hd"><h2 class="h2">Sudah terpasang di proyek Jawa Timur.</h2><p class="kt">Kirim langsung dari pabrik ke Surabaya, Sidoarjo, Gresik, Malang, Mojokerto, Pasuruan, Jombang, dan Kediri.</p></div>
@@ -973,6 +1204,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="beat end" id="produk" data-k="penutup">
  <div class="pin">
   <div class="copy">
+   <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-produk"/></svg></span>
    <h2 class="h2">Utuh dari pabrik, tinggal pasang.</h2>
    <p class="p">Tulangan sudah tertanam di dalam, sisi lidah dan alurnya siap dikunci. Kirim luas lantai dan lokasi proyek, admin balas dengan harga sampai lokasi.</p>
    <div class="cta"><a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau pesan panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …"><svg><use href="#wa"/></svg>Chat admin sekarang</a></div>
@@ -981,9 +1213,17 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 </section>
 
 <section class="solid" id="faq">
+ <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-faq"/></svg></span>
  <div class="wrap">
   <div class="faq">
-   <div class="faq-h"><h2 class="h2">Yang sering ditanyakan.</h2><p class="p">Belum terjawab? Tanya langsung, admin balas di jam kerja.</p><a class="btn btn-o wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya admin</a></div>
+   <div class="faq-h"><h2 class="h2">Yang sering ditanyakan.</h2>
+    <div class="faq-c">
+     <span class="faq-av" aria-hidden="true"><svg><use href="#wa"/></svg><i></i></span>
+     <b>Pertanyaanmu belum ada di sini?</b>
+     <p>Kirim saja lewat WhatsApp. Admin balas di jam kerja, sekalian bisa minta harga sampai lokasi.</p>
+     <div class="cta"><a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya admin</a><a class="btn btn-o" href="kalkulator/"><svg><use href="#i-calc"/></svg>Kalkulator</a></div>
+    </div>
+   </div>
    <div class="qs">
     <details name="faq" open><summary>Berapa harga panel lantai Citicon per m²?</summary><p>Harga kami harga sampai lokasi, jadi tergantung kota tujuan, panjang dan tebal panel, serta jumlah pesanan, dan mengikuti harga pabrik. Satu biji panel menutup 0,6 m x panjangnya (misalnya 1,48 m² untuk panjang 2,47 m). Kirim luas lantai dan lokasi lewat WhatsApp 0811-3237-070, admin kirim harga per m² dan totalnya.</p></details>
     <details name="faq"><summary>Berapa harga panel lantai per biji?</summary><p>Harga per biji tergantung panjang panelnya, dari 1,47 m sampai 3,22 m, dan lokasi pengiriman. Untuk tebal 125 mm beratnya sekitar 86 kg (1,47 m) sampai 188 kg (3,22 m) per biji. Tanyakan lewat WhatsApp untuk harga sampai lokasi.</p></details>
@@ -997,14 +1237,32 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   </div>
  </div>
 </section>
+
+<section class="solid" id="kontak">
+ <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-kontak"/></svg></span>
+ <div class="wrap">
+  <div class="kt-g">
+   <div class="kt-h">
+    <h2 class="h2">Telepon atau mampir, kami layani.</h2>
+    <p class="kt">Tanya harga, minta survei lokasi gratis, atau datang langsung ke kantor kami di Krian, Sidoarjo.</p>
+    <a class="kt-ph wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><small>WhatsApp &amp; telepon</small><b>0811-3237-070</b><span><svg aria-hidden="true"><use href="#wa"/></svg>Chat admin sekarang</span></a>
+   </div>
+   <div class="kt-l">
+    <a class="kt-i" href="https://www.google.com/maps?q=-7.424804,112.5843633" target="_blank" rel="noopener"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Kantor</small><b>Jl. Flamboyan, Perumahan Puri Bagus A7/23, Krian, Sidoarjo 61262</b><em>Buka di Google Maps<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
+    <a class="kt-i" href="tel:+628113237070"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-kontak"/></svg></span><span><small>Telepon</small><b>0811-3237-070</b><em>Telepon langsung<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
+    <a class="kt-i" href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-produk"/></svg></span><span><small>Pabrik Citicon</small><b>Jl. Raya Pacet KM 3, Pungging, Mojokerto</b><em>Lihat lokasi pabrik<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
+   </div>
+  </div>
+ </div>
+</section>
 </main>
 
 <footer class="foot">
  <div class="wrap">
   <div class="foot-top">
    <div class="col" style="max-width:340px"><img src="assets/images/citicon-logo-white.svg" alt="CITICON" width="128" height="32"><p style="margin-top:12px">Penjualan panel lantai Citicon. Kantor di Krian, Sidoarjo, melayani pengiriman ke proyek di Jawa Timur.</p></div>
-   <div class="col"><small>Menu</small><a href="#banding">Panel vs cor dak</a><a href="#ukuran">Ukuran panel</a><a href="#pasang">Cara pasang</a><a href="kalkulator/">Kalkulator kebutuhan</a><a href="#faq">Tanya jawab</a></div>
-   <div class="col"><small>Kontak</small><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon.">WhatsApp 0811-3237-070</a><span>Kantor: Krian, Sidoarjo</span><span>Pabrik: Pungging, Mojokerto</span></div>
+   <div class="col"><small>Menu</small><a href="#banding">Panel vs cor dak</a><a href="#ukuran">Ukuran panel</a><a href="#pasang">Cara pasang</a><a href="kalkulator/">Kalkulator kebutuhan</a><a href="#faq">Tanya jawab</a><a href="#kontak">Kontak</a></div>
+   <div class="col"><small>Kontak</small><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon.">WhatsApp 0811-3237-070</a><span>Kantor: Puri Bagus A7/23, Krian, Sidoarjo</span><span>Pabrik: Pungging, Mojokerto</span></div>
   </div>
   <div class="foot-bot">© 2026 Panel Lantai Citicon · dikelola Procon Persada, Sidoarjo</div>
  </div>
@@ -1057,7 +1315,15 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var mkn=0;[].forEach.call(document.querySelectorAll('.mark span'),function(mk){mk.innerHTML=mk.textContent.split('').map(function(c){var k=mkn++;return c===' '?' ':'<i style="--i:'+k+'">'+c+'</i>'}).join('')});
  requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('ready')})});
  var top=document.getElementById('top'),rail=document.getElementById('rail'),fab=document.getElementById('fab'),bar=document.getElementById('bar'),mark=document.querySelectorAll('.mark');
- var links=[].slice.call(rail.querySelectorAll('a')),ids=links.map(function(a){return a.getAttribute('href').slice(1)});links=links.concat([].slice.call(document.querySelectorAll('.hn a')));
+ var hnL=[].slice.call(document.querySelectorAll('.hn a')),links=hnL.concat([].slice.call(rail.querySelectorAll('a'))),ids=hnL.map(function(a){return a.getAttribute('href').slice(1)});
+ /* teks menu desktop digandakan untuk efek berguling saat hover */
+ hnL.forEach(function(a){var b=a.querySelector('b');if(b){var x=b.textContent;b.innerHTML='<span>'+x+'</span><span aria-hidden="true">'+x+'</span>'}});
+ /* kapsul penanda menu: meluncur ke menu aktif, ikut menu yang di-hover */
+ var hnP=document.querySelector('.hn-p'),hnA=null,hnH=null;
+ function hnPlace(){if(!hnP)return;var a=hnH||hnA;if(!a||!a.offsetParent){hnP.classList.remove('v');return}hnP.style.width=a.offsetWidth+'px';hnP.style.transform='translate3d('+a.offsetLeft+'px,0,0)';hnP.classList.add('v');hnP.classList.toggle('hv',!!hnH&&hnH!==hnA)}
+ hnL.forEach(function(a){a.addEventListener('mouseenter',function(){hnH=a;hnPlace()});a.addEventListener('focus',function(){hnH=a;hnPlace()});a.addEventListener('blur',function(){hnH=null;hnPlace()})});
+ var hnN=document.getElementById('hn');if(hnN)hnN.addEventListener('mouseleave',function(){hnH=null;hnPlace()});addEventListener('resize',function(){setTimeout(hnPlace,60)});
+ var mP=null;function mPlace(){if(!mP)mP=document.querySelector('.menu-p');var a=document.querySelector('.menu-l a.on');if(!mP)return;if(!a){mP.style.height='0px';return}mP.style.height=a.offsetHeight+'px';mP.style.transform='translate3d(0,'+a.offsetTop+'px,0)'}
  var tlEl=document.getElementById('pasang'),tlT=document.getElementById('tlt'),tlB=document.getElementById('tlb'),tlI=[].slice.call(document.querySelectorAll('[data-tl]')),tlOn=-1,tlP=-1;
  var beats=[].slice.call(document.querySelectorAll('.beat')),copies=beats.map(function(b){return b.querySelector('.copy')}),G=[],SEC=[],TLW=0,PR=null,VH=1,DH=1;
  function meas(){var y=PL_sy();VH=innerHeight;DH=de.scrollHeight-VH;G=beats.map(function(b){var r=b.getBoundingClientRect();return{t:r.top+y,h:b.offsetHeight}});
@@ -1068,22 +1334,23 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  mls.forEach(function(a,k){a.style.setProperty('--i',k)});
  function mmeas(){var y=PL_sy();MS=mids.map(function(id){var s=document.getElementById(id);return s?s.getBoundingClientRect().top+y:1e9})}addEventListener('resize',mmeas);addEventListener('load',mmeas);mmeas();
  function mset(o){if(o===!menu.hidden&&(o?menu.classList.contains('on'):true))return;nt.setAttribute('aria-expanded',o);de.classList.toggle('mopen',o);de.classList.toggle('lock',o);if(lenis)o?lenis.stop():lenis.start();
-  if(o){menu.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){menu.classList.add('on');mls[0].focus({preventScroll:true})})})}else{menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},RMm?0:700);nt.focus({preventScroll:true})}}
+  if(o){menu.hidden=false;requestAnimationFrame(function(){mPlace();requestAnimationFrame(function(){menu.classList.add('on');mls[0].focus({preventScroll:true})})})}else{menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},RMm?0:700);nt.focus({preventScroll:true})}}
  nt.addEventListener('click',function(){mset(menu.hidden||!menu.classList.contains('on'))});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)mset(false)});
  [].forEach.call(document.querySelectorAll('.qs details'),function(d,_,all){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('.qs details'),function(o){if(o!==d&&o.open)o.open=false})})});
- mls.forEach(function(a){a.addEventListener('click',function(){de.classList.remove('lock');if(lenis)lenis.start();menu.classList.remove('on');menu.hidden=true;de.classList.remove('mopen');nt.setAttribute('aria-expanded','false')},true)});
+ mls.forEach(function(a){a.addEventListener('click',function(){de.classList.remove('lock');if(lenis)lenis.start();menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},700);de.classList.remove('mopen');nt.setAttribute('aria-expanded','false')},true)});
  function ui(y){
   if(tlEl){var pg=G[4]||{t:tlEl.offsetTop,h:tlEl.offsetHeight},pp=Math.min(1,Math.max(0,(y-pg.t)/Math.max(1,pg.h-VH)));window.PL_pp=pp;
-   if(Math.abs(pp-tlP)>.0005){tlP=pp;tlB.style.transform='scaleX('+pp.toFixed(4)+')';var shh=document.getElementById('shh');if(shh)shh.classList.toggle('done',pp>.97);
+   var inP=y>=pg.t-4&&y<=pg.t+pg.h-VH+4&&pp<.97&&!de.classList.contains('mopen'),nw=performance.now();if(!inP){shLast=nw;shSet(false)}else if(nw-shLast>2400)shSet(true);
+   if(Math.abs(pp-tlP)>.0005){if(tlP>=0&&Math.abs(pp-tlP)>.003){shLast=nw;shSet(false)}tlP=pp;tlB.style.transform='scaleX('+pp.toFixed(4)+')';
     var on=Math.round(pp*(tlI.length-1));if(on!==tlOn){tlOn=on;var sw=tlI.length>1?tlI[1].offsetLeft-tlI[0].offsetLeft:0;tlT.style.transform='translate3d('+(-on*sw)+'px,0,0)';tlI.forEach(function(li,k){li.classList.toggle('on',k===on);li.classList.toggle('done',k<on)})}}}
   var s=y>40;if(prev.s!==s){prev.s=s;top.classList.toggle('s',s)}
-  var pa=y>VH*.8;if(prev.pa!==pa){prev.pa=pa;var hnv=top.querySelector('.hn'),bx0=hnv&&hnv.offsetParent?hnv.getBoundingClientRect().left:null;top.classList.toggle('past',pa);if(bx0!==null&&!RMm){var bx1=hnv.getBoundingClientRect().left;hnv.style.transition='none';hnv.style.transform='translate3d('+(bx0-bx1)+'px,0,0)';void hnv.offsetWidth;hnv.style.transition='transform .8s cubic-bezier(.16,1,.3,1)';hnv.style.transform=''}nt.tabIndex=pa?0:-1;if(!pa&&!menu.hidden)mset(false)}
-  var ma='';MS.forEach(function(t,k){if(t-y<VH*.5)ma=mids[k]});if(prev.ma!==ma){prev.ma=ma;var lab='Menu',ic='home';mls.forEach(function(l){var on=l.getAttribute('href')==='#'+ma;l.classList.toggle('on',on);if(on){lab=l.lastChild.textContent;ic=l.dataset.ic||ic}});document.getElementById('ntu').setAttribute('href','#i-'+ic);var hs=document.getElementById('hsec');if(hs&&hs.textContent!==(ma?lab:'')){hs.textContent=ma?lab:'';hs.classList.remove('sw');void hs.offsetWidth;hs.classList.add('sw')}if(ntl.textContent!==lab){ntl.textContent=lab;ntl.classList.remove('sw');void ntl.offsetWidth;ntl.classList.add('sw')}}
+  var pa=y>VH*.8;if(prev.pa!==pa){prev.pa=pa;var hnv=top.querySelector('.hn'),bx0=hnv&&hnv.offsetParent?hnv.getBoundingClientRect().left:null;top.classList.toggle('past',pa);if(bx0!==null&&!RMm){var bx1=hnv.getBoundingClientRect().left;hnv.style.transition='none';hnv.style.transform='translate3d('+(bx0-bx1)+'px,0,0)';void hnv.offsetWidth;hnv.style.transition='transform .8s cubic-bezier(.16,1,.3,1)';hnv.style.transform=''}}
+  var ma='';MS.forEach(function(t,k){if(t-y<VH*.5)ma=mids[k]});if(prev.ma!==ma){prev.ma=ma;var lab='Menu',ic='home';mls.forEach(function(l){var on=l.getAttribute('href')==='#'+ma;l.classList.toggle('on',on);if(on){lab=l.lastChild.textContent;ic=l.dataset.ic||ic}});mPlace();document.getElementById('ntu').setAttribute('href','#i-'+ic);var hs=document.getElementById('hsec');if(hs&&hs.textContent!==(ma?lab:'')){hs.textContent=ma?lab:'';hs.classList.remove('sw');void hs.offsetWidth;hs.classList.add('sw')}if(ntl.textContent!==lab){ntl.textContent=lab;ntl.classList.remove('sw');void ntl.offsetWidth;ntl.classList.add('sw')}}
   var f=y>VH*.8;if(prev.f!==f){prev.f=f;fab.classList.toggle('show',f);document.getElementById('cfab').classList.toggle('show',f)}
   var bs='scaleX('+(DH>0?Math.min(1,y/DH):0).toFixed(4)+')';if(prev.bs!==bs){prev.bs=bs;bar.style.transform=bs}
   var act='';SEC.forEach(function(t,k){if(t-y<VH*.5)act=ids[k]});
-  if(prev.act!==act){prev.act=act;links.forEach(function(l){l.classList.toggle('on',l.getAttribute('href')==='#'+act)})}
+  if(prev.act!==act){prev.act=act;links.forEach(function(l){var on=l.getAttribute('href')==='#'+act;l.classList.toggle('on',on);if(on&&l.parentNode===hnN)hnA=l});if(!act)hnA=null;hnPlace()}
   var off=y<VH*.5;if(prev.off!==off){prev.off=off;rail.classList.toggle('off',off)}
   if(!anim)return;
   var ai=0;G.forEach(function(g,i){if(g.t<=y+VH*.55)ai=i});
@@ -1091,6 +1358,13 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   var l0=G[0]?Math.min(1,Math.max(0,(y-G[0].t)/G[0].h)):0,mo=(1-ss(.12,.55,l0)).toFixed(3);
   if(prev.mo!==mo||prev.my!==l0){prev.mo=mo;prev.my=l0;var mt='translate3d(0,'+(-Math.min(y,VH*1.2)*.16).toFixed(1)+'px,0)';for(var mi=0;mi<mark.length;mi++){mark[mi].style.opacity=mo;mark[mi].style.transform=mt}}
  }
+ /* petunjuk scroll cara pasang: muncul kalau diam lama di bagian ini, atau kalau pengunjung mencoba geser ke samping */
+ var shEl=document.getElementById('shh'),shLast=performance.now(),shOn=false;
+ function shSet(o){if(!shEl||o===shOn)return;shOn=o;shEl.classList.toggle('on',o);if(!o)shEl.classList.remove('nudge')}
+ function shNudge(){if(!shEl)return;shLast=performance.now()-9999;shSet(true);shEl.classList.remove('nudge');void shEl.offsetWidth;shEl.classList.add('nudge')}
+ if(tlEl){var tx0=0,ty0=0,tsw=false;tlEl.addEventListener('touchstart',function(e){var q=e.touches[0];tx0=q.clientX;ty0=q.clientY;tsw=false},{passive:true});
+  tlEl.addEventListener('touchmove',function(e){if(tsw)return;var q=e.touches[0],dx=Math.abs(q.clientX-tx0),dy=Math.abs(q.clientY-ty0);if(dx>26&&dx>dy*1.3&&(window.PL_pp||0)<.97){tsw=true;shNudge()}},{passive:true});
+  tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5&&Math.abs(e.deltaX)>8&&(window.PL_pp||0)<.97)shNudge()},{passive:true})}
  function countWt(){var b=document.querySelectorAll('.wt b');[].forEach.call(b,function(e){var z=+e.dataset.z||+e.textContent;e.dataset.z=z;tween(e,0,z,function(v){return String(Math.round(v))},1100)})}
 
  /* HP: teks tiap bagian dikecilkan sedikit kalau tidak muat, supaya pembagian 3D (atas) dan teks (bawah) tetap seimbang di layar apa pun */
@@ -1123,7 +1397,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  requestAnimationFrame(loop);
  window.PL_meas=meas;
  if('IntersectionObserver' in window){var ph=document.querySelector('.ph');new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{rootMargin:'0px 0px -15% 0px'}).observe(ph)}else document.querySelector('.ph').classList.add('in');
- document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h.length<2)return;var t=document.querySelector(h);if(!t)return;e.preventDefault();var y=h==='#atas'||h==='#isi-utama'?0:t.getBoundingClientRect().top+PL_sy();PL_to(Math.max(0,y));if(a.classList.contains('skip'))t.focus({preventScroll:true})})});
+ document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href');if(h.length<2)return;var t=document.querySelector(h);if(!t)return;e.preventDefault();var y=h==='#atas'||h==='#isi-utama'?0:t.getBoundingClientRect().top+PL_sy();y=Math.max(0,Math.min(y,de.scrollHeight-innerHeight));if(window.PL_jump)PL_jump(y);PL_to(y);if(a.classList.contains('skip'))t.focus({preventScroll:true})})});
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three-r160/three.module.min.js"}}</script>
@@ -1287,7 +1561,7 @@ try{
   await threeP;await labelsReady;
   const[a,c]=await texP;AACsrc={col:toCv(a.S,a.col),nor:toCv(a.S,a.nor)};CLAYsrc=toCv(c.S,c.nor);
   R=mkRenderer(cv);
-}catch(e){document.documentElement.classList.add('gl-off');console.warn('3D dimatikan:',e&&e.message);return}
+}catch(e){document.documentElement.classList.add('gl-off');window.PL_preFail&&PL_preFail();console.warn('3D dimatikan:',e&&e.message);return}
 R.setClearColor(0x000000,0);R.toneMappingExposure=.92;
 const DPRMAX=Math.min(devicePixelRatio,LOW?1.25:(MOB?1.75:1.6)),DPRMIN=Math.min(DPRMAX,MOB?1.2:1);let dpr=Math.min(DPRMAX,MOB?1.5:1.4);R.setPixelRatio(dpr);
 if(MOB||LOW)R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;
@@ -1397,10 +1671,19 @@ const gA=K.panelFull(SL),bW=new THREE.Group(),gB=K.panelCut({L:21}),gP=K.panelPi
 gA.position.set(2,0,-3.6);gA.rotation.set(0,-.15,0);
 gB.rotation.set(-1.7,-.22,-.08);gB.position.set(0,1.3,0);bW.add(gB);bW.position.set(.6,2.35,-10.7);bW.rotation.y=2.48;/* sedikit dimiringkan ke kamera supaya potongan & kawat terbaca */
 gP.scale.set(-1.25,1.25,1.25);gP.userData.label.scale.x=-1;gP.position.set(5.9,T,-4.8);gP.rotation.y=-.24;
+show.updateMatrixWorld(true);const SB=new THREE.Box3().setFromObject(show),SC=SB.getCenter(new THREE.Vector3()),SS=SB.getSize(new THREE.Vector3());
 const anc3=(g,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);g.add(o);return o};
 const aU=anc3(gA,10.5,T+.1,1.6),aK=anc3(gB,gB.userData.tip.x,gB.userData.tip.y,.7),aP=anc3(gP,-1.5,7.4,0);
 /* --- tag yang menempel ke objek 3D --- */
 const tagEls={};document.querySelectorAll('#tags .tag').forEach(el=>tagEls[el.dataset.t]=el);
+const SVGN='http://www.w3.org/2000/svg';for(const k in tagEls){const el=tagEls[k];if(el.classList.contains('big'))continue;const s=document.createElementNS(SVGN,'svg');s.setAttribute('class','ld');s.setAttribute('aria-hidden','true');const pa=document.createElementNS(SVGN,'path');s.appendChild(pa);el.insertBefore(s,el.firstChild);el._p=pa;el._sp=el.querySelector('span')}
+/* garis label: lurus (a) lalu miring 45 derajat (b) lalu lurus lagi (c); b dan c memanjang sendiri sampai label keluar dari area produk di layar */
+const TC={profil:{sx:1,sy:-1,a:26,b:34,c:26},tAtas:{sx:1,sy:-1,a:22,b:34,c:24},tBawah:{sx:1,sy:1,a:22,b:34,c:24},balok:{sx:1,sy:-1,a:20,b:30,c:22},utuh:{sx:1,sy:-1,a:22,b:34,c:22},kawat:{sx:-1,sy:-1,a:22,b:30,c:22},potong:{sx:1,sy:-1,a:22,b:34,c:22},pre:{sx:1,sy:-1,a:24,b:40,c:30}};
+const BB={l:0,t:0,r:0,b:0},bv=new THREE.Vector3(),bMn=new THREE.Vector3(),bMx=new THREE.Vector3();
+function scrBox(mn,mx,mat){let l=1e9,tp=1e9,r=-1e9,b=-1e9;for(let i=0;i<8;i++){bv.set(i&1?mx.x:mn.x,i&2?mx.y:mn.y,i&4?mx.z:mn.z);if(mat)bv.applyMatrix4(mat);bv.project(cam);if(bv.z>1)continue;const x=(bv.x*.5+.5)*vw,y=(-bv.y*.5+.5)*vh;if(x<l)l=x;if(x>r)r=x;if(y<tp)tp=y;if(y>b)b=y}BB.l=l;BB.t=tp;BB.r=r;BB.b=b;return BB}
+const heroBox=e=>{const Lh=LENS[vi]/200;bMn.set(-Lh,-T/2-e-.15,-3.25);bMx.set(Lh,T/2+e+.15,3.25);return scrBox(bMn,bMx,hero.matrixWorld)};
+const asmBox=()=>{bMn.set(-BX-1,H-2.5,-BZ-1);bMx.set(BX+1,H+T,BZ+1);return scrBox(bMn,bMx,asm.matrixWorld)};
+const showBox=()=>scrBox(SB.min,SB.max,null);
 const v3=new THREE.Vector3();
 
 /* --- shot per bagian: kamera, target, panel, dan "drift" (kamera terus bergerak pelan selama bagian itu digulir) --- */
@@ -1415,7 +1698,8 @@ const SH={
 };
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[-11,13,28],t:[0,10.2,0],k:1,r:[.38,.72,-.22]},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
- ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[2.5,10.5,60],t:[-2.8,2.6,EZ+.5],k:1}};
+ ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[SC.x,11.5,60],t:[SC.x,2.4,EZ+.5],k:1}};/* HP: etalase lurus menghadap kamera, tepat di tengah */
+const PHD={c:[-74,H+30,98],t:[0,H-11,0],f:32,oy:0},PHM={c:[-104,H+62,156],t:[2,H-12,0],f:40,oy:.06};
 const MR={hero:12.5,banding:10.5,isi:12,ukuran:20,pasang:33,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
@@ -1430,12 +1714,17 @@ function measure(){MOBL=matchMedia('(max-width:900px)').matches;vw=cv.clientWidt
   const hdr=document.getElementById('top').offsetHeight||64;
   const cvL=cv.getBoundingClientRect().left;beats.forEach((b,i)=>{const cp=b.querySelector('.copy'),pn=b.querySelector('.pin');const pb=pn?parseFloat(getComputedStyle(pn).paddingBottom)||0:0;
    const top=vh-pb-(cp?cp.offsetHeight:0)+(MOBL?26:-8);CT[i]=top;
-   if(!MOBL&&cp){const cr=cp.getBoundingClientRect(),cl=cr.left-cvL,cR=cr.right-cvL;const lf=cl,rt=vw-cR;if(rt>=lf-88){FX[i]=(cR+110+vw)/2;FW[i]=rt-110}else{FX[i]=(88+cl-110)/2;FW[i]=lf-110-88}/* 88px kiri = jalur navigasi */}else{FX[i]=vw/2;FW[i]=vw}const fh=Math.max(90,top-hdr-6),cy=hdr+fh/2;MOY[i]=(vh/2-cy)/vh;MK[i]=fh});for(const k in tagEls)tagEls[k]._w=0;dirty=true}
+   if(!MOBL&&cp){const cr=cp.getBoundingClientRect(),cl=cr.left-cvL,cR=cr.right-cvL;const lf=cl,rt=vw-cR;if(rt>=lf-88){FX[i]=(cR+110+vw)/2;FW[i]=rt-110}else{FX[i]=(88+cl-110)/2;FW[i]=lf-110-88}/* 88px kiri = jalur navigasi */}else{FX[i]=vw/2;FW[i]=vw}const fh=Math.max(90,top-hdr-6),cy=hdr+fh/2;MOY[i]=(vh/2-cy)/vh;MK[i]=fh});for(const k in tagEls){tagEls[k]._w=0;tagEls[k]._sw=0}dirty=true}
 const lp=(i,y)=>clamp((y+vh/2-geo[i].top)/geo[i].h);
 let pick=-1,pickT=0;window.PL_pick=i=>{pick=i;pickT=performance.now()};
+/* lompat lewat menu ke bagian yang tidak bersebelahan: 3D memudar, langsung ke pose tujuan, lalu muncul lagi (tidak lewat pose bagian di antaranya) */
+const PRE={on:false,wait:true,t:0,rev:false};
+let jPh=0,jT=0,jY=0,jS=0,jA=1,jAs=1;const tagsEl=document.getElementById('tags');
+const idxAt=m=>{let i=0;for(let k=0;k<geo.length;k++)if(geo[k].top<=m)i=k;return i};
+window.PL_jump=y=>{if(RM||PRE.on)return;const ti=idxAt(y+vh*.5);if(jPh===0&&Math.abs(ti-u)<=1.05)return;jY=y;jT=ti;jS=performance.now();if(jPh===0||jPh===3)jPh=1};
 
 /* HP: jarak kamera dihitung supaya objek (bola radius MR) pas di ruang antara header dan teks, di ukuran layar apa pun */
-const fitD=(k,i,fov)=>{const RR=(MOBL&&k==='penutup'?15:MR[k])*(MOBL?1:.8);const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*(MK[i]||vh*.4)/vh),b=Math.atan(tv*vw/vh*.92);return RR/Math.sin(Math.min(a,b))};
+const fitD=(k,i,fov)=>{const RR=(MOBL&&k==='penutup'?SS.x/2+1.2:MR[k])*(MOBL?1:.8);const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*(MK[i]||vh*.4)/vh),b=Math.atan(tv*vw/vh*.92);return RR/Math.sin(Math.min(a,b))};
 /* desktop: objek pas di area kosong di samping kolom teks, tidak terpotong kolom */
 const fitW=(k,i,fov)=>{const tv=Math.tan(fov*Math.PI/360),a=Math.atan(tv*.8),b=Math.atan(tv*(FW[i]||vw*.5)/vh*.86);return (DR[k]||MR[k])/Math.sin(Math.min(a,b))};
 const DR={hero:11,banding:10,isi:12.5,ukuran:17,pasang:33};
@@ -1450,15 +1739,31 @@ let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(measure,1
 measure();
 
 const tagState={};let curCT=1e4;
-function tagAt(k,x,y,z,w,big){const el=tagEls[k];if(!el)return;let on=w>=.55;
+function tagAt(k,x,y,z,w,big,box){const el=tagEls[k];if(!el)return;let on=w>=.55;
   if(on){Q.set(x,y,z).project(cam);if(Q.z>1||(MOBL&&(-Q.y*.5+.5)*vh>curCT-10))on=false}/* HP: label tidak boleh menimpa teks di separuh bawah */
   if(on!==tagState[k]){tagState[k]=on;el.classList.toggle('on',on)}
   if(!on)return;
-  if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}
   const ci=Math.round(u);let lo=12,hi=vw-12;if(!MOBL&&FW[ci]&&ci>0&&ci<NK){lo=Math.max(12,FX[ci]-FW[ci]/2-80);hi=Math.min(vw-12,FX[ci]+FW[ci]/2+80)}/* desktop: label tidak masuk ke kolom teks */
-  let sx=(Q.x*.5+.5)*vw,syy=(-Q.y*.5+.5)*vh;if(big){sx-=el._w/2;syy-=el._h+10}else{syy-=6;const fl=(k==='kawat'&&sx-el._w-14>=lo)||sx+el._w>hi;if(fl!==el._fl){el._fl=fl;el.classList.toggle('l',fl)}if(fl)sx-=el._w}
-  sx=Math.max(lo,Math.min(sx,hi-el._w));
-  el.style.transform=`translate3d(${sx.toFixed(1)}px,${syy.toFixed(1)}px,0)`}
+  const ax=(Q.x*.5+.5)*vw,ay=(-Q.y*.5+.5)*vh;
+  if(big){if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}let sx=ax-el._w/2;sx=Math.max(lo,Math.min(sx,hi-el._w));el.style.transform=`translate3d(${sx.toFixed(1)}px,${(ay-el._h-10).toFixed(1)}px,0)`;return}
+  const sp=el._sp;if(!el._sw){el._sw=sp.offsetWidth;el._sh=sp.offsetHeight}const sw=el._sw,sh=el._sh;
+  const cf=TC[k]||TC.profil,m=MOBL?.72:1,a=cf.a*m,bMin=cf.b*m,bMax=MOBL?96:150,cMax=MOBL?120:260;
+  const top0=(document.getElementById('top').offsetHeight||64)+10,bot0=(MOBL?Math.min(vh,curCT):vh)-12;
+  let sy=cf.sy,b=bMin;
+  if(box&&box.r>box.l){b=sy<0?ay-box.t+sh*.5+10:box.b-ay+sh*.5+10;b=Math.max(bMin,Math.min(bMax,b))}
+  if(sy<0&&ay-b-sh/2<top0){if(ay+bMin+sh/2<bot0){sy=1;b=bMin}else b=Math.max(6,ay-top0-sh/2)}
+  if(sy>0&&ay+b+sh/2>bot0){if(ay-bMin-sh/2>top0){sy=-1;b=bMin}else b=Math.max(6,bot0-ay-sh/2)}
+  const ly=ay+sy*b,ov=box&&box.r>box.l&&ly+sh/2>box.t&&ly-sh/2<box.b;
+  const need=s=>{let c=cf.c*m;if(ov)c=Math.max(c,s>0?box.r-(ax+a+b)+14:(ax-a-b)-box.l+14);return Math.min(c,cMax)};
+  const fit=(s,c)=>s>0?ax+a+b+c+6+sw<=hi:ax-a-b-c-6-sw>=lo;
+  let sx=cf.sx,c=need(sx);
+  if(!fit(sx,c)){const c2=need(-sx);if(fit(-sx,c2)){sx=-sx;c=c2}else{c=Math.max(4,sx>0?hi-sw-6-ax-a-b:ax-a-b-6-sw-lo);if(c<=4){sx=-sx;c=Math.max(4,sx>0?hi-sw-6-ax-a-b:ax-a-b-6-sw-lo)}}}
+  const d=`M0 0H${(sx*a).toFixed(1)}L${(sx*(a+b)).toFixed(1)} ${(sy*b).toFixed(1)}H${(sx*(a+b+c)).toFixed(1)}`;
+  if(el._d!==d){el._d=d;el._p.setAttribute('d',d);el.style.setProperty('--len',Math.ceil(a+b*1.42+c+4))}
+  const L=a+b+c+6;
+  el.style.transform=`translate3d(${ax.toFixed(1)}px,${ay.toFixed(1)}px,0)`;
+  let spx=sx>0?L:-L-sw;spx=Math.max(lo-ax,Math.min(spx,hi-ax-sw));/* label selalu di dalam layar */
+  sp.style.transform=`translate3d(${spx.toFixed(1)}px,${(sy*b-sh/2).toFixed(1)}px,0)`}
 const LV=new THREE.Vector3();const local=(x,y,z)=>LV.set(x,y,z).applyMatrix4(hero.matrixWorld);
 
 /* siapkan semua varian sekali di GPU supaya tidak patah-patah saat pertama muncul */
@@ -1470,13 +1775,15 @@ measure();R.render(S,cam);V.forEach((g,i)=>g.visible=i===vi);asm.visible=false;
 
 let u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
 function frame(now,sy){
-  const dt=Math.min(.05,(now-last)/1000);last=now;
+  const rdt=Math.min(.12,(now-last)/1000),dt=Math.min(.05,rdt);last=now;
   if(introT<1)introT=Math.min(1,introT+dt/3.2);
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
-  if(RM){u=tgt;uv=0}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
+  if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
+  if(jA!==jAs){if(jAs===1)cv.style.transition='none';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
+  if(PRE.on){if(!PRE.wait)PRE.t+=rdt*(sy>vh*.15?5:1);if(sy>vh*.6)PRE.t=5;if(PRE.t>=3.5&&!PRE.rev){PRE.rev=true;document.documentElement.classList.remove('pre3')}if(PRE.t>=4.9){PRE.on=false;for(const m of V[vi].userData.parts.cmats)m.emissiveIntensity=0;V[vi].userData.parts.edges.material.opacity=0}}
   /* urutan pasang berjalan sendiri saat bagian pasang aktif */
   {const pp=tgt>4?1:tgt===4?(window.PL_pp||0):0;/* posisi timeline 0..1 -> fase animasi pasang */
    const pw=pp<.33?mix(.05,.53,pp/.33):pp<.66?mix(.53,.82,(pp-.33)/.33):mix(.82,1,(pp-.66)/.34),tg=tgt<4?0:pw;
@@ -1490,7 +1797,7 @@ function frame(now,sy){
   if(!vis&&introT>=1){dirty=true;return}
   const idle=RM?0:Math.max(0,1-u*1.4),moving=Math.abs(spx-px)+Math.abs(spy-py)>.0005;
   const amb=!MOB&&!RM;
-  const key=u.toFixed(4)+'|'+pT.toFixed(4)+'|'+lenS.toFixed(4)+'|'+vi+'|'+vw+'x'+vh;
+  const key=u.toFixed(4)+'|'+pT.toFixed(4)+'|'+lenS.toFixed(4)+'|'+vi+'|'+vw+'x'+vh+'|'+jPh+jA.toFixed(3)+(PRE.on?'|p'+PRE.t.toFixed(3):'');
   if(key===lastKey&&!dirty&&idle===0&&introT>=1&&!moving&&(!amb||(++ambF&1)))return;lastKey=key;/* gerak kamera ambient saat diam cukup 30fps */
   const i0=Math.min(NK-1,Math.floor(u)),i1=i0+1,f=u-i0,A=shot(KEYS[i0]),B=shot(KEYS[i1]),fe=sm(clamp(f));
   curCT=MOBL?mix(CT[i0]??vh,CT[i1]??vh,fe):1e4;
@@ -1500,7 +1807,7 @@ function frame(now,sy){
   const tt=now/1000;
   if(amb){C.x+=Math.sin(tt*.16)*1.4;C.y+=Math.sin(tt*.11)*.7;C.z+=Math.cos(tt*.13)*1.1}
   C.y+=Math.sin(fe*Math.PI)*(i0===3?16:i0===4?10:6);
-  const fov=mix(A.f,B.f,fe),ox=mix(A.ox,B.ox,fe),oy=mix(A.oy,B.oy,fe);
+  let fov=mix(A.f,B.f,fe),ox=mix(A.ox,B.ox,fe),oy=mix(A.oy,B.oy,fe);
   P.set(mix(A.p[0],B.p[0],fe),mix(A.p[1],B.p[1],fe),mix(A.p[2],B.p[2],fe));
   Rr.set(mix(A.r[0],B.r[0],fe),mix(A.r[1],B.r[1],fe),mix(A.r[2],B.r[2],fe));
   P.y+=Math.sin(tt*1.05)*.3*idle;Rr.y+=Math.sin(tt*.45)*.05*idle+(i0<3?Math.sin(fe*Math.PI)*.35:0);Rr.z+=Math.sin(tt*.8)*.014*idle;
@@ -1520,6 +1827,14 @@ function frame(now,sy){
   if(away>0){P.x-=away*90;P.z-=away*600}
     show.visible=u>4.2;
   if(GR)GR.material.opacity=.3+.7*sm(clamp(u*1.4));
+  if(PRE.on){/* intro: rumah jadi -> satu panel lantainya ternyata Citicon -> panel naik, jadi tokoh di hero */
+   const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-1.5)/1.2)),go=sm(clamp((s-2.2)/2.4)),aw=sm(clamp((s-2.3)/1.7)),gl=1-sm(clamp((s-2.3)/.9));
+   asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=true);beams.forEach(b=>b.position.y=H);others.forEach(o=>{o.position.y=H;o.rotation.z=0;o.visible=true});asm.position.set(-aw*90,0,-aw*600);hero.visible=true;
+   const ang=s*.05-.08,dx=ph.c[0]-ph.t[0],dz=ph.c[2]-ph.t[2],ca=Math.cos(ang),sa=Math.sin(ang),hx=ph.t[0]+dx*ca-dz*sa,hz=ph.t[2]+dx*sa+dz*ca;
+   C.set(mix(hx,C.x,go),mix(ph.c[1],C.y,go),mix(hz,C.z,go));TG.set(mix(ph.t[0],TG.x,go),mix(ph.t[1],TG.y,go),mix(ph.t[2],TG.z,go));fov=mix(ph.f,fov,go);ox=mix(0,ox,go);oy=mix(ph.oy,oy,go);
+   P.set(mix(0,P.x,go),mix(HY+lift*7,P.y,go),mix(lift*2.5,P.z,go));Rr.set(mix(lift*.1,Rr.x,go),mix(lift*.3,Rr.y,go),mix(0,Rr.z,go));
+   const pul=(.55+.45*Math.sin(s*5.4))*sm(clamp((s-.35)/.5))*gl,pp2=V[vi].userData.parts;for(const m of pp2.cmats){m.emissive.setHex(0x0D7D3E);m.emissiveIntensity=pul*.55}pp2.edges.material.color.setHex(0x16B85A);pp2.edges.material.opacity=pul;
+  }
   hero.position.copy(P);hero.rotation.copy(Rr);hero.scale.x=lenS;
   const wU=W('ukuran');
   const L=LENS[vi]/100*lenS;
@@ -1532,25 +1847,29 @@ function frame(now,sy){
   dimM.opacity=ss(.35,.8,wU);dims.visible=dimM.opacity>0;
   if(dims.visible){const y=P.y-T/2+.05,z=4.6;dL.scale.x=L;dL.position.set(P.x,y,P.z+z);dA.position.set(P.x-L/2,y,P.z+z);dB.position.set(P.x+L/2,y,P.z+z);
     dW.position.set(P.x-L/2-1.6,y,P.z);dC.position.set(P.x-L/2-1.6,y,P.z-3);dD.position.set(P.x-L/2-1.6,y,P.z+3)}
+  if(jPh>=2){const kk=1+.12*(1-eOut(jA));C.sub(TG).multiplyScalar(kk).add(TG)}
   C.x+=spx*3.2;C.y-=spy*2;
   cam.position.copy(C);cam.fov=fov;cam.lookAt(TG);
   cam.setViewOffset(vw,vh,-ox*vw,oy*vh,vw,vh);cam.updateProjectionMatrix();
-  const sk=P.x.toFixed(2)+P.y.toFixed(2)+P.z.toFixed(2)+Rr.y.toFixed(3)+ex.toFixed(2)+vi+lenS.toFixed(3)+(asm.visible?wAsm.toFixed(3)+pT.toFixed(3):'')+show.visible;
+  const sk=(PRE.on?'p'+PRE.t.toFixed(2)+asm.position.x.toFixed(1):'')+P.x.toFixed(2)+P.y.toFixed(2)+P.z.toFixed(2)+Rr.y.toFixed(3)+ex.toFixed(2)+vi+lenS.toFixed(3)+(asm.visible?wAsm.toFixed(3)+pT.toFixed(3):'')+show.visible;
   if(sk!==lastShadow){shF++;const still=uv===0&&lenS===1;if(still||shF%3===0){lastShadow=sk;R.shadowMap.needsUpdate=true}else dirty=true}/* bayangan dihitung ulang tiap 3 frame saat bergerak: hemat GPU */
-  {const p=local(LENS[vi]/200+.25,.05,3.15);tagAt('profil',p.x,p.y,p.z,W('banding'))}
-  {const wi=W('isi'),e=ex,Lh=LENS[vi]/100;let p=local(Lh*.22,.35+e,1.2);tagAt('tAtas',p.x,p.y,p.z,wi);p=local(Lh*.06,-.35-e,2.8);tagAt('tBawah',p.x,p.y,p.z,wi)}
+  {const wbd=W('banding');const p=local(LENS[vi]/200+.25,.05,3.15);tagAt('profil',p.x,p.y,p.z,wbd,false,wbd>=.55?heroBox(0):null)}
+  {const wi=W('isi'),e=ex,Lh=LENS[vi]/100,hb=wi>=.55?Object.assign({},heroBox(e)):null;let p=local(Lh*.22,.35+e,1.2);tagAt('tAtas',p.x,p.y,p.z,wi,false,hb);p=local(Lh*.06,-.35-e,2.8);tagAt('tBawah',p.x,p.y,p.z,wi,false,hb)}
   {const y=P.y-T/2+.05,t=LENS[vi].toLocaleString('id-ID')+' mm';if(tagEls.len.textContent!==t){tagEls.len.textContent=t;tagEls.len._w=0}
    tagAt('len',P.x,y,P.z+4.6,wU,true);tagAt('lebar',P.x-L/2-1.6,y,P.z+3.2,wU,true)}
-  tagAt('balok',BX,H-1.3,-12,W('pasang')*(pT>.12?1:0));
-  {const wp=W('penutup');if(wp>.5)show.updateMatrixWorld(true);for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp)}/* HP: cukup 2 label supaya tidak bertumpuk */}
+  {const wbk=W('pasang')*(pT>.12?1:0);tagAt('balok',BX,H-1.3,-12,wbk,false,null)}
+  {const wp=W('penutup');let sb=null;if(wp>.5){show.updateMatrixWorld(true);sb=Object.assign({},showBox())}for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp,false,sb)}/* HP: cukup 2 label supaya tidak bertumpuk */
+   {const pw=PRE.on&&PRE.t>.7&&PRE.t<2.3?1:0;const p=local(LENS[vi]/200*.35,.7,0);tagAt('pre',p.x,p.y,p.z,pw,false,pw?Object.assign({},heroBox(0)):null)}}
   const t0=performance.now();R.render(S,cam);dirty=false;
   ftA=ftA*.9+(1000*dt)*.1;if(++fc%24===0){const nd=ftA>(MOB?20:18.5)?Math.max(DPRMIN,dpr-(ftA>26?.25:.12)):(ftA<15.2&&fc>240?Math.min(DPRMAX,dpr+.05):dpr);if(Math.abs(nd-dpr)>.01){dpr=nd;R.setPixelRatio(dpr);R.setSize(vw,vh,false);dirty=true}}
   if(!document.documentElement.classList.contains('gl'))document.documentElement.classList.add('gl');
 }
+if(!RM&&window.PL_preReady&&(window.PL_sy?PL_sy():scrollY)<10&&PL_preReady()){PRE.on=true;introT=1}else document.documentElement.classList.remove('pre3');
+window.PL_preGo=()=>{PRE.wait=false};if(window.PL_preGone&&PL_preGone())PRE.wait=false;
 (window.PL_ticks||(window.PL_ticks=[])).push(frame);
 if(!window.PL_loop){const lp2=t=>{requestAnimationFrame(lp2);frame(t,scrollY)};requestAnimationFrame(lp2)}
 
-})().catch(e=>{document.documentElement.classList.add('gl-off');console.warn('3D dimatikan:',e&&e.message)});
+})().catch(e=>{document.documentElement.classList.add('gl-off');window.PL_preFail&&PL_preFail();console.warn('3D dimatikan:',e&&e.message)});
 </script>
 <script>(function(){var n=document.getElementById('sn'),k=document.getElementById('sk');if(!n||!('IntersectionObserver' in window))return;
 var L={atas:'Tampak utama',banding:'Perbandingan berat',isi:'Potongan A-A',ukuran:'Denah ukuran',pasang:'Urutan pasang',proyek:'Foto lapangan',produk:'Etalase produk',faq:'Catatan'},ids=Object.keys(L),cur='';
