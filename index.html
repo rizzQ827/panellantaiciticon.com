@@ -189,7 +189,6 @@ main:focus{outline:none}
 .fab.show{transform:none}
 
 /* butiran film tipis di atas panggung 3D (desktop): menghaluskan gradasi gelap agar tidak belang */
-@media (min-width:901px){}
 /* tanpa WebGL: foto produk sebagai ganti */
 .fb{display:none}
 .no3d #stage,.no3d #tags,.gl-off #stage,.gl-off #tags{display:none}
@@ -333,21 +332,6 @@ html{scroll-snap-type:y mandatory}
 .foot{scroll-snap-align:end}
 #pasang{height:320vh;height:320svh}
 #pasang .pin{position:sticky;top:0;height:100vh;height:100svh;min-height:0}
-.tl{margin-top:30px;position:relative;overflow:hidden;max-width:520px;-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
-.tl-bar{position:relative;height:2px;background:var(--line);margin:0 0 22px 22px;width:calc(100% - 44px)}
-.tl-bar i{position:absolute;inset:0;background:var(--y);transform-origin:0 50%;transform:scaleX(0)}
-.tl-t{list-style:none;display:flex;gap:0;will-change:transform;transition:transform .6s var(--ease)}
-.tl{touch-action:pan-y}
-.tl-t li{flex:0 0 72%;padding-right:22px;opacity:.32;transition:opacity .45s var(--ease)}
-.tl-t li.on{opacity:1}.tl-t li.done{opacity:.5}
-.tl-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line);margin:-46px 0 16px;background:#0A2219;transition:background .4s,box-shadow .4s}
-.tl-ic svg{width:22px;height:22px;fill:var(--mute);transition:fill .4s,transform .6s var(--ease)}
-.tl-t li.on .tl-ic,.tl-t li.done .tl-ic{background:var(--y);box-shadow:none}
-.tl-t li.on .tl-ic svg,.tl-t li.done .tl-ic svg{fill:#0A2219}
-.tl-t li.on .tl-ic svg{transform:rotate(-10deg) scale(1.08)}
-.tl-t b{display:block;font-size:20px;font-weight:700;letter-spacing:-.01em}
-.tl-t p{margin-top:8px;font-size:15px;line-height:1.55;color:var(--mute)}
-.tl-bar{margin-top:46px}
 @media (min-width:901px){
  .beat:not(.hero):not(.end) .pin::before{background:linear-gradient(180deg,rgba(10,34,25,0),#0A2219 16%,#0A2219 84%,rgba(10,34,25,0));box-shadow:none}
 }
@@ -355,9 +339,6 @@ html{scroll-snap-type:y mandatory}
  :root{--sheet:50svh}
  .copy{height:auto;max-height:var(--sheet);border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(10,34,25,0),#0A2219 40px);padding:30px 18px calc(74px + env(safe-area-inset-bottom));overflow:hidden}
  .copy>*{zoom:var(--k,1)}
- .tl{margin-top:18px;max-width:none}
- .tl-t li{flex-basis:80%}
- .tl-t b{font-size:18px}.tl-t p{font-size:14.5px}
  .nt,.menu{}
  .menu{inset:auto;top:calc(70px + env(safe-area-inset-top));right:12px;left:auto;bottom:auto;width:min(300px,calc(100vw - 24px));max-height:calc(100svh - 100px);overflow:auto;border-radius:24px;padding:10px 18px 12px;justify-content:flex-start;box-shadow:0 24px 60px rgba(0,0,0,.5);clip-path:circle(0 at calc(100% - 26px) -30px)}
  .menu.on{clip-path:circle(160% at calc(100% - 26px) -30px)}
@@ -439,8 +420,6 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .anim .ph:not(.in) figure{clip-path:inset(14% 10% 14% 10% round 2px)}
 .ph figcaption{border-radius:2px;font-size:12px;background:rgba(13,42,31,.88);box-shadow:inset 0 0 0 1px rgba(242,238,227,.35)}
 .qs details[open] summary::after{color:var(--a)}
-.tl-ic{border-radius:8px}
-.tl-t li.on .tl-ic,.tl-t li.done .tl-ic{background:var(--y)}
 .foot{background:#081B14 linear-gradient(var(--grid) 1px,transparent 1px) 0 0/32px 32px}
 .btn .lg{margin-left:-6px}
 
@@ -544,12 +523,6 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .t-f .chips button:hover{color:var(--ink);border-color:var(--line2)}
 .t-f .chips .pill{background:var(--br);border-radius:8px}
 .t-f .chips button.on{color:#fff}
-.t-f .tl-bar{background:var(--line)}.t-f .tl-bar i{background:var(--br)}
-.t-f .tl-ic{border-radius:50%;background:var(--sf);box-shadow:inset 0 0 0 1px var(--line2)}
-.t-f .tl-ic svg{fill:var(--mute)}
-.t-f .tl-t li.on .tl-ic,.t-f .tl-t li.done .tl-ic{background:var(--br);box-shadow:none}
-.t-f .tl-t li.on .tl-ic svg,.t-f .tl-t li.done .tl-ic svg{fill:#fff;transform:none}
-.t-f .tl-t b{font-weight:600}
 /* bagian padat */
 .t-f .solid{background:var(--sf);background-image:none}
 .t-f #faq{background:var(--bg)}
@@ -778,17 +751,7 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 
 /* keunggulan: ikon bulu (panel) & beban (cor dak) */
 .t-f .wt div{grid-template-columns:auto auto 1fr}
-.wt-i{display:block;font-size:clamp(54px,6vw,92px);line-height:.85;color:var(--ink);margin-right:-6px}
-.wt-i svg{display:block;width:.74em;height:.74em;fill:currentColor}
-.wt .c .wt-i{color:var(--dim)}
-@media (max-width:900px){.wt-i{font-size:46px;margin-right:-4px}}
 /* keunggulan: survei gratis */
-.sv{display:flex;align-items:center;gap:14px;margin-top:22px;padding:12px 16px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--br) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 20%,transparent);font-size:15px;line-height:1.45;color:var(--mute);max-width:48ch}
-.sv b{display:block;color:var(--ink);font-weight:620}
-.sv-x{display:block;margin-top:2px;font-size:.93em}
-.sv-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--br)}
-.sv-i svg{width:21px;height:21px;fill:#fff}
-@media (max-width:900px){.sv{margin-top:12px;font-size:14px;line-height:1.35;padding:8px 12px 8px 8px;gap:10px;border-radius:12px}.sv-x{font-size:12.5px}.sv-i{width:30px;height:30px;border-radius:9px}.sv-i svg{width:17px;height:17px}}
 
 /* petunjuk scroll cara pasang: kapsul kecil, muncul kalau pengunjung terlihat bingung */
 .shh{position:absolute;z-index:6;left:clamp(24px,6vw,96px);bottom:clamp(28px,5vh,48px);display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border-radius:999px;background:var(--ink);color:#fff;box-shadow:0 14px 34px rgba(10,20,15,.25);opacity:0;transform:translate3d(0,14px,0) scale(.9);transform-origin:20% 50%;pointer-events:none;transition:opacity .35s,transform .55s cubic-bezier(.34,1.5,.5,1)}
@@ -882,8 +845,6 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 .t-f .foot .f-lg{width:clamp(170px,16vw,210px);height:auto;display:block}
 .t-f .foot .fm{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:10px 36px}
 .ph figure{cursor:zoom-in}
-.ph figure::after{content:"";position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230D7D3E'%3E%3Cpath d='M10 18a7.95 7.95 0 0 0 4.9-1.69l4.4 4.4 1.41-1.42-4.4-4.4A8 8 0 1 0 10 18zm0-14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z'/%3E%3Cpath d='M11 7H9v2H7v2h2v2h2v-2h2V9h-2z'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s var(--ease)}
-.ph figure:hover::after{opacity:1;transform:none}
 .lb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(8,20,15,.9);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;touch-action:pan-y}
 .lb.on{opacity:1;visibility:visible;transition:opacity .3s}
 .lb figure{margin:0;max-width:min(92vw,1100px);text-align:center}
@@ -896,7 +857,7 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 .lb button svg{width:26px;height:26px;fill:#fff}
 .lb .lx{top:calc(16px + env(safe-area-inset-top));right:16px}
 .lb .lp{left:16px;top:50%;margin-top:-26px}.lb .ln{right:16px;top:50%;margin-top:-26px}
-@media (max-width:900px){.lb .lp,.lb .ln{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));margin:0}.lb .lp{left:calc(50% - 62px)}.lb .ln{right:calc(50% - 62px)}.lb img{max-height:70svh}.ph figure::after{opacity:1;transform:none;width:32px;height:32px;right:10px;top:10px;background-size:17px}}
+@media (max-width:900px){.lb .lp,.lb .ln{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));margin:0}.lb .lp{left:calc(50% - 62px)}.lb .ln{right:calc(50% - 62px)}.lb img{max-height:70svh}}
 /* galeri: selalu muat satu layar supaya pindah bagian cukup sekali gulir/geser */
 #proyek{height:100svh;min-height:540px;display:flex;flex-direction:column;justify-content:center;padding-top:clamp(104px,15vh,140px);padding-bottom:clamp(28px,5vh,56px)}
 #proyek .wrap{width:100%;flex:1;min-height:0;display:flex;flex-direction:column}
@@ -913,6 +874,97 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 }
 @media (min-width:600px) and (max-width:900px){#proyek .ph figure{flex-basis:calc(50% - 5px)}}
 @media (max-width:380px){.t-f .top{gap:0}.t-f .hsec{font-size:13px;margin-left:10px;padding-left:10px;max-width:calc(100vw - 222px);flex-shrink:0}}
+
+/* ===== ronde 6 ===== */
+/* keunggulan: dua angka berdampingan, lega */
+.t-f .wt.vs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,40px);margin-top:clamp(28px,5vh,48px)}
+.t-f .wt.vs div{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;row-gap:6px}
+.t-f .wt.vs .k{flex:0 0 100%;font-size:14px;font-weight:600;color:var(--ink);padding:0}
+.t-f .wt.vs .c .k{color:var(--mute)}
+.t-f .wt.vs b{font-size:clamp(56px,5.6vw,88px);line-height:.9}
+.t-f .wt.vs span:not(.k){padding:0;font-size:14px}
+.t-f .wt.vs em{flex:0 0 100%;margin-top:8px}
+.t-f .banding .note,.t-f #banding .note{display:block;margin-top:clamp(20px,3vh,32px);font-size:13px;color:var(--dim)}
+.sv2{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:14px;color:var(--mute)}
+.sv2 svg{width:18px;height:18px;fill:var(--br)}
+/* ukuran: pilihan 4 x 2 rata */
+.t-f .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:440px}
+.t-f .chips button{padding:0 4px;justify-content:center;text-align:center}
+/* garis ukur 3D: label hijau jelas */
+.t-f .tag.big{color:var(--br);box-shadow:inset 0 0 0 1.5px var(--br),0 6px 16px rgba(0,0,0,.08);font-size:14px;padding:6px 10px;border-radius:8px}
+/* galeri: tanpa ikon zoom, tap tetap membuka foto besar */
+.ph figure{cursor:zoom-in}
+/* timeline pemasangan: segmen progres + kartu langkah */
+.tl{margin-top:clamp(22px,4vh,36px);max-width:460px;position:relative;touch-action:pan-y}
+.tl-hd{display:flex;align-items:center;gap:16px}
+.tl-n{flex:none;font:600 13px/1 "Archivo",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.tl-n b{color:var(--br);font-size:22px;font-weight:700;letter-spacing:-.02em;margin-right:2px}
+.tl-seg{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.tl-seg i{position:relative;height:5px;border-radius:3px;background:var(--sf2);overflow:hidden}
+.tl-seg i::after{content:"";position:absolute;inset:0;border-radius:3px;background:var(--br);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.tl-seg i.f::after{transform:none}
+.tl-t{list-style:none;display:grid;margin-top:20px;padding:0}
+.tl-t li{grid-area:1/1;display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;opacity:0;transform:translate3d(28px,0,0);transition:opacity .4s var(--ease),transform .6s var(--ease);pointer-events:none}
+.tl-t li.done{transform:translate3d(-28px,0,0)}
+.tl-t li.on{opacity:1;transform:none;pointer-events:auto;transition-delay:.08s}
+.tl-ic{grid-row:1/3;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--br);box-shadow:0 10px 22px color-mix(in srgb,var(--br) 28%,transparent)}
+.tl-ic svg{width:24px;height:24px;fill:#fff}
+.tl-t b{display:block;font-size:20px;font-weight:650;letter-spacing:-.01em;color:var(--ink);padding-top:3px}
+.tl-t p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.tl-t li,.tl-seg i::after{transition:none}}
+/* preloader: halaman dikunci */
+html.pre3,html.pre3 body{overflow:hidden;overscroll-behavior:none}
+@media (max-width:900px){
+ :root{--dock:56px;--sheet:46svh}
+ /* galeri HP: bento grid satu layar */
+ #proyek .ph{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;scroll-snap-type:none;padding:0 18px}
+ #proyek .ph figure{flex:none;margin:0!important;grid-column:auto;grid-row:auto}
+ #proyek .ph figure:first-child{grid-column:1;grid-row:1/3}
+ #proyek .ph figure:nth-child(4){grid-column:1;grid-row:3}
+ #proyek .ph figure:nth-child(5){grid-column:2;grid-row:3}
+ #proyek .ph figcaption{left:8px;bottom:8px;font-size:11.5px;padding:6px 9px}
+ /* dok tombol lebih ramping */
+ .t-f .fab,.t-f .fab.btn-g,.t-f .cfab{height:var(--dock)!important;border-radius:14px}
+ .t-f .beat:not(.hero) .copy{padding-top:28px;padding-bottom:calc(var(--dock) + 30px + env(safe-area-inset-bottom))}
+ #proyek{padding-bottom:calc(var(--dock) + 28px + env(safe-area-inset-bottom))}
+ .tl{max-width:none}
+ .tl-t{margin-top:14px}
+ .tl-t b{font-size:17px}
+ .tl-t p{font-size:14px}
+ .tl-ic{width:44px;height:44px;border-radius:13px}
+ .tl-ic svg{width:21px;height:21px}
+ .t-f .chips{max-width:none;gap:6px}
+ .t-f .wt.vs b{font-size:46px}
+ .t-f .wt.vs .k{font-size:13px}
+ .t-f #banding .note{display:none}
+ /* menu: lebih ringkas, tombol bawah satu baris */
+ .t-f .menu-l a{padding:11px 14px!important;font-size:16px!important}
+ .menu-f a{height:50px;padding:0 10px;gap:8px;font-size:15px;white-space:nowrap}
+ .menu-f a svg{width:20px;height:20px}
+}
+@media (max-width:900px) and (max-height:720px){:root{--sheet:50svh}}
+@media (max-width:900px) and (max-height:640px){.t-f .menu-l a{padding:8px 14px!important;font-size:15px!important}.t-f .menu-l a svg{width:19px;height:19px}}
+@media (max-width:380px),(max-width:900px) and (max-height:700px){:root{--dock:50px}.t-f .fab span{font-size:15px}.t-f .fab.btn-g svg,.t-f .cfab svg{width:21px;height:21px}}
+@media (max-width:380px){
+ .t-f .tag:not(.big) span{font-size:11.5px;padding:5px 8px}
+ .t-f .tag.big{font-size:12px;padding:4px 7px}
+ .menu-f{grid-template-columns:1fr 1.4fr}
+ .t-f .wt.vs{gap:14px}
+ .t-f .wt.vs b{font-size:40px}
+}
+/* tablet: isi rata tengah seperti desktop */
+@media (min-width:600px) and (max-width:900px){
+ .t-f .beat .copy{text-align:center}
+ .t-f .beat .copy>*{max-width:560px;margin-left:auto;margin-right:auto}
+ .t-f .hero .copy{align-items:center!important;text-align:center}
+ .t-f .beat .cta,.t-f .hero .cta{justify-content:center!important}
+ .t-f .rd,.t-f .kv{justify-content:center}
+ .t-f .wt.vs div{justify-content:center}
+ .t-f .end .copy{align-items:center}
+ .tl-hd{max-width:460px}
+ .tl-t li{text-align:left;max-width:460px;margin:0 auto;width:100%}
+ .t-f .fx{justify-content:center}
+}
 </style>
 </head>
 <body>
@@ -959,8 +1011,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  <div class="tag" data-t="profil"><i></i><span>Sisi lidah–alur, saling mengunci</span></div>
  <div class="tag" data-t="tAtas"><i></i><span>Tulangan baja atas</span></div>
  <div class="tag" data-t="tBawah"><i></i><span>Tulangan baja bawah</span></div>
- <div class="tag big" data-t="len">2.470 mm</div>
- <div class="tag big" data-t="lebar">600 mm</div>
+ <div class="tag big" data-t="len">Panjang 2.470 mm</div>
+ <div class="tag big" data-t="lebar">Lebar 600 mm</div>
  <div class="tag" data-t="balok"><i></i><span>Balok baja WF</span></div>
  <div class="tag" data-t="utuh"><i></i><span>Panel utuh, siap kirim</span></div>
  <div class="tag" data-t="kawat"><i></i><span>Tulangan di dalam panel</span></div>
@@ -979,7 +1031,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  </div>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu bagian halaman" hidden>
- <div class="menu-h"><img src="assets/images/citicon-logo.svg" alt="" width="110" height="26"><span>Panel lantai</span></div>
+ <div class="menu-h"><img src="assets/images/citicon-logo.svg" alt="" width="110" height="26"></div>
  <nav class="menu-l">
   <i class="menu-p" aria-hidden="true"></i>
   <a href="#atas" data-ic="home"><svg><use href="#i-home"/></svg>Beranda</a>
@@ -1017,13 +1069,12 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-unggul"/></svg></span>
   <div class="copy">
    <h2 class="h2">Panel lantai vs cor dak: sepertiga beratnya.</h2>
-   <p class="p">Cor dak butuh bekisting, perancah, rakit besi di lokasi, lalu menunggu beton kering. Panel datang sudah bertulang, tinggal diletakkan di atas balok.</p>
-   <p class="sv"><span class="sv-i"><svg aria-hidden="true"><use href="#i-survei"/></svg></span><span><b>Gratis survei lokasi se-Jawa Timur</b><span class="sv-x">Tim kami cek proyekmu dulu sebelum kamu pesan.</span></span></p>
-   <div class="wt" aria-label="Perkiraan berat per meter persegi">
-    <div><i class="wt-i"><svg aria-hidden="true"><use href="#i-berat"/></svg></i><b>98</b><span>kg/m² · panel 12,5 cm</span><em style="--w:34%"></em></div>
-    <div class="c"><i class="wt-i"><svg aria-hidden="true"><use href="#i-beban"/></svg></i><b>288</b><span>kg/m² · cor dak 12 cm</span><em style="--w:100%"></em></div>
+   <p class="p">Cor dak butuh bekisting, perancah, dan waktu kering. Panel datang sudah bertulang, tinggal diletakkan di atas balok.</p>
+   <div class="wt vs" aria-label="Perkiraan berat per meter persegi">
+    <div><span class="k">Panel lantai 12,5 cm</span><b>98</b><span>kg/m²</span><em style="--w:34%"></em></div>
+    <div class="c"><span class="k">Cor dak 12 cm</span><b>288</b><span>kg/m²</span><em style="--w:100%"></em></div>
    </div>
-   <p class="note">Perkiraan kami: berat jenis lapangan panel 780 kg/m³ (data pabrik) dibanding beton bertulang ± 2.400 kg/m³.</p>
+   <p class="note">Perkiraan: berat jenis panel 780 kg/m³ dibanding beton bertulang ± 2.400 kg/m³.</p>
   </div>
  </div>
 </section>
@@ -1057,7 +1108,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   <div class="copy">
    <h2 class="h2">Cara pasang panel lantai, satu per satu.</h2>
    <div class="tl" id="tl">
-    <div class="tl-bar" aria-hidden="true"><i id="tlb"></i></div>
+    <div class="tl-hd" aria-hidden="true"><span class="tl-n"><b id="tln">01</b> / 04</span><span class="tl-seg"><i></i><i></i><i></i><i></i></span></div>
     <ol class="tl-t" id="tlt">
      <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t1"/></svg></span><b>Balok siap</b><p>Balok baja WF atau balok beton terpasang rata, jaraknya sesuai panjang panel.</p></li>
      <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t2"/></svg></span><b>Panel diletakkan</b><p>Tiap panel ditumpu di kedua ujung, dirapatkan lewat sisi lidah dan alurnya.</p></li>
@@ -1089,6 +1140,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
    <h2 class="h2">Utuh dari pabrik, tinggal pasang.</h2>
    <p class="p">Tulangan sudah tertanam di dalam, sisi lidah dan alurnya siap dikunci. Kirim luas lantai dan lokasi proyek, admin balas dengan harga sampai lokasi.</p>
    <div class="cta"><a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau pesan panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …"><svg><use href="#wa"/></svg>Chat admin sekarang</a></div>
+   <p class="sv2"><svg aria-hidden="true"><use href="#i-survei"/></svg>Gratis survei lokasi se-Jawa Timur</p>
   </div>
  </div>
 </section>
@@ -1198,10 +1250,10 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  hnL.forEach(function(a){a.addEventListener('mouseenter',function(){hnH=a;hnPlace()});a.addEventListener('focus',function(){hnH=a;hnPlace()});a.addEventListener('blur',function(){hnH=null;hnPlace()})});
  var hnN=document.getElementById('hn');if(hnN)hnN.addEventListener('mouseleave',function(){hnH=null;hnPlace()});addEventListener('resize',function(){setTimeout(hnPlace,60)});
  var mP=null;function mPlace(){if(!mP)mP=document.querySelector('.menu-p');var a=document.querySelector('.menu-l a.on');if(!mP)return;if(!a){mP.style.height='0px';return}mP.style.height=a.offsetHeight+'px';mP.style.transform='translate3d(0,'+a.offsetTop+'px,0)'}
- var tlEl=document.getElementById('pasang'),tlT=document.getElementById('tlt'),tlB=document.getElementById('tlb'),tlI=[].slice.call(document.querySelectorAll('[data-tl]')),tlOn=-1,tlP=-1;
+ var tlEl=document.getElementById('pasang'),tlT=document.getElementById('tlt'),tlN=document.getElementById('tln'),tlS=[].slice.call(document.querySelectorAll('.tl-seg i')),tlI=[].slice.call(document.querySelectorAll('[data-tl]')),tlOn=-1,tlP=-1;
  var beats=[].slice.call(document.querySelectorAll('.beat')),copies=beats.map(function(b){return b.querySelector('.copy')}),G=[],SEC=[],TLW=0,PR=null,VH=1,DH=1;
  function meas(){var y=PL_sy();VH=innerHeight;DH=de.scrollHeight-VH;G=beats.map(function(b){var r=b.getBoundingClientRect();return{t:r.top+y,h:b.offsetHeight}});
-  TLW=tlI.length>1?tlI[1].offsetLeft-tlI[0].offsetLeft:0;SEC=ids.map(function(id){var s=document.getElementById(id);return s?s.getBoundingClientRect().top+y:1e9});var p=document.getElementById('proyek').getBoundingClientRect();PR={t:p.top+y,b:p.bottom+y}}
+  SEC=ids.map(function(id){var s=document.getElementById(id);return s?s.getBoundingClientRect().top+y:1e9});var p=document.getElementById('proyek').getBoundingClientRect();PR={t:p.top+y,b:p.bottom+y}}
  addEventListener('resize',meas);addEventListener('load',meas);document.fonts&&document.fonts.ready.then(meas);meas();
  var ss=function(a,b,x){var t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)},prev={},wtDone=false;
  var nt=document.getElementById('nt'),ntl=document.getElementById('ntl'),menu=document.getElementById('menu'),mls=[].slice.call(menu.querySelectorAll('a')),mids=mls.map(function(a){return a.getAttribute('href').slice(1)}),MS=[];
@@ -1216,8 +1268,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  function ui(y){
   if(tlEl){var pg=G[4]||{t:tlEl.offsetTop,h:tlEl.offsetHeight},pp=Math.min(1,Math.max(0,(y-pg.t)/Math.max(1,pg.h-VH)));window.PL_pp=pp;
    var inP=y>=pg.t-4&&y<=pg.t+pg.h-VH+4&&pp<.97&&!de.classList.contains('mopen'),nw=performance.now();if(!inP){shLast=nw;shSet(false)}else if(nw-shLast>2400)shSet(true);
-   if(Math.abs(pp-tlP)>.0005){if(tlP>=0&&Math.abs(pp-tlP)>.003){shLast=nw;shSet(false)}tlP=pp;tlB.style.transform='scaleX('+pp.toFixed(4)+')';
-    var on=Math.round(pp*(tlI.length-1));if(on!==tlOn){tlOn=on;var sw=tlI.length>1?tlI[1].offsetLeft-tlI[0].offsetLeft:0;tlT.style.transform='translate3d('+(-on*sw)+'px,0,0)';tlI.forEach(function(li,k){li.classList.toggle('on',k===on);li.classList.toggle('done',k<on)})}}}
+   if(Math.abs(pp-tlP)>.0005){if(tlP>=0&&Math.abs(pp-tlP)>.003){shLast=nw;shSet(false)}tlP=pp;
+    var on=Math.round(pp*(tlI.length-1));if(on!==tlOn){tlOn=on;if(tlN)tlN.textContent='0'+(on+1);tlS.forEach(function(sg,k){sg.classList.toggle('f',k<=on)});tlI.forEach(function(li,k){li.classList.toggle('on',k===on);li.classList.toggle('done',k<on)})}}}
   var s=y>40;if(prev.s!==s){prev.s=s;top.classList.toggle('s',s)}
   var pa=y>VH*.8;if(prev.pa!==pa){prev.pa=pa;var hnv=top.querySelector('.hn'),bx0=hnv&&hnv.offsetParent?hnv.getBoundingClientRect().left:null;top.classList.toggle('past',pa);if(bx0!==null&&!RMm){var bx1=hnv.getBoundingClientRect().left;hnv.style.transition='none';hnv.style.transform='translate3d('+(bx0-bx1)+'px,0,0)';void hnv.offsetWidth;hnv.style.transition='transform .8s cubic-bezier(.16,1,.3,1)';hnv.style.transform=''}}
   var ma='';MS.forEach(function(t,k){if(t-y<VH*.5)ma=mids[k]});if(prev.ma!==ma){prev.ma=ma;var lab='Menu',ic='home';mls.forEach(function(l){var on=l.getAttribute('href')==='#'+ma;l.classList.toggle('on',on);if(on){lab=l.lastChild.textContent;ic=l.dataset.ic||ic}});mPlace();document.getElementById('ntu').setAttribute('href','#i-'+ic);var hs=document.getElementById('hsec');if(hs&&hs.textContent!==(ma?lab:'')){hs.textContent=ma?lab:'';hs.classList.remove('sw');void hs.offsetWidth;hs.classList.add('sw')}if(ntl.textContent!==lab){ntl.textContent=lab;ntl.classList.remove('sw');void ntl.offsetWidth;ntl.classList.add('sw')}}
@@ -1254,8 +1306,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  (function(){if(!matchMedia('(pointer:fine)').matches||RMm)return;var secs=[].slice.call(document.querySelectorAll('main > section, .foot')),busy=0,acc=0,accT=0,qT=0,qD=0,quiet=0;
   function pts(){var vh=innerHeight,P=[];secs.forEach(function(e){var t=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight;P.push(t);if(e.id==='pasang'){for(var k=1;k<=3;k++)P.push(t+(h-vh)*k/3)}else if(h>vh+4)P.push(t+h-vh)});var mx=de.scrollHeight-vh;return P.map(function(v){return Math.min(mx,Math.round(v))}).sort(function(a,b){return a-b})}
   function free(y,dir){var vh=innerHeight;for(var i=0;i<secs.length;i++){var e=secs[i];if(e.id==='pasang')continue;var t=e.getBoundingClientRect().top+scrollY,h=e.offsetHeight;if(h>vh*1.25&&y>=t-2&&y+vh<=t+h+2){return dir>0?y+vh<t+h-2:y>t+2}}return false}
-  function ease(t){return t===1?1:1-Math.pow(2,-9*t)*(1-t*.02)}/* cepat di awal, mendarat lembut */
-  function go(to){var from=scrollY,d=to-from;if(Math.abs(d)<2)return;busy=1;var dur=Math.min(900,Math.max(560,Math.abs(d)/innerHeight*620)),s=performance.now();
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}/* mulai pelan, mendarat pelan: tidak terasa ditarik */
+  function go(to){var from=scrollY,d=to-from;if(Math.abs(d)<2)return;busy=1;var dur=Math.min(1100,Math.max(780,Math.abs(d)/innerHeight*800)),s=performance.now();
    (function f(n){var k=Math.max(0,Math.min(1,(n-s)/dur));scrollTo(0,from+d*ease(k));if(k<1)requestAnimationFrame(f);else{busy=0;quiet=1}})(s)}
   function step(dir){var y=scrollY,P=pts(),t=null;if(dir>0){for(var i=0;i<P.length;i++)if(P[i]>y+2){t=P[i];break}}else{for(var j=P.length-1;j>=0;j--)if(P[j]<y-2){t=P[j];break}}if(t!==null)go(t)}
   addEventListener('wheel',function(e){if(e.ctrlKey||de.classList.contains('lock'))return;var dir=e.deltaY>0?1:e.deltaY<0?-1:0;if(!dir)return;
@@ -1265,6 +1317,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
    if(free(scrollY,dir))return;e.preventDefault();if(n-accT>260)acc=0;accT=n;acc+=Math.abs(e.deltaY);if(acc<18)return;acc=0;step(dir)},{passive:false});
   addEventListener('keydown',function(e){var tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg)||e.target.isContentEditable)return;var k=e.key,dir=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!dir||free(scrollY,dir))return;e.preventDefault();if(!busy)step(dir)});
   window.PL_to=function(y){go(Math.max(0,y))}})();
+ /* selama preloader: halaman dikunci, tidak bisa digulir */
+ (function(){function blk(e){if(de.classList.contains('pre3'))e.preventDefault()}addEventListener('wheel',blk,{passive:false});addEventListener('touchmove',blk,{passive:false});addEventListener('keydown',function(e){if(de.classList.contains('pre3')&&/Arrow|Page|Home|End|^ $/.test(e.key))e.preventDefault()})})();
  var ticks=window.PL_ticks||(window.PL_ticks=[]);window.PL_loop=1;
  function loop(t){requestAnimationFrame(loop);if(anim&&!de.classList.contains('anim'))de.classList.add('anim');var y=PL_sy();ui(y);for(var k=0;k<ticks.length;k++)ticks[k](t,y)}
  requestAnimationFrame(loop);
@@ -1479,10 +1533,10 @@ const setV=i=>{if(i===vi)return;V[vi].visible=false;vi=i;V[vi].visible=true;wind
 const explode=(g,e)=>{const P=g.userData.parts;P.slices.forEach(m=>m.position.y=m.userData.base+m.userData.dir*e);P.meshes.forEach(m=>m.position.y=m.userData.base+m.userData.dir*e)};
 
 /* --- garis ukur kuning (bagian ukuran) --- */
-const dimM=new THREE.MeshBasicMaterial({color:0xF2EEE3,transparent:true,opacity:0,depthWrite:false,fog:false});
+const dimM=new THREE.MeshBasicMaterial({color:0x0D7D3E,transparent:true,opacity:0,depthWrite:false,fog:false,toneMapped:false});
 const dims=new THREE.Group();S.add(dims);
 const bx=(x,y,z)=>new THREE.Mesh(new THREE.BoxGeometry(x,y,z),dimM);
-const dL=bx(1,.07,.07),dA=bx(.07,.07,1.4),dB=dA.clone(),dW=bx(.07,.07,6),dC=bx(1.4,.07,.07),dD=dC.clone();dims.add(dL,dA,dB,dW,dC,dD);
+const DT=.16,dL=bx(1,DT,DT),dA=bx(DT,DT,1.8),dB=dA.clone(),dW=bx(DT,DT,6),dC=bx(1.8,DT,DT),dD=dC.clone();dims.add(dL,dA,dB,dW,dC,dD);
 
 await yieldM();
 /* --- rangka lantai 2: kolom, balok WF, 7 panel --- */
@@ -1523,15 +1577,21 @@ const segZ=(z0,z1,y0,y1)=>{const w=z1-z0,h=y1-y0;wr.add(box(1.2,h,w,wallM(w,h),B
 {const L0=-BZ+.9,L1=BZ-.9,d=[4,13],dh=21;segZ(L0,d[0],0,WH);segZ(d[1],L1,0,WH);segZ(d[0],d[1],dh,WH);
  wr.add(box(.3,dh,d[1]-d[0],new THREE.MeshStandardMaterial({color:0x6E5A45,roughness:.7}),BX+.2,WY+dh/2,(d[0]+d[1])/2))}
 /* tangga beton di luar sisi kiri, naik dari depan ke belakang */
-const stair=new THREE.Group();bld.add(stair);
-{const n=16,rise=(H-1)/n,run=2.3,w=6,x0=-BX-2.2-w;for(let k=0;k<n;k++){const z=BZ-4-k*run;stair.add(box(w,rise*(k+1),run,conM,x0+w/2,WY+rise*(k+1)/2,z))}
- const zt=BZ-4-n*run;stair.add(box(w+2.2,1,6,conM,x0+w/2+1.1,H-.5,zt-1.8));
- const ln=Math.hypot(n*run,H),rl=new THREE.Mesh(new THREE.CylinderGeometry(.18,.18,ln,8),frM);rl.position.set(x0+.3,WY+H/2+4,BZ-4-n*run/2);rl.rotation.x=-Math.atan2(n*run,H);rl.castShadow=true;stair.add(rl);
- for(let k=0;k<=n;k+=4){const z=BZ-4-k*run,y=WY+rise*k;stair.add(box(.25,4,.25,frM,x0+.3,y+2,z))}}
+const stair=new THREE.Group();bld.add(stair);let STZ=[-20,-14];
+{const n=16,rise=H/n,run=2.2,w=6,x0=-BX-1.2-w,zs=BZ+3;/* tangga naik dari depan rumah, menempel dinding kiri, mendarat di bordes depan pintu lantai 2 */
+ for(let k=0;k<n;k++){const z=zs-k*run-run/2;stair.add(box(w,rise*(k+1),run,conM,x0+w/2,WY+rise*(k+1)/2,z))}
+ const zt=zs-n*run,LD=7;stair.add(box(w,H,LD,conM,x0+w/2,WY+H/2,zt-LD/2));/* bordes atas sejajar lantai 2 */
+ const ang=Math.atan2(H,n*run),ln=Math.hypot(n*run,H),rl=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,ln,8),frM);rl.position.set(x0+.3,WY+H/2+3.2,zs-n*run/2);rl.rotation.x=-(Math.PI/2-ang);rl.castShadow=true;stair.add(rl);
+ for(let k=0;k<=n;k+=4){const z=zs-k*run,y=WY+rise*k;stair.add(box(.22,3.2,.22,frM,x0+.3,y+1.6,z))}
+ const r2=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,LD,8),frM);r2.rotation.x=Math.PI/2;r2.position.set(x0+.3,WY+H+3.2,zt-LD/2);stair.add(r2);
+ for(const z of[zt,zt-LD])stair.add(box(.22,3.2,.22,frM,x0+.3,WY+H+1.6,z));
+ STZ=[zt-LD+.6,zt-.6]}
 /* stek kolom untuk lantai 3 */
-const stub=[];for(const x of[-BX,BX])for(const z of[-BZ,BZ]){const c=box(1.8,5,1.8,stM,x,H+2.5,z);bld.add(c);stub.push(c)}
+const stub=[];for(const x of[-BX,BX])for(const z of[-BZ,BZ]){const c=box(1.8,5,1.8,stM,x,H+2.5,z);c.geometry.translate(0,2.5,0);c.position.y=H;bld.add(c);stub.push(c)}
+/* rumah utuh: kolom baja naik sampai atap; rumah terbuka: tinggal stek pendek */
+const stubSet=c=>{const sy=1+c*((T+19)/5-1);for(const o of stub){o.scale.y=sy;o.position.y=H}};
 /* tumpukan panel di palet, siap dinaikkan */
-const pal=new THREE.Group();bld.add(pal);pal.position.set(-BX-14,0,BZ-6);pal.rotation.y=.12;
+const pal=new THREE.Group();bld.add(pal);pal.position.set(BX+15,0,-BZ+8);pal.rotation.y=Math.PI/2+.1;/* palet di sisi kanan belakang, tidak menghalangi tangga */
 {const woodM=new THREE.MeshStandardMaterial({color:0x8B7355,roughness:.85});pal.add(box(25,1,7,woodM,0,.9,0));
  const pM=new THREE.MeshStandardMaterial({color:0xEDEEEA,roughness:.95});for(let k=0;k<4;k++)pal.add(box(24.7,1.25,6,pM,0,2.05+k*1.3,0))}
 /* --- rumah jadi (khusus intro): dinding depan & kiri lantai dasar, dinding lantai 2, atap. Dibuka saat intro supaya lantai panelnya terlihat --- */
@@ -1551,7 +1611,7 @@ const shl=new THREE.Group();asm.add(shl);shl.visible=false;const shP=[];
  /* lantai 2 */
  const UY=H+T,UH=19;
  wall(part([0,.25,1],.14),'x',BZ,[X0,-7,-1,1,7,X1],[0,7,16,UH],[[-7,-1,7,16],[1,7,7,16]],UY);
- wall(part([-1,.25,0],.18),'z',-BX,[Z0,-12,-4,4,12,Z1],[0,7,16,UH],[[-12,-4,7,16],[4,12,7,16]],UY);
+ wall(part([-1,.25,0],.18),'z',-BX,[Z0,STZ[0],STZ[1],-6,2,8,14,Z1],[0,7,16,UH],[[STZ[0],STZ[1],0,16,'d'],[-6,2,7,16],[8,14,7,16]],UY);
  wall(part([0,.25,-1],.18),'x',-BZ,[X0,X1],[0,UH],[],UY);
  wall(part([1,.25,0],.14),'z',BX,[Z0,Z1],[0,UH],[],UY);
  /* atap pelana, bubungan searah panjang rumah */
@@ -1660,7 +1720,7 @@ function tagAt(k,x,y,z,w,big,obs){const el=tagEls[k];if(!el)return;let on=w>=.55
   if(!on)return;
   const ci=Math.round(u);let lo=12,hi=vw-12;if(!MOBL&&FW[ci]&&ci>0&&ci<NK){lo=Math.max(12,FX[ci]-FW[ci]/2-80);hi=Math.min(vw-12,FX[ci]+FW[ci]/2+80)}/* desktop: label tidak masuk ke kolom teks */
   const ax=(Q.x*.5+.5)*vw,ay=(-Q.y*.5+.5)*vh;
-  if(big){if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}let sx=ax-el._w/2;sx=Math.max(lo,Math.min(sx,hi-el._w));el.style.transform=`translate3d(${sx.toFixed(1)}px,${(ay-el._h-10).toFixed(1)}px,0)`;return}
+  if(big){if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}/* label ukuran di luar garis: 'b' di bawah garis panjang, 'l' di kiri garis lebar */let sx=big==='l'?ax-el._w-12:ax-el._w/2,sy2=big==='b'?ay+10:big==='l'?ay-el._h/2:ay-el._h-10;sx=Math.max(lo,Math.min(sx,hi-el._w));el.style.transform=`translate3d(${sx.toFixed(1)}px,${sy2.toFixed(1)}px,0)`;placed.push([sx,sy2,sx+el._w,sy2+el._h]);return}
   const sp=el._sp;if(!el._sw){el._sw=sp.offsetWidth;el._sh=sp.offsetHeight}const sw=el._sw,sh=el._sh;
   const cf=TC[k]||TC.profil,m=MOBL?.72:1,a=Math.round(cf.a*m*.7);
   const top0=(document.getElementById('top').offsetHeight||64)+8,bot0=(MOBL?Math.min(vh,curCT):vh)-10;
@@ -1672,7 +1732,7 @@ function tagAt(k,x,y,z,w,big,obs){const el=tagEls[k];if(!el)return;let on=w>=.55
     const of=Math.max(0,lo-x0)+Math.max(0,x0+sw-hi)+Math.max(0,top0-y0)+Math.max(0,y0+sh-bot0);if(of>0)pen+=4000+of*30;
     if(pen>=bs)continue;
     /* tumpang tindih dengan objek 3D: cek titik-titik di dalam kotak label (+6px) */
-    if(H0.length){let hit=0;for(const h of H0){if(x0-6>h.r||x0+sw+6<h.l||y0-6>h.b||y0+sh+6<h.t)continue;let n=0;for(let ix=0;ix<6;ix++)for(let iy=0;iy<3;iy++)if(inH(h,x0-6+(sw+12)*ix/5,y0-6+(sh+12)*iy/2))n++;hit+=n/18*h.w}pen+=hit*1100}
+    if(H0.length){let hit=0;for(const h of H0){if(x0-6>h.r||x0+sw+6<h.l||y0-6>h.b||y0+sh+6<h.t)continue;let n=0;for(let ix=0;ix<6;ix++)for(let iy=0;iy<3;iy++)if(inH(h,x0-6+(sw+12)*ix/5,y0-6+(sh+12)*iy/2))n++;hit+=n/18*h.w}pen+=hit*(MOBL?3200:1400)}
     for(const r of placed){const ox=Math.min(x0+sw,r[2])-Math.max(x0,r[0]),oy=Math.min(y0+sh,r[3])-Math.max(y0,r[1]);if(ox>-8&&oy>-6)pen+=1500+Math.max(0,ox)*Math.max(0,oy)*.5}
     if(sx===cf.sx)pen-=4;if(sy===cf.sy)pen-=4;
     if(pk&&pk[0]===sx&&pk[1]===sy)pen-=28;/* jangan gampang pindah sisi */
@@ -1722,7 +1782,7 @@ function frame(now,sy){
   const idle=RM?0:Math.max(0,1-u*1.4),moving=Math.abs(spx-px)+Math.abs(spy-py)>.0005;
   const amb=!MOB&&!RM;
   const key=u.toFixed(4)+'|'+pT.toFixed(4)+'|'+lenS.toFixed(4)+'|'+vi+'|'+vw+'x'+vh+'|'+jPh+jA.toFixed(3)+(PRE.on?'|p'+PRE.t.toFixed(3):'');
-  if(key===lastKey&&!dirty&&introT>=1&&!moving&&((idle===0&&!amb)||(++ambF&1)))return;lastKey=key;/* saat diam, gerak melayang & kamera ambient cukup 30fps (hemat baterai HP) */
+  if(key===lastKey&&!dirty&&introT>=1&&!moving&&idle===0&&!amb)return;lastKey=key;/* gerak melayang & ambient tetap 60fps supaya halus; beban dijaga DPR adaptif */
   const i0=Math.min(NK-1,Math.floor(u)),i1=i0+1,f=u-i0,A=shot(KEYS[i0]),B=shot(KEYS[i1]),fe=sm(clamp(f));
   curCT=MOBL?mix(CT[i0]??vh,CT[i1]??vh,fe):1e4;
   const W=k=>Math.max(0,1-Math.abs(u-KEYS.indexOf(k)));
@@ -1749,7 +1809,7 @@ function frame(now,sy){
     const dropT=u>4.2?Math.max(pT,clamp((u-4)*4)):pT*clamp(wAsm*2-1);
     others.forEach((o,j)=>{const d=eOut(clamp((dropT-.1-j*.06)/.13));o.position.y=H+(1-d)*44;o.rotation.z=(1-d)*.25*(j%2?1:-1);o.visible=d>0})}
   /* langkah terakhir (siap finishing): dinding & atap kembali, jadi rumah utuh */
-  if(!PRE.on){const fin=asm.visible?sm(clamp((pT-.84)/.15)):0;shl.visible=fin>0;if(fin>0)shP.forEach(g=>shSet(g,1-fin))}
+  if(!PRE.on){const fin=asm.visible?sm(clamp((pT-.84)/.15)):0;shl.visible=fin>0;if(fin>0)shP.forEach(g=>shSet(g,1-fin));stubSet(fin)}
   if(u>3&&u<4){P.z+=34*Math.sin(Math.PI*clamp((fe-.12)/.8))}
   if(u>3&&u<=4.0001){const land=sm(clamp((pT-.58)/.24));P.y=mix(P.y,HY,u>=3.98?land:0)}
   if(u>4)P.y=mix(mix(H+17,HY,sm(clamp((pT-.58)/.24))),HY,clamp((u-4)*3));
@@ -1758,7 +1818,7 @@ function frame(now,sy){
   if(GR){const hw=1-sm(clamp(u*1.4)),gu=GR.material.userData.gu;GR.material.opacity=.3+.7*(1-hw)+.7*hw;gu.uHM.value=hw;gu.uHC.value.set(P.x,-(P.z-6));gu.uHR.value=LENS[vi]/100*.8+10}
   if(PRE.on){/* intro: rumah jadi -> satu panel lantainya ternyata Citicon -> panel naik, jadi tokoh di hero */
    const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-1.3)/.8)),go=sm(clamp((s-1.8)/1.5)),aw=sm(clamp((s-1.9)/1.2)),gl=1-sm(clamp((s-2.1)/.6));
-   asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=s>1.2);
+   asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=true);stubSet(1-sm(clamp((s-.59)/.7)));
    shl.visible=s<1.6;if(shl.visible)shP.forEach(g=>shSet(g,sm(clamp((s-.45-g.userData.dl)/.7))));beams.forEach(b=>b.position.y=H);others.forEach(o=>{o.position.y=H;o.rotation.z=0;o.visible=true});asm.position.set(-aw*90,0,-aw*600);hero.visible=true;
    const ang=s*.05-.08,dx=ph.c[0]-ph.t[0],dz=ph.c[2]-ph.t[2],ca=Math.cos(ang),sa=Math.sin(ang),hx=ph.t[0]+dx*ca-dz*sa,hz=ph.t[2]+dx*sa+dz*ca;
    C.set(mix(hx,C.x,go),mix(ph.c[1],C.y,go),mix(hz,C.z,go));TG.set(mix(ph.t[0],TG.x,go),mix(ph.t[1],TG.y,go),mix(ph.t[2],TG.z,go));fov=mix(ph.f,fov,go);ox=mix(0,ox,go);oy=mix(ph.oy,oy,go);
@@ -1782,13 +1842,13 @@ function frame(now,sy){
   cam.position.copy(C);cam.fov=fov;cam.lookAt(TG);
   cam.setViewOffset(vw,vh,-ox*vw,oy*vh,vw,vh);cam.updateProjectionMatrix();
   const sk=(PRE.on?'p'+PRE.t.toFixed(2)+asm.position.x.toFixed(1):'')+P.x.toFixed(2)+P.y.toFixed(2)+P.z.toFixed(2)+Rr.y.toFixed(3)+ex.toFixed(2)+vi+lenS.toFixed(3)+(asm.visible?wAsm.toFixed(3)+pT.toFixed(3):'')+show.visible;
-  if(sk!==lastShadow){shF++;const still=uv===0&&lenS===1;if(still||shF%3===0){lastShadow=sk;R.shadowMap.needsUpdate=true}else dirty=true}/* bayangan dihitung ulang tiap 3 frame saat bergerak: hemat GPU */
+  if(sk!==lastShadow){shF++;const still=uv===0&&lenS===1;if(still||!MOB||shF%2===0){lastShadow=sk;R.shadowMap.needsUpdate=true}else dirty=true}/* bayangan ikut tiap frame (HP tiap 2 frame) supaya tidak patah-patah */
   placed.length=0;{const ci=Math.round(u),cp=beats[ci]&&beats[ci].querySelector('.copy');TXR=null;if(cp&&W(KEYS[ci])>.3){const r=cp.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const h=[[r.left,r.top],[r.right,r.top],[r.right,r.bottom],[r.left,r.bottom]];h.l=r.left;h.t=r.top;h.r=r.right;h.b=r.bottom;h.w=1.6;TXR=h}}}/* kolom/lembar teks juga dihindari label */
   {const wbd=W('banding');const p=local(LENS[vi]/200+.25,.05,3.15);tagAt('profil',p.x,p.y,p.z,wbd,false,wbd>=.55?[heroHull(0)]:null)}
   {const wi=W('isi'),e=ex,Lh=LENS[vi]/100,hb=wi>=.55?[heroHull(e)]:null;let p=local(Lh*.22,.35+e,1.2);tagAt('tAtas',p.x,p.y,p.z,wi,false,hb);p=local(Lh*.06,-.35-e,2.8);tagAt('tBawah',p.x,p.y,p.z,wi,false,hb)}
-  {const y=P.y-T/2+.05,t=LENS[vi].toLocaleString('id-ID')+' mm';if(tagEls.len.textContent!==t){tagEls.len.textContent=t;tagEls.len._w=0}
-   tagAt('len',P.x,y,P.z+4.6,wU,true);tagAt('lebar',P.x-L/2-1.6,y,P.z+3.2,wU,true)}
-  {const wbk=W('pasang')*(pT>.12?1:0);tagAt('balok',BX,H-1.3,-12,wbk,false,wbk>=.55?[asmHull()]:null)}
+  {const y=P.y-T/2+.05,t='Panjang '+LENS[vi].toLocaleString('id-ID')+' mm';if(tagEls.len.textContent!==t){tagEls.len.textContent=t;tagEls.len._w=0}
+   tagAt('len',P.x,y,P.z+4.6,wU,'b');tagAt('lebar',P.x-L/2-1.6,y,P.z,wU,'l')}
+  {const wbk=W('pasang')*(pT>.12&&pT<.84?1:0);tagAt('balok',BX,H-1.3,-12,wbk,false,wbk>=.55?[asmHull()]:null)}
   {const wp=W('penutup');let sb=null;if(wp>.5){show.updateMatrixWorld(true);sb=showHulls()}for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp,false,sb)}/* HP: cukup 2 label supaya tidak bertumpuk */
    }
   const t0=performance.now();R.render(S,cam);dirty=false;
