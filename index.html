@@ -913,7 +913,7 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 .tl-t p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.tl-t li,.tl-seg i::after{transition:none}}
 /* preloader: halaman dikunci */
-html.pre3,html.pre3 body{overflow:hidden;overscroll-behavior:none}
+html.prelock,html.prelock body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:900px){
  :root{--dock:56px;--sheet:46svh}
  /* galeri HP: bento grid satu layar */
@@ -965,6 +965,11 @@ html.pre3,html.pre3 body{overflow:hidden;overscroll-behavior:none}
  .tl-t li{text-align:left;max-width:460px;margin:0 auto;width:100%}
  .t-f .fx{justify-content:center}
 }
+.sv2.svk{display:flex;align-items:flex-start;gap:10px;margin-top:clamp(20px,3.4vh,32px);font-size:14px;line-height:1.45;max-width:46ch}
+.sv2.svk svg{flex:none;width:20px;height:20px;margin-top:1px}
+.sv2.svk b{color:var(--ink);font-weight:620}
+@media (max-width:900px){.sv2.svk{font-size:13px;margin-top:14px}}
+@media (min-width:600px) and (max-width:900px){.sv2.svk{text-align:left}}
 </style>
 </head>
 <body>
@@ -976,14 +981,14 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  /* preloader hanya saat pertama buka / refresh; kembali dari kalkulator atau tombol back tidak perlu */
  var nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
  if(de.classList.contains('pg-in')||nv==='back_forward'||(nv!=='reload'&&/\/kalkulator\//.test(document.referrer))){el.remove();window.PL_back=true;window.PL_preReady=function(){return false};window.PL_preGone=function(){return true};window.PL_preFail=function(){};return}
- if(three)de.classList.add('pre3');
- function end(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.classList.add('gone')},350);setTimeout(function(){el.remove()},1000);if(!ready)de.classList.remove('pre3');if(window.PL_preGo)PL_preGo()}
+ if(three)de.classList.add('pre3','prelock');
+ function end(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.classList.add('gone')},350);setTimeout(function(){el.remove()},1000);if(!ready)de.classList.remove('pre3','prelock');if(window.PL_preGo)PL_preGo()}
  window.PL_preGone=function(){return gone};window.PL_preFail=function(){ready=false;end()};
  /* 3D siap: latar memudar, rumah 3D terlihat di belakang logo, lalu logo menghilang */
  window.PL_preReady=function(){if(gone)return false;ready=true;el.classList.remove('wait');el.classList.add('house');var w=Math.max(0,800-(performance.now()-t0));setTimeout(end,w+250);return true};
  function onLoad(){var e=performance.now()-t0;if(!three){setTimeout(end,Math.max(0,800-e))}else{setTimeout(function(){if(!ready)end()},5000)}}
  document.readyState==='complete'?onLoad():addEventListener('load',onLoad);
- setTimeout(function(){if(!ready)end();de.classList.remove('pre3')},14000);
+ setTimeout(function(){if(!ready)end();de.classList.remove('pre3','prelock')},14000);
  addEventListener('error',function(){},true);
 })();</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1074,6 +1079,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
     <div><span class="k">Panel lantai 12,5 cm</span><b>98</b><span>kg/m²</span><em style="--w:34%"></em></div>
     <div class="c"><span class="k">Cor dak 12 cm</span><b>288</b><span>kg/m²</span><em style="--w:100%"></em></div>
    </div>
+   <p class="sv2 svk"><svg aria-hidden="true"><use href="#i-survei"/></svg><span><b>Gratis survei lokasi se-Jawa Timur.</b> Tim kami cek proyekmu dulu sebelum kamu pesan.</span></p>
    <p class="note">Perkiraan: berat jenis panel 780 kg/m³ dibanding beton bertulang ± 2.400 kg/m³.</p>
   </div>
  </div>
@@ -1224,6 +1230,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var pill=document.createElement('i');pill.className='pill';chips.prepend(pill);chips.classList.add('haspill');
  function movePill(i){var c=chips.querySelector('button[data-i="'+i+'"]');if(!c)return;pill.style.width=c.offsetWidth+'px';pill.style.height=c.offsetHeight+'px';pill.style.transform='translate('+c.offsetLeft+'px,'+c.offsetTop+'px)'}
  addEventListener('resize',function(){movePill(curL)});
+ /* ukur ulang pill saat ukuran tombol berubah (font selesai dimuat, teks di-zoom, section muncul) */
+ if(window.ResizeObserver)new ResizeObserver(function(){movePill(curL)}).observe(chips);if(document.fonts)document.fonts.ready.then(function(){movePill(curL)});addEventListener('load',function(){movePill(curL)});
  setLenUI(4);
  document.querySelectorAll('.wa').forEach(function(a){
   a.addEventListener('click',function(e){
@@ -1318,7 +1326,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   addEventListener('keydown',function(e){var tg=e.target.tagName;if(/INPUT|SELECT|TEXTAREA/.test(tg)||e.target.isContentEditable)return;var k=e.key,dir=(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey))?1:(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey))?-1:0;if(!dir||free(scrollY,dir))return;e.preventDefault();if(!busy)step(dir)});
   window.PL_to=function(y){go(Math.max(0,y))}})();
  /* selama preloader: halaman dikunci, tidak bisa digulir */
- (function(){function blk(e){if(de.classList.contains('pre3'))e.preventDefault()}addEventListener('wheel',blk,{passive:false});addEventListener('touchmove',blk,{passive:false});addEventListener('keydown',function(e){if(de.classList.contains('pre3')&&/Arrow|Page|Home|End|^ $/.test(e.key))e.preventDefault()})})();
+ (function(){function blk(e){if(de.classList.contains('prelock'))e.preventDefault()}addEventListener('wheel',blk,{passive:false});addEventListener('touchmove',blk,{passive:false});addEventListener('keydown',function(e){if(de.classList.contains('prelock')&&/Arrow|Page|Home|End|^ $/.test(e.key))e.preventDefault()})})();
  var ticks=window.PL_ticks||(window.PL_ticks=[]);window.PL_loop=1;
  function loop(t){requestAnimationFrame(loop);if(anim&&!de.classList.contains('anim'))de.classList.add('anim');var y=PL_sy();ui(y);for(var k=0;k<ticks.length;k++)ticks[k](t,y)}
  requestAnimationFrame(loop);
@@ -1767,7 +1775,7 @@ function frame(now,sy){
   if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
   if(jA!==jAs){if(jAs===1)cv.style.transition='opacity 0s,transform .62s cubic-bezier(.7,0,.2,1)';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
-  if(PRE.on){if(!PRE.wait)PRE.t+=rdt*(sy>vh*.15?5:1);if(sy>vh*.6)PRE.t=Math.max(PRE.t,3.6);if(PRE.t>=2.9&&!PRE.rev){PRE.rev=true;document.documentElement.classList.remove('pre3')}if(PRE.t>=3.6){PRE.on=false;shl.visible=false;for(const m of V[vi].userData.parts.cmats)m.emissiveIntensity=0;V[vi].userData.parts.edges.material.opacity=0}}
+  if(PRE.on){if(!PRE.wait)PRE.t+=rdt*(sy>vh*.15?5:1);if(sy>vh*.6)PRE.t=Math.max(PRE.t,3.6);if(PRE.t>=2.9&&!PRE.rev){PRE.rev=true;document.documentElement.classList.remove('pre3')}if(PRE.t>=3.6){PRE.on=false;setTimeout(()=>document.documentElement.classList.remove('prelock'),1100);/* kunci scroll dilepas setelah hero selesai terbuka */shl.visible=false;for(const m of V[vi].userData.parts.cmats)m.emissiveIntensity=0;V[vi].userData.parts.edges.material.opacity=0}}
   /* urutan pasang berjalan sendiri saat bagian pasang aktif */
   {const pp=tgt>4?1:tgt===4?(window.PL_pp||0):0;/* posisi timeline 0..1 -> fase animasi pasang */
    const pw=pp<.33?mix(.05,.53,pp/.33):pp<.66?mix(.53,.82,(pp-.33)/.33):mix(.82,1,(pp-.66)/.34),tg=tgt<4?0:pw;
@@ -1855,7 +1863,7 @@ function frame(now,sy){
   ftA=ftA*.9+(1000*dt)*.1;if(++fc%24===0){const nd=ftA>(MOB?20:18.5)?Math.max(DPRMIN,dpr-(ftA>26?.25:.12)):(ftA<15.2&&fc>240?Math.min(DPRMAX,dpr+.05):dpr);if(Math.abs(nd-dpr)>.01){dpr=nd;R.setPixelRatio(dpr);R.setSize(vw,vh,false);dirty=true}}
   if(!document.documentElement.classList.contains('gl'))document.documentElement.classList.add('gl');
 }
-if(!RM&&window.PL_preReady&&(window.PL_sy?PL_sy():scrollY)<10&&PL_preReady()){PRE.on=true;introT=1}else document.documentElement.classList.remove('pre3');
+if(!RM&&window.PL_preReady&&(window.PL_sy?PL_sy():scrollY)<10&&PL_preReady()){PRE.on=true;introT=1}else document.documentElement.classList.remove('pre3','prelock');
 window.PL_preGo=()=>{PRE.wait=false};if(window.PL_preGone&&PL_preGone())PRE.wait=false;
 (window.PL_ticks||(window.PL_ticks=[])).push(frame);
 if(!window.PL_loop){const lp2=t=>{requestAnimationFrame(lp2);frame(t,scrollY)};requestAnimationFrame(lp2)}
