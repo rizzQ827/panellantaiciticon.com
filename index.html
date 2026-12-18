@@ -852,27 +852,20 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .pre3 .fab,.pre3 .cfab{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.pre-l .pi,.pre-l .pw{animation:none;opacity:1;clip-path:none}}
 
-/* navbar desktop: Beranda + nama satu kata, penanda aktif berupa kapsul yang meluncur, teks berguling saat hover */
+/* navbar desktop: Beranda + nama satu kata; aktif = hijau bergaris bawah, hover = hijau saja */
 @media (min-width:960px){
- .t-f .hn{display:flex!important;position:relative;gap:2px;align-items:center}
- .t-f .hn a{position:relative;z-index:1;text-decoration:none;padding:10px clamp(8px,.85vw,13px)!important;font:500 14.5px/1 "Archivo",sans-serif!important;color:var(--mute);border-radius:10px;transition:color .3s}
- .t-f .hn a::before,.t-f .hn a::after{content:none!important}
- .t-f .hn a b{display:block;height:1.2em;line-height:1.2em;overflow:hidden;font-weight:inherit}
- .t-f .hn a b span{display:block;transition:transform .5s cubic-bezier(.65,0,.2,1)}
- .t-f .hn a:hover b span,.t-f .hn a:focus-visible b span{transform:translate3d(0,-100%,0)}
- .t-f .hn a b span+span{color:var(--br)}
+ .t-f .hn{display:flex!important;position:relative;gap:clamp(14px,1.6vw,26px);align-items:center}
+ .t-f .hn a{position:relative;display:block;text-decoration:none;padding:12px 0!important;font:500 15px/1 "Archivo",sans-serif!important;color:var(--mute);transition:color .2s}
+ .t-f .hn a::before{content:none!important}
+ .t-f .hn a::after{content:""!important;position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:var(--br);transform:scaleX(0)!important;transition:none!important}
+ .t-f .hn a:hover{color:var(--br)}
  .t-f .hn a.on{color:var(--br)}
- .t-f .hn a.on b span+span{color:var(--brh)}
- .hn-p{position:absolute;left:0;top:50%;height:38px;margin-top:-19px;width:0;border-radius:11px;background:color-mix(in srgb,var(--br) 10%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 20%,transparent);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.34,1.45,.5,1),width .55s cubic-bezier(.34,1.45,.5,1),opacity .3s,background .3s}
- .hn-p.v{opacity:1}
- .hn-p.hv{background:color-mix(in srgb,var(--br) 6%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 14%,transparent)}
- .hn-p::after{content:"";position:absolute;left:50%;bottom:4px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--br);transition:transform .45s var(--ease),opacity .3s}
- .hn-p.hv::after{transform:scaleX(0);opacity:0}
+ .t-f .hn a.on::after{transform:scaleX(1)!important}
  .t-f .top:not(.past) .hn{margin-left:auto;margin-right:0}
- .t-f .top.past .hn{margin-left:clamp(16px,2vw,40px);margin-right:auto}
+ .t-f .top.past .hn{margin-left:clamp(20px,2.4vw,44px);margin-right:auto}
  .t-f .top:not(.past) .r{position:absolute;right:clamp(16px,4vw,56px)}
 }
-@media (min-width:960px) and (max-width:1239px){.t-f .hk{display:none!important}.t-f .top img{width:104px}.t-f .top:not(.past) .lg-a img{transform:scale(1.25)}}
+@media (min-width:960px) and (max-width:1239px){.t-f .hk{display:none!important}.t-f .top img{width:104px}.t-f .top:not(.past) .lg-a img{transform:scale(1.25)}.t-f .hn{gap:14px}.t-f .hn a{font-size:14px!important}}
 @media (min-width:901px) and (max-width:959px){.t-f .hn{display:none!important}}
 
 /* navbar HP: tombol kanan atas, menu jadi sidebar kanan, halaman bergeser ke kiri */
@@ -889,8 +882,9 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
  .t-f.mopen .nt-b b:first-child{top:6px;width:20px;transform:rotate(45deg)}
  .t-f.mopen .nt-b b:last-child{top:6px;width:20px;transform:rotate(-45deg)}
  .t-f .top .r{position:static;margin-left:12px}
- .t-f .menu{display:flex;flex-direction:column;justify-content:flex-start;position:fixed;inset:0 0 0 auto!important;width:min(80vw,330px)!important;max-height:none!important;height:100%;padding:calc(86px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))!important;border-radius:26px 0 0 26px!important;background:var(--sf);box-shadow:-24px 0 60px rgba(0,0,0,.14)!important;clip-path:none!important;transform:translate3d(104%,0,0);transition:transform .62s cubic-bezier(.7,0,.2,1)!important;z-index:19;overflow:auto;overscroll-behavior:contain}
- .t-f .menu.on{transform:none}
+ .t-f .menu[hidden]{display:none!important}
+ .t-f .menu{display:flex;flex-direction:column;justify-content:flex-start;position:fixed;inset:0 0 0 auto!important;width:min(80vw,330px)!important;max-height:none!important;height:100%;padding:calc(86px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom))!important;border-radius:26px 0 0 26px!important;background:var(--sf);box-shadow:none!important;clip-path:none!important;transform:translate3d(104%,0,0);transition:transform .62s cubic-bezier(.7,0,.2,1)!important;z-index:19;overflow:auto;overscroll-behavior:contain}
+ .t-f .menu.on{transform:none;box-shadow:-24px 0 60px rgba(0,0,0,.14)!important}
  .menu-h{position:absolute;left:20px;top:calc(26px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px;opacity:0;transform:translate3d(16px,0,0);transition:opacity .4s,transform .6s var(--ease)}
  .menu-h img{width:96px}.menu-h span{font:600 12px/1 "Archivo",sans-serif;color:var(--dim);padding-left:10px;border-left:1px solid var(--line2)}
  .menu.on .menu-h{opacity:1;transform:none;transition-delay:.18s}
@@ -904,15 +898,18 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
  .t-f .menu-l a.on svg{fill:var(--br)!important;transform:scale(1.12) rotate(-8deg)}
  .t-f .menu-l a.on::after{content:none!important}
  .t-f .menu-l a:active{transform:scale(.98)!important}
- .menu-f{display:grid;gap:8px;margin-top:auto;padding-top:18px;padding-right:0!important;opacity:0;transition:opacity .5s .3s}
+ .menu-f{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:auto;padding-top:18px;padding-right:0!important;opacity:0;transition:opacity .5s .3s}
  .menu.on .menu-f{opacity:1}
- .menu-f a{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:14px;font:600 15.5px/1 "Archivo",sans-serif;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
- .menu-f a svg{width:20px;height:20px;fill:var(--br)}
+ .menu-f a{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 16px;border-radius:14px;font:650 16px/1 "Archivo",sans-serif;text-decoration:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+ .menu-f a svg{width:22px;height:22px;fill:var(--br)}
  .menu-f a.wa{background:var(--br);color:#fff;box-shadow:none}.menu-f a.wa svg{fill:#fff}
  .mshade{display:block;position:fixed;inset:0;z-index:18;background:rgba(14,22,18,.28);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
  .mopen .mshade{opacity:1;visibility:visible;transition:opacity .5s,visibility 0s}
- main,.foot,#stage,#tags,aside,.top .lg-a,.hsec{transition:transform .62s cubic-bezier(.7,0,.2,1)}
- .mopen main,.mopen .foot,.mopen #stage,.mopen #tags,.mopen aside,.mopen .top .lg-a,.mopen .hsec{transform:translate3d(calc(min(80vw,330px)*-.42),0,0)}
+ main,.foot,#tags,aside,.top .lg-a{transition:transform .62s cubic-bezier(.7,0,.2,1)}
+ #stage{transition:opacity 1.4s var(--ease),transform .62s cubic-bezier(.7,0,.2,1)}
+ .t-f .hsec{transition:opacity .3s}
+ .t-f.mopen .hsec{opacity:0!important}
+ .mopen main,.mopen .foot,.mopen #stage,.mopen #tags,.mopen aside,.mopen .top .lg-a{transform:translate3d(calc(min(80vw,330px)*-.42),0,0)}
  .t-f.mopen .top{background:transparent!important;box-shadow:none!important}
  .t-f .fab,.t-f .fab.btn-g{width:172px}
  .mopen .fab,.mopen .cfab{opacity:0!important;pointer-events:none}
@@ -929,23 +926,28 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
  .t-f .beat:not(.hero):not(.end) .pin>.wmx{top:0;bottom:0;left:0;width:min(47vw,700px);overflow:hidden}
  .t-f .beat:not(.hero):not(.end) .pin.r>.wmx{left:auto;right:0}
  .t-f .pin>.wmx .wm{right:calc(var(--s)*-.2);top:calc(var(--s)*-.06 + 64px)}
- .t-f .copy>.wmx{width:var(--s);height:var(--s);right:calc(var(--s)*-.12);top:calc(var(--s)*-.78);opacity:1!important;transform:none!important;zoom:1!important}
- .t-f .copy>.wmx .wm{inset:0}
- .t-f .end .copy>.wmx{right:calc(var(--s)*-.95);top:calc(var(--s)*-.1)}
- .t-f .hero .copy>.wmx .wm,.t-f .end .copy>.wmx .wm{opacity:.04}
  .t-f .copy>:not(.wmx){position:relative;z-index:1}
  .t-f .solid{overflow:clip}
  .t-f .solid>.wmx{inset:0;overflow:hidden}
- .t-f .solid>.wmx .wm{right:calc(var(--s)*-.18);top:calc(var(--s)*-.12)}
+ .t-f .solid>.wmx .wm{left:calc(var(--s)*-.22);bottom:calc(var(--s)*-.2);right:auto;top:auto;transform:rotate(12deg)}
+ .t-f .kt-h>.wmx{display:block;inset:auto;left:calc(var(--s)*-.3);bottom:calc(var(--s)*-.62);width:var(--s);height:var(--s);z-index:-1}
+ .t-f .kt-h>.wmx .wm{inset:0;fill:#fff;opacity:.08;transform:rotate(12deg)}
  .t-f .solid .wrap{position:relative;z-index:1}
 }
 
+/* keunggulan: ikon bulu (panel) & beban (cor dak) */
+.t-f .wt div{grid-template-columns:auto auto 1fr}
+.wt-i{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--br) 10%,transparent);align-self:center}
+.wt-i svg{width:24px;height:24px;fill:var(--br)}
+.wt .c .wt-i{background:color-mix(in srgb,var(--dim) 14%,transparent)}.wt .c .wt-i svg{fill:var(--dim)}
+@media (max-width:900px){.wt-i{width:34px;height:34px;border-radius:10px}.wt-i svg{width:19px;height:19px}}
 /* keunggulan: survei gratis */
 .sv{display:flex;align-items:center;gap:14px;margin-top:22px;padding:12px 16px 12px 12px;border-radius:14px;background:color-mix(in srgb,var(--br) 7%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--br) 20%,transparent);font-size:15px;line-height:1.45;color:var(--mute);max-width:48ch}
-.sv b{color:var(--ink);font-weight:620}
+.sv b{display:block;color:var(--ink);font-weight:620}
+.sv-x{display:block;margin-top:2px;font-size:.93em}
 .sv-i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:var(--br)}
 .sv-i svg{width:21px;height:21px;fill:#fff}
-@media (max-width:900px){.sv{margin-top:12px;font-size:14.5px;padding:7px 12px 7px 7px;gap:10px;border-radius:12px}.sv-x{display:none}.sv-i{width:30px;height:30px;border-radius:9px}.sv-i svg{width:17px;height:17px}}
+@media (max-width:900px){.sv{margin-top:12px;font-size:14px;line-height:1.35;padding:8px 12px 8px 8px;gap:10px;border-radius:12px}.sv-x{font-size:12.5px}.sv-i{width:30px;height:30px;border-radius:9px}.sv-i svg{width:17px;height:17px}}
 
 /* petunjuk scroll cara pasang: kapsul kecil, muncul kalau pengunjung terlihat bingung */
 .sh-hint{display:none!important}
@@ -963,7 +965,7 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .shh-t small{display:block;margin-top:2px;font:500 12.5px/1.3 "Archivo",sans-serif;color:rgba(255,255,255,.72)}
 .shh .m{display:none}
 @media (max-width:900px){
- .shh{left:50%;bottom:auto;top:calc(76px + env(safe-area-inset-top));margin-left:-120px;width:240px;transform-origin:50% 0}
+ .shh{left:50%;bottom:auto;top:calc(96px + env(safe-area-inset-top));margin-left:-120px;width:240px;transform-origin:50% 0}
  .shh .d{display:none}.shh .m{display:inline}
  .shh-w{display:none}.shh-h{display:block}
 }
@@ -972,47 +974,57 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 /* FAQ: ikon + ke x yang konsisten (diputar dari titik tengah yang sama) */
 .t-f .qs summary::after{content:""!important;flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:linear-gradient(var(--br),var(--br)) 50% 50%/12px 2px no-repeat,linear-gradient(var(--br),var(--br)) 50% 50%/2px 12px no-repeat,color-mix(in srgb,var(--br) 9%,transparent);transform:rotate(0);transition:transform .45s cubic-bezier(.34,1.4,.5,1),background-color .3s}
 .t-f .qs details[open] summary::after{transform:rotate(135deg)}
-/* FAQ: kartu CTA */
-.faq-c{position:relative;overflow:hidden;margin-top:28px;padding:26px;border-radius:22px;background:var(--deep);color:#fff;max-width:460px}
-.faq-c::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,220,132,.28),rgba(61,220,132,0))}
-.faq-av{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.1)}
-.faq-av svg{width:26px;height:26px;color:#fff;fill:#fff}
-.faq-av i{position:absolute;right:-3px;top:-3px;width:13px;height:13px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 3px var(--deep);animation:ping2 2.2s ease-out infinite}
-@keyframes ping2{0%{box-shadow:0 0 0 3px var(--deep),0 0 0 3px rgba(61,220,132,.5)}70%,100%{box-shadow:0 0 0 3px var(--deep),0 0 0 12px rgba(61,220,132,0)}}
-.faq-c b{display:block;margin-top:18px;font-size:21px;font-weight:620;letter-spacing:-.015em;line-height:1.25}
-.faq-c p{margin-top:8px;font-size:15.5px;line-height:1.6;color:rgba(255,255,255,.74)}
-.faq-c .cta{margin-top:22px;gap:10px}
-.t-f .faq-c .btn-g{background:#fff;color:var(--deep)}.t-f .faq-c .btn-g svg{fill:var(--br)}
-.t-f .faq-c .btn-g:hover{background:#E8F3EC;color:var(--deep)}
-.t-f .faq-c .btn-o{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
-.t-f .faq-c .btn-o:hover{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px #fff}
-.t-f .faq-h .faq-c .btn{margin-top:0}
+/* FAQ: tombol WA sama dengan tombol melayang */
+.t-f .faq-h .btn-wa{height:60px;padding:0 24px;border-radius:14px;gap:10px;font:650 16px/1 "Archivo",sans-serif;box-shadow:0 10px 24px rgba(13,125,62,.22)}
+.t-f .faq-h .btn-wa svg{width:24px;height:24px}
 .t-f #faq{padding-bottom:clamp(80px,12vh,140px)}
-@media (max-width:900px){.faq-c{margin-top:22px;padding:22px}.faq-c .cta .btn-o{display:inline-flex}.faq-c .cta{flex-wrap:wrap}}
 
-/* kontak */
-.t-f #kontak{background:var(--sf);padding-bottom:calc(clamp(80px,12vh,140px) + 28px)}
-.kt-g{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(28px,6vw,100px);align-items:start}
-.kt-h .h2{max-width:15ch}
-.kt-ph{position:relative;overflow:hidden;display:block;margin-top:32px;padding:26px 28px;border-radius:22px;background:var(--br);color:#fff;text-decoration:none;max-width:460px;transition:transform .3s var(--ease),background .3s}
-.kt-ph::after{content:"";position:absolute;right:-50px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.16),rgba(255,255,255,0))}
-.kt-ph small{font-size:13.5px;color:rgba(255,255,255,.78)}
-.kt-ph b{display:block;margin-top:6px;font-size:clamp(34px,3.6vw,50px);font-weight:640;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.kt-ph span{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:10px 14px;border-radius:10px;background:rgba(255,255,255,.15);font-weight:600;font-size:14.5px}
-.kt-ph span svg{width:18px;height:18px;fill:#fff;color:#fff}
-.kt-ph:hover{background:var(--brh);transform:translateY(-3px)}
-.kt-l{display:grid;gap:12px;padding-top:8px}
-.kt-i{display:flex;align-items:flex-start;gap:16px;padding:20px 22px;border-radius:18px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .25s,transform .35s var(--ease)}
-.kt-i:hover{box-shadow:inset 0 0 0 1.5px var(--br);transform:translate3d(4px,0,0)}
-.kt-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:color-mix(in srgb,var(--br) 10%,transparent)}
-.kt-ic svg{width:22px;height:22px;fill:var(--br)}
-.kt-i small{display:block;font-size:13px;color:var(--dim)}
-.kt-i b{display:block;margin-top:4px;font-size:17px;font-weight:600;line-height:1.4}
-.kt-i em{display:inline-flex;align-items:center;gap:2px;margin-top:8px;font-style:normal;font-size:14px;font-weight:600;color:var(--br)}
-.kt-i em svg{width:18px;height:18px;fill:var(--br);transition:transform .35s var(--ease)}
-.kt-i:hover em svg{transform:translate3d(4px,0,0)}
-@media (max-width:900px){.kt-g{grid-template-columns:1fr;gap:20px}.kt-ph{margin-top:24px;padding:22px}.kt-i{padding:16px}.kt-i b{font-size:16px}}
+/* kontak: kartu hijau besar + peta (seperti Bricon Partner) */
+.kontak{position:relative;z-index:4;background:var(--bg);padding:84px 14px calc(clamp(64px,9vh,112px) + 28px)}
+.kt-card{position:relative;overflow:hidden;border-radius:40px;background:var(--br);color:#fff}
+.kt-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:72px 32px;align-items:center}
+.kt-h{position:relative;z-index:1}
+.kt-h .h2{color:#fff;font-size:clamp(30px,3.4vw,48px)}
+.kt-h .kt{margin-top:18px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.92);max-width:48ch}
+.kt-h .cta{margin-top:28px}
+.t-f .btn-w{height:56px;padding:0 24px;border-radius:14px;background:#fff;color:var(--deep);font:650 16px/1 "Archivo",sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.16)}
+.t-f .btn-w svg{width:22px;height:22px;fill:var(--br)}
+.t-f .btn-w:hover{background:#EAF5EE;color:var(--deep);transform:translateY(-2px)}
+.kt-c{position:relative;z-index:1;border-radius:28px;background:rgba(0,0,0,.16);padding:12px;display:grid;gap:12px}
+.map{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#E4EBE6;color:var(--ink);isolation:isolate}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.map:not(.on)::before{content:"Memuat peta...";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:rgba(22,32,27,.45)}
+.mapsw{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.mapsw button{border:0;background:transparent;border-radius:999px;padding:7px 12px;font:650 12.5px/1 "Archivo",sans-serif;color:var(--ink);cursor:pointer;transition:background .25s,color .25s}
+.mapsw button.on{background:var(--ink);color:#fff}
+.map .open{position:absolute;z-index:2;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font:650 13px/1 "Archivo",sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
+.map .open svg{width:15px;height:15px;fill:var(--br)}
+.cinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:6px 12px 10px;align-items:end}
+.cinfo .ci{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:#fff}
+.cinfo .ci i{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.16)}
+.cinfo .ci i svg{width:22px;height:22px;fill:#fff;color:#fff}
+.cinfo small{display:block;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+.cinfo strong{display:block;margin-top:3px;font-size:15px;line-height:1.5;font-weight:600}
+.cinfo .phn{display:block;margin-top:2px;font-weight:750;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+.cinfo .ci.loco{grid-column:1/-1;order:3}
+.cinfo .ci.loco strong{text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:4px}
+@media (max-width:900px){
+ .kontak{padding:76px 10px calc(56px + 28px)}
+ .kt-card{border-radius:30px}
+ .kt-g{grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 18px 18px}
+ .kt-h .h2{font-size:clamp(27px,7.6vw,34px)}
+ .kt-h .kt{font-size:16px;margin-top:14px}
+ .kt-h .cta .btn{width:100%;justify-content:center}
+ .kt-c{margin:0 -8px;padding:10px;border-radius:24px}
+ .cinfo{grid-template-columns:minmax(0,1fr);padding:4px 8px 8px}
+ .cinfo .ci i{display:flex}
+ .cinfo strong{font-size:13.5px}
+ .cinfo .phn{font-size:21px}
+ .mapsw{left:8px;top:8px}.mapsw button{padding:6px 10px;font-size:11.5px}
+ .t-f .faq-h .btn-wa{width:100%;justify-content:center}
+}
 
+@media (max-width:900px){.kontak{scroll-snap-align:start}}
 /* footer desktop: tidak ada tombol melayang, jarak bawah normal */
 @media (min-width:901px){.t-f .foot{padding-bottom:40px}}
 
@@ -1055,6 +1067,9 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <symbol id="i-proyek" viewBox="0 0 24 24"><path d="M19 2H9c-1.103 0-2 .897-2 2v6H5c-1.103 0-2 .897-2 2v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4c0-1.103-.897-2-2-2zM5 12h6v8H5v-8zm14 8h-6v-8c0-1.103-.897-2-2-2H9V4h10v16z"/><path d="M11 6h2v2h-2zm4 0h2v2h-2zm0 4.031h2V12h-2zM15 14h2v2h-2zm-8 .001h2v2H7z"/></symbol>
 <symbol id="i-produk" viewBox="0 0 24 24"><path d="M22 8a.76.76 0 0 0 0-.21v-.08a.77.77 0 0 0-.07-.16.35.35 0 0 0-.05-.08l-.1-.13-.08-.06-.12-.09-9-5a1 1 0 0 0-1 0l-9 5-.09.07-.11.08a.41.41 0 0 0-.07.11.39.39 0 0 0-.08.1.59.59 0 0 0-.06.14.3.3 0 0 0 0 .1A.76.76 0 0 0 2 8v8a1 1 0 0 0 .52.87l9 5a.75.75 0 0 0 .13.06h.1a1.06 1.06 0 0 0 .5 0h.1l.14-.06 9-5A1 1 0 0 0 22 16V8zm-10 3.87L5.06 8l2.76-1.52 6.83 3.9zm0-7.72L18.94 8 16.7 9.25 9.87 5.34zM4 9.7l7 3.92v5.68l-7-3.89zm9 9.6v-5.68l3-1.68V15l2-1v-3.18l2-1.11v5.7z"/></symbol>
 <symbol id="i-t1" viewBox="0 0 24 24"><path d="M19.893 3.001H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h15.893c1.103 0 2-.897 2-2V5a2.003 2.003 0 0 0-2-1.999zM8 19.001H4V8h4v11.001zm6 0h-4V8h4v11.001zm2 0V8h3.893l.001 11.001H16z"/></symbol><symbol id="i-t2" viewBox="0 0 24 24"><path d="M12 1.993C6.486 1.994 2 6.48 2 11.994c0 5.513 4.486 9.999 10 10 5.514 0 10-4.486 10-10s-4.485-10-10-10.001zm0 18.001c-4.411-.001-8-3.59-8-8 0-4.411 3.589-8 8-8.001 4.411.001 8 3.59 8 8.001s-3.589 8-8 8z"/><path d="M13 8h-2v4H7.991l4.005 4.005L16 12h-3z"/></symbol><symbol id="i-t3" viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm6 10 .002 8H6v-8h12zm-9-2V7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9z"/></symbol><symbol id="i-t4" viewBox="0 0 24 24"><path d="M13.707 2.293a.999.999 0 0 0-1.414 0l-5.84 5.84c-.015-.001-.029-.009-.044-.009a.997.997 0 0 0-.707.293L4.288 9.831a2.985 2.985 0 0 0-.878 2.122c0 .802.313 1.556.879 2.121l.707.707-2.122 2.122A2.92 2.92 0 0 0 2 19.012a2.968 2.968 0 0 0 1.063 2.308c.519.439 1.188.68 1.885.68.834 0 1.654-.341 2.25-.937l2.04-2.039.707.706c1.134 1.133 3.109 1.134 4.242.001l1.415-1.414a.997.997 0 0 0 .293-.707c0-.026-.013-.05-.015-.076l5.827-5.827a.999.999 0 0 0 0-1.414l-8-8zm-.935 16.024a1.023 1.023 0 0 1-1.414-.001l-1.414-1.413a.999.999 0 0 0-1.414 0l-2.746 2.745a1.19 1.19 0 0 1-.836.352.91.91 0 0 1-.594-.208A.978.978 0 0 1 4 19.01a.959.959 0 0 1 .287-.692l2.829-2.829a.999.999 0 0 0 0-1.414L5.701 12.66a.99.99 0 0 1-.292-.706c0-.268.104-.519.293-.708l.707-.707 7.071 7.072-.708.706zm1.889-2.392L8.075 9.339 13 4.414 19.586 11l-4.925 4.925z"/></symbol><symbol id="i-faq" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12c0 2.14.69 4.22 1.96 5.93l-1.77 2.48A.997.997 0 0 0 3 21.99h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.94l1.08-1.52c.27-.38.24-.89-.06-1.24A8 8 0 0 1 3.99 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8Z"/><path d="M12 7.5c-1.65 0-3 1.35-3 3h2c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1h-1v2h1c1.65 0 3-1.35 3-3s-1.35-3-3-3"/><path d="M11 14.5h2v2h-2z"/></symbol>
+<symbol id="i-unggul" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4.6 12.28l-1.36 6.5a1 1 0 0 0 1.45 1.08L12 19.62l4.51 2.24a1 1 0 0 0 1.45-1.08l-1.36-6.5A7 7 0 0 0 12 2Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-2.1 11.69A6.97 6.97 0 0 0 12 16c.73 0 1.44-.11 2.1-.31l.83 3.95-2.48-1.23a1 1 0 0 0-.9 0l-2.48 1.23.83-3.95ZM12 5.6l.97 1.97 2.17.32-1.57 1.53.37 2.16L12 10.56l-1.94 1.02.37-2.16-1.57-1.53 2.17-.32Z"/></symbol>
+<symbol id="i-beban" viewBox="0 0 24 24"><path d="M20.13 8.67C19.96 7.7 19.14 7 18.15 7h-3c.22-.46.35-.96.35-1.5C15.5 3.57 13.93 2 12 2S8.5 3.57 8.5 5.5c0 .54.13 1.04.35 1.5h-3c-.99 0-1.81.7-1.98 1.67l-1.66 10c-.1.58.06 1.17.44 1.62.39.45.94.71 1.53.71h15.64c.59 0 1.14-.26 1.53-.71.38-.45.54-1.04.44-1.62zM10.5 5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S12.83 7 12 7s-1.5-.67-1.5-1.5M5.85 8v1zM4.18 19 5.85 9h12.3l1.67 10z"/></symbol>
+<symbol id="i-survei" viewBox="0 0 24 24"><path d="M20.71 6.04a.99.99 0 0 0-.9.27l-3.18 3.18-2.12-2.12 3.18-3.18a.98.98 0 0 0 .27-.9c-.07-.33-.29-.6-.6-.73A7.47 7.47 0 0 0 9.2 4.19a7.49 7.49 0 0 0-1.86 7.52L2.3 16.75c-.19.19-.29.44-.29.71s.11.52.29.71l3.54 3.54c.19.19.44.29.71.29s.52-.11.71-.29l5.04-5.04c2.64.82 5.53.12 7.52-1.86a7.47 7.47 0 0 0 1.63-8.16c-.13-.31-.4-.53-.73-.6Zm-2.32 7.34a5.51 5.51 0 0 1-5.98 1.2c-.37-.15-.8-.07-1.09.22l-4.78 4.78-2.12-2.12 4.78-4.78c.29-.29.37-.71.22-1.09a5.47 5.47 0 0 1 1.2-5.98 5.5 5.5 0 0 1 4.41-1.59l-2.65 2.65a.996.996 0 0 0 0 1.41l3.54 3.54c.19.19.44.29.71.29s.52-.11.71-.29l2.65-2.65c.16 1.61-.4 3.23-1.59 4.42Z"/></symbol>
 <symbol id="i-kontak" viewBox="0 0 24 24"><path d="M17.707 12.293a.999.999 0 0 0-1.414 0l-1.594 1.594c-.739-.22-2.118-.72-2.992-1.594s-1.374-2.253-1.594-2.992l1.594-1.594a.999.999 0 0 0 0-1.414l-4-4a.999.999 0 0 0-1.414 0L3.581 5.005c-.38.38-.594.902-.586 1.435.023 1.424.4 6.37 4.298 10.268s8.844 4.274 10.269 4.298h.028c.528 0 1.027-.208 1.405-.586l2.712-2.712a.999.999 0 0 0 0-1.414l-4-4.001zm-.127 6.712c-1.248-.021-5.518-.356-8.873-3.712-3.366-3.366-3.692-7.651-3.712-8.874L7 4.414 9.586 7 8.293 8.293a1 1 0 0 0-.272.912c.024.115.611 2.842 2.271 4.502s4.387 2.247 4.502 2.271a.991.991 0 0 0 .912-.271L17 14.414 19.586 17l-2.006 2.005z"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 14c2.206 0 4-1.794 4-4s-1.794-4-4-4-4 1.794-4 4 1.794 4 4 4zm0-6c1.103 0 2 .897 2 2s-.897 2-2 2-2-.897-2-2 .897-2 2-2z"/><path d="M11.42 21.814a.998.998 0 0 0 1.16 0C12.884 21.599 20.029 16.44 20 10c0-4.411-3.589-8-8-8S4 5.589 4 9.995c-.029 6.445 7.116 11.604 7.42 11.819zM12 4c3.309 0 6 2.691 6 6.005.021 4.438-4.388 8.423-6 9.73-1.611-1.308-6.021-5.294-6-9.735 0-3.309 2.691-6 6-6z"/></symbol>
 <symbol id="i-time" viewBox="0 0 24 24"><path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z"/><path d="M13 7h-2v6h6v-2h-4z"/></symbol>
@@ -1083,7 +1098,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <a class="skip" href="#isi-utama">Lewati ke isi halaman</a>
 <header class="top" id="top">
  <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a><span class="hsec" id="hsec" aria-hidden="true"></span>
- <nav class="hn" id="hn" aria-label="Menu utama"><i class="hn-p" aria-hidden="true"></i><a href="#atas"><b data-t="Beranda">Beranda</b></a><a href="#banding"><b data-t="Keunggulan">Keunggulan</b></a><a href="#isi"><b data-t="Isi">Isi</b></a><a href="#ukuran"><b data-t="Ukuran">Ukuran</b></a><a href="#pasang"><b data-t="Pemasangan">Pemasangan</b></a><a href="#proyek"><b data-t="Proyek">Proyek</b></a><a href="#produk"><b data-t="Produk">Produk</b></a><a href="#faq"><b data-t="FAQ">FAQ</b></a><a href="#kontak"><b data-t="Kontak">Kontak</b></a></nav>
+ <nav class="hn" id="hn" aria-label="Menu utama"><a href="#atas">Beranda</a><a href="#banding">Keunggulan</a><a href="#isi">Isi</a><a href="#ukuran">Ukuran</a><a href="#pasang">Pemasangan</a><a href="#proyek">Proyek</a><a href="#produk">Produk</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
  <div class="r">
   <a class="hk" href="kalkulator/"><svg aria-hidden="true"><use href="#i-calc"/></svg>Kalkulator</a>
   <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a>
@@ -1095,7 +1110,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  <nav class="menu-l">
   <i class="menu-p" aria-hidden="true"></i>
   <a href="#atas" data-ic="home"><svg><use href="#i-home"/></svg>Beranda</a>
-  <a href="#banding" data-ic="berat"><svg><use href="#i-berat"/></svg>Keunggulan</a>
+  <a href="#banding" data-ic="unggul"><svg><use href="#i-unggul"/></svg>Keunggulan</a>
   <a href="#isi" data-ic="isi"><svg><use href="#i-isi"/></svg>Isi</a>
   <a href="#ukuran" data-ic="ukur"><svg><use href="#i-ukur"/></svg>Ukuran</a>
   <a href="#pasang" data-ic="pasang"><svg><use href="#i-pasang"/></svg>Pemasangan</a>
@@ -1104,7 +1119,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   <a href="#faq" data-ic="faq"><svg><use href="#i-faq"/></svg>FAQ</a>
   <a href="#kontak" data-ic="kontak"><svg><use href="#i-kontak"/></svg>Kontak</a>
  </nav>
- <div class="menu-f"><a href="kalkulator/" class="ext"><svg><use href="#i-calc"/></svg>Kalkulator</a><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>0811-3237-070</a></div>
+ <div class="menu-f"><a href="kalkulator/" class="ext"><svg><use href="#i-calc"/></svg>Hitung</a><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a></div>
 </div>
 <div class="mshade" id="mshade" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="Bagian halaman">
@@ -1115,7 +1130,6 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="beat hero" id="atas" data-k="hero">
  <div class="pin">
   <div class="copy">
-   <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-home"/></svg></span>
    <h1 class="h1">Ngedak tanpa bekisting, <em class="hl">tanpa nunggu kering.</em></h1>
    <p class="p">Panel lantai Citicon datang sudah jadi dan bertulang dari pabrik. Tidak perlu ngecor pelat, dan kira-kira tiga kali lebih ringan dari cor dak.</p>
    <div class="cta">
@@ -1130,14 +1144,14 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 
 <section class="beat" id="banding" data-k="banding">
  <div class="pin r">
-  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-berat"/></svg></span>
+  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-unggul"/></svg></span>
   <div class="copy">
    <h2 class="h2">Panel lantai vs cor dak: sepertiga beratnya.</h2>
    <p class="p">Cor dak butuh bekisting, perancah, rakit besi di lokasi, lalu menunggu beton kering. Panel datang sudah bertulang, tinggal diletakkan di atas balok.</p>
-   <p class="sv"><span class="sv-i"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><b>Gratis survei lokasi se-Jawa Timur.</b><span class="sv-x"> Tim kami cek proyekmu dulu sebelum kamu pesan.</span></span></p>
+   <p class="sv"><span class="sv-i"><svg aria-hidden="true"><use href="#i-survei"/></svg></span><span><b>Gratis survei lokasi se-Jawa Timur</b><span class="sv-x">Tim kami cek proyekmu dulu sebelum kamu pesan.</span></span></p>
    <div class="wt" aria-label="Perkiraan berat per meter persegi">
-    <div><b>98</b><span>kg/m² · panel 12,5 cm</span><em style="--w:34%"></em></div>
-    <div class="c"><b>288</b><span>kg/m² · cor dak 12 cm</span><em style="--w:100%"></em></div>
+    <div><i class="wt-i"><svg aria-hidden="true"><use href="#i-berat"/></svg></i><b>98</b><span>kg/m² · panel 12,5 cm</span><em style="--w:34%"></em></div>
+    <div class="c"><i class="wt-i"><svg aria-hidden="true"><use href="#i-beban"/></svg></i><b>288</b><span>kg/m² · cor dak 12 cm</span><em style="--w:100%"></em></div>
    </div>
    <p class="note">Perkiraan kami: berat jenis lapangan panel 780 kg/m³ (data pabrik) dibanding beton bertulang ± 2.400 kg/m³.</p>
   </div>
@@ -1187,7 +1201,6 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 </section>
 
 <section class="solid" id="proyek">
- <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-proyek"/></svg></span>
  <div class="mq"><p class="mq-t"><span class="sr">Kirim ke: </span><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i><span aria-hidden="true" class="mq-d"><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i></span></p></div>
  <div class="wrap">
   <div class="hd"><h2 class="h2">Sudah terpasang di proyek Jawa Timur.</h2><p class="kt">Kirim langsung dari pabrik ke Surabaya, Sidoarjo, Gresik, Malang, Mojokerto, Pasuruan, Jombang, dan Kediri.</p></div>
@@ -1204,7 +1217,6 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="beat end" id="produk" data-k="penutup">
  <div class="pin">
   <div class="copy">
-   <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-produk"/></svg></span>
    <h2 class="h2">Utuh dari pabrik, tinggal pasang.</h2>
    <p class="p">Tulangan sudah tertanam di dalam, sisi lidah dan alurnya siap dikunci. Kirim luas lantai dan lokasi proyek, admin balas dengan harga sampai lokasi.</p>
    <div class="cta"><a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau pesan panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …"><svg><use href="#wa"/></svg>Chat admin sekarang</a></div>
@@ -1216,14 +1228,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-faq"/></svg></span>
  <div class="wrap">
   <div class="faq">
-   <div class="faq-h"><h2 class="h2">Yang sering ditanyakan.</h2>
-    <div class="faq-c">
-     <span class="faq-av" aria-hidden="true"><svg><use href="#wa"/></svg><i></i></span>
-     <b>Pertanyaanmu belum ada di sini?</b>
-     <p>Kirim saja lewat WhatsApp. Admin balas di jam kerja, sekalian bisa minta harga sampai lokasi.</p>
-     <div class="cta"><a class="btn btn-g wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya admin</a><a class="btn btn-o" href="kalkulator/"><svg><use href="#i-calc"/></svg>Kalkulator</a></div>
-    </div>
-   </div>
+   <div class="faq-h"><h2 class="h2">Yang sering ditanyakan.</h2><p class="p">Belum terjawab? Tanya langsung, admin balas di jam kerja.</p><a class="btn btn-g btn-wa wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a></div>
    <div class="qs">
     <details name="faq" open><summary>Berapa harga panel lantai Citicon per m²?</summary><p>Harga kami harga sampai lokasi, jadi tergantung kota tujuan, panjang dan tebal panel, serta jumlah pesanan, dan mengikuti harga pabrik. Satu biji panel menutup 0,6 m x panjangnya (misalnya 1,48 m² untuk panjang 2,47 m). Kirim luas lantai dan lokasi lewat WhatsApp 0811-3237-070, admin kirim harga per m² dan totalnya.</p></details>
     <details name="faq"><summary>Berapa harga panel lantai per biji?</summary><p>Harga per biji tergantung panjang panelnya, dari 1,47 m sampai 3,22 m, dan lokasi pengiriman. Untuk tebal 125 mm beratnya sekitar 86 kg (1,47 m) sampai 188 kg (3,22 m) per biji. Tanyakan lewat WhatsApp untuk harga sampai lokasi.</p></details>
@@ -1238,19 +1243,26 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  </div>
 </section>
 
-<section class="solid" id="kontak">
- <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-kontak"/></svg></span>
- <div class="wrap">
-  <div class="kt-g">
+<section class="kontak" id="kontak">
+ <div class="kt-card">
+  <div class="wrap kt-g">
    <div class="kt-h">
-    <h2 class="h2">Telepon atau mampir, kami layani.</h2>
-    <p class="kt">Tanya harga, minta survei lokasi gratis, atau datang langsung ke kantor kami di Krian, Sidoarjo.</p>
-    <a class="kt-ph wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><small>WhatsApp &amp; telepon</small><b>0811-3237-070</b><span><svg aria-hidden="true"><use href="#wa"/></svg>Chat admin sekarang</span></a>
+    <h2 class="h2">Mau mulai ngedak?<br>Ngobrol dulu aja, gratis.</h2>
+    <p class="kt">Kirim luas lantai dan lokasi proyekmu, admin bantu hitung kebutuhan panel dan harga sampai lokasi. Bisa juga minta survei lokasi gratis.</p>
+    <div class="cta"><a class="btn btn-w wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau konsultasi panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …"><svg><use href="#wa"/></svg>Konsultasi via WhatsApp</a></div>
+    <span class="wmx" aria-hidden="true"><svg class="wm"><use href="#i-kontak"/></svg></span>
    </div>
-   <div class="kt-l">
-    <a class="kt-i" href="https://www.google.com/maps?q=-7.424804,112.5843633" target="_blank" rel="noopener"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Kantor</small><b>Jl. Flamboyan, Perumahan Puri Bagus A7/23, Krian, Sidoarjo 61262</b><em>Buka di Google Maps<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
-    <a class="kt-i" href="tel:+628113237070"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-kontak"/></svg></span><span><small>Telepon</small><b>0811-3237-070</b><em>Telepon langsung<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
-    <a class="kt-i" href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener"><span class="kt-ic"><svg aria-hidden="true"><use href="#i-produk"/></svg></span><span><small>Pabrik Citicon</small><b>Jl. Raya Pacet KM 3, Pungging, Mojokerto</b><em>Lihat lokasi pabrik<svg aria-hidden="true"><use href="#i-arr"/></svg></em></span></a>
+   <div class="kt-c">
+    <div class="map" id="map">
+     <iframe title="Peta lokasi kantor penjualan panel lantai Citicon di Krian, Sidoarjo" data-src="https://www.google.com/maps?q=-7.424804,112.5843633&amp;hl=id&amp;z=17&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe>
+     <div class="mapsw" role="group" aria-label="Pilih lokasi di peta"><button type="button" class="on" aria-pressed="true" data-loc="kantor">Kantor</button><button type="button" aria-pressed="false" data-loc="loco">Pabrik</button></div>
+     <a class="open" href="https://www.google.com/maps?q=-7.424804,112.5843633" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
+    </div>
+    <div class="cinfo">
+     <div class="ci"><i><svg aria-hidden="true"><use href="#i-pin"/></svg></i><span><small>Kantor</small><strong>Jl. Flamboyan, Perumahan Puri Bagus A7/23, Krian, Sidoarjo 61262</strong></span></div>
+     <a class="ci wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><i><svg aria-hidden="true"><use href="#wa"/></svg></i><span><small>WhatsApp &amp; telepon</small><span class="phn">0811-3237-070</span></span></a>
+     <a class="ci loco" href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-produk"/></svg></i><span><small>Pabrik Citicon</small><strong>Jl. Raya Pacet KM 3, Pungging, Mojokerto</strong></span></a>
+    </div>
    </div>
   </div>
  </div>
@@ -1317,7 +1329,6 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var top=document.getElementById('top'),rail=document.getElementById('rail'),fab=document.getElementById('fab'),bar=document.getElementById('bar'),mark=document.querySelectorAll('.mark');
  var hnL=[].slice.call(document.querySelectorAll('.hn a')),links=hnL.concat([].slice.call(rail.querySelectorAll('a'))),ids=hnL.map(function(a){return a.getAttribute('href').slice(1)});
  /* teks menu desktop digandakan untuk efek berguling saat hover */
- hnL.forEach(function(a){var b=a.querySelector('b');if(b){var x=b.textContent;b.innerHTML='<span>'+x+'</span><span aria-hidden="true">'+x+'</span>'}});
  /* kapsul penanda menu: meluncur ke menu aktif, ikut menu yang di-hover */
  var hnP=document.querySelector('.hn-p'),hnA=null,hnH=null;
  function hnPlace(){if(!hnP)return;var a=hnH||hnA;if(!a||!a.offsetParent){hnP.classList.remove('v');return}hnP.style.width=a.offsetWidth+'px';hnP.style.transform='translate3d('+a.offsetLeft+'px,0,0)';hnP.classList.add('v');hnP.classList.toggle('hv',!!hnH&&hnH!==hnA)}
@@ -1333,8 +1344,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var nt=document.getElementById('nt'),ntl=document.getElementById('ntl'),menu=document.getElementById('menu'),mls=[].slice.call(menu.querySelectorAll('a')),mids=mls.map(function(a){return a.getAttribute('href').slice(1)}),MS=[];
  mls.forEach(function(a,k){a.style.setProperty('--i',k)});
  function mmeas(){var y=PL_sy();MS=mids.map(function(id){var s=document.getElementById(id);return s?s.getBoundingClientRect().top+y:1e9})}addEventListener('resize',mmeas);addEventListener('load',mmeas);mmeas();
- function mset(o){if(o===!menu.hidden&&(o?menu.classList.contains('on'):true))return;nt.setAttribute('aria-expanded',o);de.classList.toggle('mopen',o);de.classList.toggle('lock',o);if(lenis)o?lenis.stop():lenis.start();
-  if(o){menu.hidden=false;requestAnimationFrame(function(){mPlace();requestAnimationFrame(function(){menu.classList.add('on');mls[0].focus({preventScroll:true})})})}else{menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},RMm?0:700);nt.focus({preventScroll:true})}}
+ function mset(o){if(o===!menu.hidden&&(o?menu.classList.contains('on'):true))return;nt.setAttribute('aria-expanded',o);var mob=matchMedia('(max-width:900px)').matches;if(!o)de.classList.remove('mopen');if(!mob)de.classList.toggle('lock',o);if(lenis)o?lenis.stop():lenis.start();
+  if(o){menu.hidden=false;requestAnimationFrame(function(){mPlace();requestAnimationFrame(function(){de.classList.add('mopen');menu.classList.add('on');mls[0].focus({preventScroll:true})})})}else{menu.classList.remove('on');setTimeout(function(){if(!menu.classList.contains('on'))menu.hidden=true},RMm?0:700);nt.focus({preventScroll:true})}}
  nt.addEventListener('click',function(){mset(menu.hidden||!menu.classList.contains('on'))});
  addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden)mset(false)});
  [].forEach.call(document.querySelectorAll('.qs details'),function(d,_,all){d.addEventListener('toggle',function(){if(d.open)[].forEach.call(document.querySelectorAll('.qs details'),function(o){if(o!==d&&o.open)o.open=false})})});
@@ -1365,6 +1376,13 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  if(tlEl){var tx0=0,ty0=0,tsw=false;tlEl.addEventListener('touchstart',function(e){var q=e.touches[0];tx0=q.clientX;ty0=q.clientY;tsw=false},{passive:true});
   tlEl.addEventListener('touchmove',function(e){if(tsw)return;var q=e.touches[0],dx=Math.abs(q.clientX-tx0),dy=Math.abs(q.clientY-ty0);if(dx>26&&dx>dy*1.3&&(window.PL_pp||0)<.97){tsw=true;shNudge()}},{passive:true});
   tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5&&Math.abs(e.deltaX)>8&&(window.PL_pp||0)<.97)shNudge()},{passive:true})}
+ /* peta kontak: dimuat saat mendekat, bisa ganti kantor / pabrik */
+ (function(){var mp=document.getElementById('map');if(!mp)return;var fr=mp.querySelector('iframe'),op=mp.querySelector('.open'),sw=mp.querySelector('.mapsw');
+  function load(){if(fr.dataset.src){fr.addEventListener('load',function(){mp.classList.add('on')},{once:true});fr.src=fr.dataset.src;fr.removeAttribute('data-src')}}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){load();o.disconnect()}})},{rootMargin:'600px 0px'}).observe(mp)}else load();
+  var LOC={kantor:{q:'-7.424804,112.5843633',z:17,t:'Peta lokasi kantor penjualan panel lantai Citicon di Krian, Sidoarjo',h:'https://www.google.com/maps?q=-7.424804,112.5843633'},loco:{q:'-7.5505246,112.5447245',z:15,t:'Peta lokasi pabrik Citicon di Pungging, Mojokerto',h:'https://maps.app.goo.gl/auw17AuvE4BuozXw5'}};
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.classList.contains('on'))return;var l=LOC[b.dataset.loc];[].forEach.call(sw.querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+   mp.classList.remove('on');fr.removeAttribute('data-src');fr.addEventListener('load',function(){mp.classList.add('on')},{once:true});fr.title=l.t;fr.src='https://www.google.com/maps?q='+l.q+'&hl=id&z='+l.z+'&output=embed';op.href=l.h})})();
  function countWt(){var b=document.querySelectorAll('.wt b');[].forEach.call(b,function(e){var z=+e.dataset.z||+e.textContent;e.dataset.z=z;tween(e,0,z,function(v){return String(Math.round(v))},1100)})}
 
  /* HP: teks tiap bagian dikecilkan sedikit kalau tidak muat, supaya pembagian 3D (atas) dan teks (bawah) tetap seimbang di layar apa pun */
@@ -1660,6 +1678,34 @@ const stub=[];for(const x of[-BX,BX])for(const z of[-BZ,BZ]){const c=box(1.8,5,1
 const pal=new THREE.Group();bld.add(pal);pal.position.set(-BX-14,0,BZ-6);pal.rotation.y=.12;
 {const woodM=new THREE.MeshStandardMaterial({color:0x8B7355,roughness:.85});pal.add(box(25,1,7,woodM,0,.9,0));
  const pM=new THREE.MeshStandardMaterial({color:0xEDEEEA,roughness:.95});for(let k=0;k<4;k++)pal.add(box(24.7,1.25,6,pM,0,2.05+k*1.3,0))}
+/* --- rumah jadi (khusus intro): dinding depan & kiri lantai dasar, dinding lantai 2, atap. Dibuka saat intro supaya lantai panelnya terlihat --- */
+const shl=new THREE.Group();asm.add(shl);shl.visible=false;const shP=[];
+{const part=(dir,dl)=>{const g=new THREE.Group();g.userData={dir:new THREE.Vector3(...dir),dl};shl.add(g);shP.push(g);return g};
+ const doorM=new THREE.MeshStandardMaterial({color:0x6E5A45,roughness:.7});
+ /* dinding berlubang (jendela/pintu) dari potongan grid */
+ const wall=(g,ax,pos,us,ys,holes,y0)=>{for(let i=0;i<us.length-1;i++)for(let j=0;j<ys.length-1;j++){const u0=us[i],u1=us[i+1],v0=ys[j],v1=ys[j+1],cu=(u0+u1)/2,cv=(v0+v1)/2;
+   const hole=holes.find(h=>cu>h[0]&&cu<h[1]&&cv>h[2]&&cv<h[3]);const w=u1-u0,h=v1-v0;
+   if(!hole){g.add(ax==='x'?box(w,h,1.2,wallM(w,h),cu,y0+cv,pos):box(1.2,h,w,wallM(w,h),pos,y0+cv,cu))}
+   else if(hole[4]==='d'){g.add(ax==='x'?box(w,h,.3,doorM,cu,y0+cv,pos):box(.3,h,w,doorM,pos,y0+cv,cu))}
+   else{g.add(ax==='x'?box(w,h,.25,glM,cu,y0+cv,pos):box(.25,h,w,glM,pos,y0+cv,cu));g.add(ax==='x'?box(w+.5,.5,1.6,frM,cu,y0+v0,pos):box(1.6,.5,w+.5,frM,pos,y0+v0,cu))}}};
+ const X0=-BX-.6,X1=BX+.6,Z0=-BZ-.6,Z1=BZ+.6;
+ /* lantai dasar: depan (pintu + jendela) & kiri (2 jendela) */
+ wall(part([0,0,1],.3),'x',BZ,[X0,-8,-2,3,9,X1],[0,9,21,WH],[[-8,-2,9,21],[3,9,0,21,'d']],WY);
+ wall(part([-1,0,0],.36),'z',-BX,[Z0,-13,-5,5,13,Z1],[0,9,21,WH],[[-13,-5,9,21],[5,13,9,21]],WY);
+ /* lantai 2 */
+ const UY=H+T,UH=19;
+ wall(part([0,.25,1],.14),'x',BZ,[X0,-7,-1,1,7,X1],[0,7,16,UH],[[-7,-1,7,16],[1,7,7,16]],UY);
+ wall(part([-1,.25,0],.18),'z',-BX,[Z0,-12,-4,4,12,Z1],[0,7,16,UH],[[-12,-4,7,16],[4,12,7,16]],UY);
+ wall(part([0,.25,-1],.18),'x',-BZ,[X0,X1],[0,UH],[],UY);
+ wall(part([1,.25,0],.14),'z',BX,[Z0,Z1],[0,UH],[],UY);
+ /* atap pelana, bubungan searah panjang rumah */
+ const rf=part([0,1,0],0),rise=9,run=BX+2.4,sl=Math.hypot(run,rise),ang=Math.atan2(rise,run),RY=UY+UH,roofM=new THREE.MeshStandardMaterial({color:0x4E4540,roughness:.85});
+ for(const sd of[-1,1]){const r=box(sl,.8,BZ*2+5,roofM,sd*run/2,RY+rise/2,0);r.rotation.z=-sd*ang;rf.add(r)}
+ const tri=new THREE.Shape([new THREE.Vector2(-BX-.6,0),new THREE.Vector2(BX+.6,0),new THREE.Vector2(0,rise-.4)]);
+ for(const z of[BZ,-BZ]){const tg=new THREE.ExtrudeGeometry(tri,{depth:1.2,bevelEnabled:false});tg.translate(0,0,-.6);const m=new THREE.Mesh(tg,wallM(BX*2,rise));m.position.set(0,RY,z);m.castShadow=m.receiveShadow=true;rf.add(m)}
+ /* tiap bagian punya material sendiri supaya bisa memudar terpisah */
+ shP.forEach(g=>g.traverse(o=>{if(o.material){o.material=o.material.clone();if(o.material.map){o.material.map=o.material.map.clone();o.material.map.needsUpdate=true}o.userData.op=o.material.opacity??1}}))}
+const shSet=(g,e)=>{const d=g.userData.dir;g.position.set(d.x*e*14,d.y*e*14,d.z*e*14);g.visible=e<.999;if(g.userData.e===e)return;g.userData.e=e;g.traverse(o=>{if(o.material){const tr=e>0||o.userData.op<1;if(o.material.transparent!==tr){o.material.transparent=tr;o.material.needsUpdate=true}o.material.opacity=o.userData.op*(1-e);o.material.depthWrite=e<.5}})};
 
 /* --- etalase penutup: tumpukan utuh, panel dibuka (tulangan terlihat), potongan ikonik --- */
 const show=new THREE.Group();S.add(show);show.visible=false;
@@ -1684,6 +1730,17 @@ function scrBox(mn,mx,mat){let l=1e9,tp=1e9,r=-1e9,b=-1e9;for(let i=0;i<8;i++){b
 const heroBox=e=>{const Lh=LENS[vi]/200;bMn.set(-Lh,-T/2-e-.15,-3.25);bMx.set(Lh,T/2+e+.15,3.25);return scrBox(bMn,bMx,hero.matrixWorld)};
 const asmBox=()=>{bMn.set(-BX-1,H-2.5,-BZ-1);bMx.set(BX+1,H+T,BZ+1);return scrBox(bMn,bMx,asm.matrixWorld)};
 const showBox=()=>scrBox(SB.min,SB.max,null);
+/* bentuk objek di layar (cangkang cembung dari 8 sudut kotak) untuk penempatan label */
+const hcr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+function hull(mn,mx,mat,wt){const pts=[];for(let i=0;i<8;i++){bv.set(i&1?mx.x:mn.x,i&2?mx.y:mn.y,i&4?mx.z:mn.z);if(mat)bv.applyMatrix4(mat);bv.project(cam);if(bv.z>1)continue;pts.push([(bv.x*.5+.5)*vw,(-bv.y*.5+.5)*vh])}
+ if(pts.length<3)return null;pts.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const lw=[],up=[];for(const q of pts){while(lw.length>1&&hcr(lw[lw.length-2],lw[lw.length-1],q)<=0)lw.pop();lw.push(q)}for(let i=pts.length-1;i>=0;i--){const q=pts[i];while(up.length>1&&hcr(up[up.length-2],up[up.length-1],q)<=0)up.pop();up.push(q)}lw.pop();up.pop();const h=lw.concat(up);
+ let l=1e9,t=1e9,r=-1e9,b=-1e9;for(const q of h){if(q[0]<l)l=q[0];if(q[0]>r)r=q[0];if(q[1]<t)t=q[1];if(q[1]>b)b=q[1]}h.l=l;h.t=t;h.r=r;h.b=b;h.w=wt||1;return h}
+const inH=(h,x,y)=>{if(x<h.l||x>h.r||y<h.t||y>h.b)return false;for(let i=0,n=h.length;i<n;i++)if(hcr(h[i],h[(i+1)%n],[x,y])<0)return false;return true};
+const heroHull=e=>{const Lh=LENS[vi]/200;bMn.set(-Lh,-T/2-e-.15,-3.25);bMx.set(Lh,T/2+e+.15,3.25);return hull(bMn,bMx,hero.matrixWorld)};
+const partBox=g=>{g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),bx=new THREE.Box3(),tb=new THREE.Box3(),m=new THREE.Matrix4();g.traverse(o=>{if(!o.isMesh)return;if(o.isInstancedMesh){if(!o.boundingBox)o.computeBoundingBox();tb.copy(o.boundingBox)}else{if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();tb.copy(o.geometry.boundingBox)}tb.applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));bx.union(tb)});return bx};
+const PBX=[gA,gB,gP].map(g=>({g,b:partBox(g)}));
+const showHulls=()=>PBX.map(o=>hull(o.b.min,o.b.max,o.g.matrixWorld)).filter(Boolean);
+const asmHull=()=>{bMn.set(-BX-1,H-2.5,-BZ-1);bMx.set(BX+1,H+T,BZ+1);return hull(bMn,bMx,asm.matrixWorld,.35)};
 const v3=new THREE.Vector3();
 
 /* --- shot per bagian: kamera, target, panel, dan "drift" (kamera terus bergerak pelan selama bagian itu digulir) --- */
@@ -1699,7 +1756,7 @@ const SH={
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[-11,13,28],t:[0,10.2,0],k:1,r:[.38,.72,-.22]},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
  ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[SC.x,11.5,60],t:[SC.x,2.4,EZ+.5],k:1}};/* HP: etalase lurus menghadap kamera, tepat di tengah */
-const PHD={c:[-74,H+30,98],t:[0,H-11,0],f:32,oy:0},PHM={c:[-104,H+62,156],t:[2,H-12,0],f:40,oy:.06};
+const PHD={c:[-86,H+34,114],t:[0,H-8,0],f:32,oy:0},PHM={c:[-104,H+62,156],t:[2,H-12,0],f:40,oy:.06};
 const MR={hero:12.5,banding:10.5,isi:12,ukuran:20,pasang:33,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
@@ -1738,32 +1795,42 @@ if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(measure,120)});document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);
 measure();
 
-const tagState={};let curCT=1e4;
-function tagAt(k,x,y,z,w,big,box){const el=tagEls[k];if(!el)return;let on=w>=.55;
+const tagState={};let curCT=1e4,TXR=null;const placed=[];
+/* label pintar: coba banyak posisi (kanan/kiri, atas/bawah/lurus, garis pendek sampai panjang), pilih yang tidak menutupi objek 3D, tidak keluar layar/menimpa teks, tidak menimpa label lain, dan garisnya paling pendek */
+const BS=[0,12,24,38,56,80,110],CS=[8,18,30,46,66,92,124,165,215];
+function tagAt(k,x,y,z,w,big,obs){const el=tagEls[k];if(!el)return;let on=w>=.55;
   if(on){Q.set(x,y,z).project(cam);if(Q.z>1||(MOBL&&(-Q.y*.5+.5)*vh>curCT-10))on=false}/* HP: label tidak boleh menimpa teks di separuh bawah */
-  if(on!==tagState[k]){tagState[k]=on;el.classList.toggle('on',on)}
+  if(on!==tagState[k]){tagState[k]=on;el.classList.toggle('on',on);el._pk=null}
   if(!on)return;
   const ci=Math.round(u);let lo=12,hi=vw-12;if(!MOBL&&FW[ci]&&ci>0&&ci<NK){lo=Math.max(12,FX[ci]-FW[ci]/2-80);hi=Math.min(vw-12,FX[ci]+FW[ci]/2+80)}/* desktop: label tidak masuk ke kolom teks */
   const ax=(Q.x*.5+.5)*vw,ay=(-Q.y*.5+.5)*vh;
   if(big){if(!el._w){el._w=el.offsetWidth;el._h=el.offsetHeight}let sx=ax-el._w/2;sx=Math.max(lo,Math.min(sx,hi-el._w));el.style.transform=`translate3d(${sx.toFixed(1)}px,${(ay-el._h-10).toFixed(1)}px,0)`;return}
   const sp=el._sp;if(!el._sw){el._sw=sp.offsetWidth;el._sh=sp.offsetHeight}const sw=el._sw,sh=el._sh;
-  const cf=TC[k]||TC.profil,m=MOBL?.72:1,a=cf.a*m,bMin=cf.b*m,bMax=MOBL?96:150,cMax=MOBL?120:260;
-  const top0=(document.getElementById('top').offsetHeight||64)+10,bot0=(MOBL?Math.min(vh,curCT):vh)-12;
-  let sy=cf.sy,b=bMin;
-  if(box&&box.r>box.l){b=sy<0?ay-box.t+sh*.5+10:box.b-ay+sh*.5+10;b=Math.max(bMin,Math.min(bMax,b))}
-  if(sy<0&&ay-b-sh/2<top0){if(ay+bMin+sh/2<bot0){sy=1;b=bMin}else b=Math.max(6,ay-top0-sh/2)}
-  if(sy>0&&ay+b+sh/2>bot0){if(ay-bMin-sh/2>top0){sy=-1;b=bMin}else b=Math.max(6,bot0-ay-sh/2)}
-  const ly=ay+sy*b,ov=box&&box.r>box.l&&ly+sh/2>box.t&&ly-sh/2<box.b;
-  const need=s=>{let c=cf.c*m;if(ov)c=Math.max(c,s>0?box.r-(ax+a+b)+14:(ax-a-b)-box.l+14);return Math.min(c,cMax)};
-  const fit=(s,c)=>s>0?ax+a+b+c+6+sw<=hi:ax-a-b-c-6-sw>=lo;
-  let sx=cf.sx,c=need(sx);
-  if(!fit(sx,c)){const c2=need(-sx);if(fit(-sx,c2)){sx=-sx;c=c2}else{c=Math.max(4,sx>0?hi-sw-6-ax-a-b:ax-a-b-6-sw-lo);if(c<=4){sx=-sx;c=Math.max(4,sx>0?hi-sw-6-ax-a-b:ax-a-b-6-sw-lo)}}}
+  const cf=TC[k]||TC.profil,m=MOBL?.72:1,a=Math.round(cf.a*m*.7);
+  const top0=(document.getElementById('top').offsetHeight||64)+8,bot0=(MOBL?Math.min(vh,curCT):vh)-10;
+  const H0=(obs?obs.filter(Boolean):[]).concat(TXR?[TXR]:[]),pk=el._pk;let best=null,bs=1e12;
+  const bMax=MOBL?84:110,cMax=MOBL?130:215;
+  for(const sx of [1,-1])for(const sy of [-1,1,0])for(const b of (sy?BS:[0])){if(sy&&b===0||b>bMax)continue;for(const c of CS){if(c>cMax)break;
+    const L=a+b+c+6,x0=sx>0?ax+L:ax-L-sw,yc=ay+sy*b,y0=yc-sh/2;
+    let pen=(a+b*1.41+c)*1;
+    const of=Math.max(0,lo-x0)+Math.max(0,x0+sw-hi)+Math.max(0,top0-y0)+Math.max(0,y0+sh-bot0);if(of>0)pen+=4000+of*30;
+    if(pen>=bs)continue;
+    /* tumpang tindih dengan objek 3D: cek titik-titik di dalam kotak label (+6px) */
+    if(H0.length){let hit=0;for(const h of H0){if(x0-6>h.r||x0+sw+6<h.l||y0-6>h.b||y0+sh+6<h.t)continue;let n=0;for(let ix=0;ix<6;ix++)for(let iy=0;iy<3;iy++)if(inH(h,x0-6+(sw+12)*ix/5,y0-6+(sh+12)*iy/2))n++;hit+=n/18*h.w}pen+=hit*1100}
+    for(const r of placed){const ox=Math.min(x0+sw,r[2])-Math.max(x0,r[0]),oy=Math.min(y0+sh,r[3])-Math.max(y0,r[1]);if(ox>-8&&oy>-6)pen+=1500+Math.max(0,ox)*Math.max(0,oy)*.5}
+    if(sx===cf.sx)pen-=4;if(sy===cf.sy)pen-=4;
+    if(pk&&pk[0]===sx&&pk[1]===sy)pen-=28;/* jangan gampang pindah sisi */
+    if(pen<bs){bs=pen;best=[sx,sy,b,c,x0,y0]}}}
+  const [sx,sy,tb,tc]=best;el._pk=best;
+  /* b dan c bergerak halus ke target supaya label tidak meloncat */
+  if(!pk||pk[0]!==sx||pk[1]!==sy||el._b==null){el._b=tb;el._c=tc}else{el._b+=(tb-el._b)*.3;el._c+=(tc-el._c)*.3;if(Math.abs(tb-el._b)>.5||Math.abs(tc-el._c)>.5)dirty=true;else{el._b=tb;el._c=tc}}
+  const b=el._b,c=el._c,L=a+b+c+6;
   const d=`M0 0H${(sx*a).toFixed(1)}L${(sx*(a+b)).toFixed(1)} ${(sy*b).toFixed(1)}H${(sx*(a+b+c)).toFixed(1)}`;
   if(el._d!==d){el._d=d;el._p.setAttribute('d',d);el.style.setProperty('--len',Math.ceil(a+b*1.42+c+4))}
-  const L=a+b+c+6;
   el.style.transform=`translate3d(${ax.toFixed(1)}px,${ay.toFixed(1)}px,0)`;
   let spx=sx>0?L:-L-sw;spx=Math.max(lo-ax,Math.min(spx,hi-ax-sw));/* label selalu di dalam layar */
-  sp.style.transform=`translate3d(${spx.toFixed(1)}px,${(sy*b-sh/2).toFixed(1)}px,0)`}
+  const spy=sy*b-sh/2;sp.style.transform=`translate3d(${spx.toFixed(1)}px,${spy.toFixed(1)}px,0)`;
+  placed.push([ax+spx,ay+spy,ax+spx+sw,ay+spy+sh])}
 const LV=new THREE.Vector3();const local=(x,y,z)=>LV.set(x,y,z).applyMatrix4(hero.matrixWorld);
 
 /* siapkan semua varian sekali di GPU supaya tidak patah-patah saat pertama muncul */
@@ -1782,8 +1849,8 @@ function frame(now,sy){
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
   if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
-  if(jA!==jAs){if(jAs===1)cv.style.transition='none';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
-  if(PRE.on){if(!PRE.wait)PRE.t+=rdt*(sy>vh*.15?5:1);if(sy>vh*.6)PRE.t=5;if(PRE.t>=3.5&&!PRE.rev){PRE.rev=true;document.documentElement.classList.remove('pre3')}if(PRE.t>=4.9){PRE.on=false;for(const m of V[vi].userData.parts.cmats)m.emissiveIntensity=0;V[vi].userData.parts.edges.material.opacity=0}}
+  if(jA!==jAs){if(jAs===1)cv.style.transition='opacity 0s,transform .62s cubic-bezier(.7,0,.2,1)';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
+  if(PRE.on){if(!PRE.wait)PRE.t+=rdt*(sy>vh*.15?5:1);if(sy>vh*.6)PRE.t=Math.max(PRE.t,6);if(PRE.t>=4.6&&!PRE.rev){PRE.rev=true;document.documentElement.classList.remove('pre3')}if(PRE.t>=6){PRE.on=false;shl.visible=false;for(const m of V[vi].userData.parts.cmats)m.emissiveIntensity=0;V[vi].userData.parts.edges.material.opacity=0}}
   /* urutan pasang berjalan sendiri saat bagian pasang aktif */
   {const pp=tgt>4?1:tgt===4?(window.PL_pp||0):0;/* posisi timeline 0..1 -> fase animasi pasang */
    const pw=pp<.33?mix(.05,.53,pp/.33):pp<.66?mix(.53,.82,(pp-.33)/.33):mix(.82,1,(pp-.66)/.34),tg=tgt<4?0:pw;
@@ -1828,12 +1895,13 @@ function frame(now,sy){
     show.visible=u>4.2;
   if(GR)GR.material.opacity=.3+.7*sm(clamp(u*1.4));
   if(PRE.on){/* intro: rumah jadi -> satu panel lantainya ternyata Citicon -> panel naik, jadi tokoh di hero */
-   const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-1.5)/1.2)),go=sm(clamp((s-2.2)/2.4)),aw=sm(clamp((s-2.3)/1.7)),gl=1-sm(clamp((s-2.3)/.9));
-   asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=true);beams.forEach(b=>b.position.y=H);others.forEach(o=>{o.position.y=H;o.rotation.z=0;o.visible=true});asm.position.set(-aw*90,0,-aw*600);hero.visible=true;
+   const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-3)/1.1)),go=sm(clamp((s-3.5)/2.4)),aw=sm(clamp((s-3.6)/1.7)),gl=1-sm(clamp((s-3.3)/.8));
+   asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=s>1.5);
+   shl.visible=s<2.2;if(shl.visible)shP.forEach(g=>shSet(g,sm(clamp((s-.7-g.userData.dl)/.9))));beams.forEach(b=>b.position.y=H);others.forEach(o=>{o.position.y=H;o.rotation.z=0;o.visible=true});asm.position.set(-aw*90,0,-aw*600);hero.visible=true;
    const ang=s*.05-.08,dx=ph.c[0]-ph.t[0],dz=ph.c[2]-ph.t[2],ca=Math.cos(ang),sa=Math.sin(ang),hx=ph.t[0]+dx*ca-dz*sa,hz=ph.t[2]+dx*sa+dz*ca;
    C.set(mix(hx,C.x,go),mix(ph.c[1],C.y,go),mix(hz,C.z,go));TG.set(mix(ph.t[0],TG.x,go),mix(ph.t[1],TG.y,go),mix(ph.t[2],TG.z,go));fov=mix(ph.f,fov,go);ox=mix(0,ox,go);oy=mix(ph.oy,oy,go);
    P.set(mix(0,P.x,go),mix(HY+lift*7,P.y,go),mix(lift*2.5,P.z,go));Rr.set(mix(lift*.1,Rr.x,go),mix(lift*.3,Rr.y,go),mix(0,Rr.z,go));
-   const pul=(.55+.45*Math.sin(s*5.4))*sm(clamp((s-.35)/.5))*gl,pp2=V[vi].userData.parts;for(const m of pp2.cmats){m.emissive.setHex(0x0D7D3E);m.emissiveIntensity=pul*.55}pp2.edges.material.color.setHex(0x16B85A);pp2.edges.material.opacity=pul;
+   const pul=(.55+.45*Math.sin(s*5.4))*sm(clamp((s-1.7)/.5))*gl,pp2=V[vi].userData.parts;for(const m of pp2.cmats){m.emissive.setHex(0x0D7D3E);m.emissiveIntensity=pul*.55}pp2.edges.material.color.setHex(0x16B85A);pp2.edges.material.opacity=pul;
   }
   hero.position.copy(P);hero.rotation.copy(Rr);hero.scale.x=lenS;
   const wU=W('ukuran');
@@ -1853,13 +1921,14 @@ function frame(now,sy){
   cam.setViewOffset(vw,vh,-ox*vw,oy*vh,vw,vh);cam.updateProjectionMatrix();
   const sk=(PRE.on?'p'+PRE.t.toFixed(2)+asm.position.x.toFixed(1):'')+P.x.toFixed(2)+P.y.toFixed(2)+P.z.toFixed(2)+Rr.y.toFixed(3)+ex.toFixed(2)+vi+lenS.toFixed(3)+(asm.visible?wAsm.toFixed(3)+pT.toFixed(3):'')+show.visible;
   if(sk!==lastShadow){shF++;const still=uv===0&&lenS===1;if(still||shF%3===0){lastShadow=sk;R.shadowMap.needsUpdate=true}else dirty=true}/* bayangan dihitung ulang tiap 3 frame saat bergerak: hemat GPU */
-  {const wbd=W('banding');const p=local(LENS[vi]/200+.25,.05,3.15);tagAt('profil',p.x,p.y,p.z,wbd,false,wbd>=.55?heroBox(0):null)}
-  {const wi=W('isi'),e=ex,Lh=LENS[vi]/100,hb=wi>=.55?Object.assign({},heroBox(e)):null;let p=local(Lh*.22,.35+e,1.2);tagAt('tAtas',p.x,p.y,p.z,wi,false,hb);p=local(Lh*.06,-.35-e,2.8);tagAt('tBawah',p.x,p.y,p.z,wi,false,hb)}
+  placed.length=0;{const ci=Math.round(u),cp=beats[ci]&&beats[ci].querySelector('.copy');TXR=null;if(cp&&W(KEYS[ci])>.3){const r=cp.getBoundingClientRect();if(r.bottom>0&&r.top<vh){const h=[[r.left,r.top],[r.right,r.top],[r.right,r.bottom],[r.left,r.bottom]];h.l=r.left;h.t=r.top;h.r=r.right;h.b=r.bottom;h.w=1.6;TXR=h}}}/* kolom/lembar teks juga dihindari label */
+  {const wbd=W('banding');const p=local(LENS[vi]/200+.25,.05,3.15);tagAt('profil',p.x,p.y,p.z,wbd,false,wbd>=.55?[heroHull(0)]:null)}
+  {const wi=W('isi'),e=ex,Lh=LENS[vi]/100,hb=wi>=.55?[heroHull(e)]:null;let p=local(Lh*.22,.35+e,1.2);tagAt('tAtas',p.x,p.y,p.z,wi,false,hb);p=local(Lh*.06,-.35-e,2.8);tagAt('tBawah',p.x,p.y,p.z,wi,false,hb)}
   {const y=P.y-T/2+.05,t=LENS[vi].toLocaleString('id-ID')+' mm';if(tagEls.len.textContent!==t){tagEls.len.textContent=t;tagEls.len._w=0}
    tagAt('len',P.x,y,P.z+4.6,wU,true);tagAt('lebar',P.x-L/2-1.6,y,P.z+3.2,wU,true)}
-  {const wbk=W('pasang')*(pT>.12?1:0);tagAt('balok',BX,H-1.3,-12,wbk,false,null)}
-  {const wp=W('penutup');let sb=null;if(wp>.5){show.updateMatrixWorld(true);sb=Object.assign({},showBox())}for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp,false,sb)}/* HP: cukup 2 label supaya tidak bertumpuk */
-   {const pw=PRE.on&&PRE.t>.7&&PRE.t<2.3?1:0;const p=local(LENS[vi]/200*.35,.7,0);tagAt('pre',p.x,p.y,p.z,pw,false,pw?Object.assign({},heroBox(0)):null)}}
+  {const wbk=W('pasang')*(pT>.12?1:0);tagAt('balok',BX,H-1.3,-12,wbk,false,wbk>=.55?[asmHull()]:null)}
+  {const wp=W('penutup');let sb=null;if(wp>.5){show.updateMatrixWorld(true);sb=showHulls()}for(const [k,o] of [['utuh',aU],['kawat',aK],['potong',aP]]){o.getWorldPosition(LV);tagAt(k,LV.x,LV.y,LV.z,MOBL&&k==='utuh'?0:wp,false,sb)}/* HP: cukup 2 label supaya tidak bertumpuk */
+   {const pw=PRE.on&&PRE.t>2&&PRE.t<3.4?1:0;const p=local(LENS[vi]/200*.35,.7,0);tagAt('pre',p.x,p.y,p.z,pw,false,pw?[heroHull(0)]:null)}}
   const t0=performance.now();R.render(S,cam);dirty=false;
   ftA=ftA*.9+(1000*dt)*.1;if(++fc%24===0){const nd=ftA>(MOB?20:18.5)?Math.max(DPRMIN,dpr-(ftA>26?.25:.12)):(ftA<15.2&&fc>240?Math.min(DPRMAX,dpr+.05):dpr);if(Math.abs(nd-dpr)>.01){dpr=nd;R.setPixelRatio(dpr);R.setSize(vw,vh,false);dirty=true}}
   if(!document.documentElement.classList.contains('gl'))document.documentElement.classList.add('gl');
