@@ -1735,14 +1735,6 @@ gA.position.set(2,0,-3.6);gA.rotation.set(0,-.15,0);
 gB.rotation.set(-1.7,-.22,-.08);gB.position.set(0,1.3,0);bW.add(gB);bW.position.set(.6,2.35,-10.7);bW.rotation.y=2.48;/* sedikit dimiringkan ke kamera supaya potongan & kawat terbaca */
 gP.scale.set(-1.25,1.25,1.25);gP.userData.label.scale.x=-1;gP.position.set(5.9,T,-4.8);gP.rotation.y=-.24;
 show.updateMatrixWorld(true);const SB=new THREE.Box3().setFromObject(show),SC=SB.getCenter(new THREE.Vector3()),SS=SB.getSize(new THREE.Vector3());
-/* latar etalase produk: rumah jadi dari intro (salinan statis, tertutup lengkap dengan atap) */
-const hBG=(()=>{const O=[],c=asm.clone(true),Cl=[];asm.traverse(o=>O.push(o));c.traverse(o=>Cl.push(o));const m=new Map();O.forEach((o,i)=>m.set(o,Cl[i]));
- m.get(pal).visible=false;stub.forEach(o=>m.get(o).visible=true);m.get(shl).visible=true;
- shP.forEach(g=>{const q=m.get(g);q.position.set(0,0,0);q.visible=true;q.traverse(o=>{if(o.material){o.material=o.material.clone();o.material.opacity=o.userData.op??1;o.material.transparent=(o.userData.op??1)<1;o.material.depthWrite=true}})});
- cols.forEach(o=>m.get(o).scale.y=1);beams.forEach(o=>m.get(o).position.y=H);others.forEach(o=>{const q=m.get(o);q.position.y=H;q.rotation.z=0;q.visible=true});
- const sl=K.panelFull(24.7);sl.userData.parts.label.visible=false;sl.position.set(0,H,0);c.add(sl);
- c.traverse(o=>{if(o.isMesh)o.castShadow=false});c.visible=true;c.position.set(0,0,0);return c})();
-const hbg=new THREE.Group();hbg.add(hBG);S.add(hbg);hbg.visible=false;hbg.position.set(-5,0,-30);hbg.rotation.y=-.5;hbg.scale.setScalar(.28);
 const anc3=(g,x,y,z)=>{const o=new THREE.Object3D();o.position.set(x,y,z);g.add(o);return o};
 const aU=anc3(gA,10.5,T+.1,1.6),aK=anc3(gB,gB.userData.tip.x,gB.userData.tip.y,.7),aP=anc3(gP,-1.5,7.4,0);
 /* --- tag yang menempel ke objek 3D --- */
@@ -1923,7 +1915,7 @@ function frame(now,sy){
   if(u>3&&u<=4.0001){const land=sm(clamp((pT-.58)/.24));P.y=mix(P.y,HY,u>=3.98?land:0)}
   if(u>4)P.y=mix(mix(H+17,HY,sm(clamp((pT-.58)/.24))),HY,clamp((u-4)*3));
   if(away>0){P.x-=away*90;P.z-=away*600}
-    show.visible=u>4.2;hbg.visible=show.visible;if(hbg.visible){if(MOBL){hbg.position.set(-12,0,6);hbg.scale.setScalar(.18);hbg.rotation.y=-.5}else{hbg.position.set(-28,0,28);hbg.scale.setScalar(.15);hbg.rotation.y=-.4}}
+    show.visible=u>4.2;
   if(GR){const hw=1-sm(clamp(u*1.4)),gu=GR.material.userData.gu;GR.material.opacity=.3+.7*(1-hw)+.7*hw;gu.uHM.value=hw;gu.uHC.value.set(P.x,-(P.z-6));gu.uHR.value=LENS[vi]/100*.8+10}
   if(PRE.on){/* intro: rumah jadi -> satu panel lantainya ternyata Citicon -> panel naik, jadi tokoh di hero */
    const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-1.3)/.8)),go=sm(clamp((s-1.8)/1.5)),aw=sm(clamp((s-1.9)/1.2)),gl=1-sm(clamp((s-2.1)/.6));
