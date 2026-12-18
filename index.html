@@ -713,10 +713,10 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 /* tombol melayang: desktop cuma kalkulator, HP diperbesar */
 @media (min-width:901px){.t-f .top:not(.past) .r{pointer-events:none}.t-f .fab{display:none!important}.t-f .cfab{right:calc(24px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));height:56px;padding:0 22px 0 16px;font-size:15px}}
 @media (max-width:900px){
- .t-f .fab,.t-f .fab.btn-g{width:calc((100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right))*.6);height:60px;border-radius:14px;padding:0 18px;gap:10px;justify-content:center;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+ .t-f .fab,.t-f .fab.btn-g{width:calc((100% - 38px - env(safe-area-inset-left) - env(safe-area-inset-right))*.6);height:60px;border-radius:14px;padding:0 18px;gap:10px;justify-content:center;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
  .t-f .fab span{position:static;width:auto;height:auto;overflow:visible;clip:auto;font:650 16px/1 "Archivo",sans-serif;color:#fff;white-space:nowrap}
  .t-f .fab.btn-g svg{width:24px;height:24px}
- .t-f .cfab{height:60px;left:calc(14px + env(safe-area-inset-left));right:auto;width:calc((100vw - 36px - env(safe-area-inset-left) - env(safe-area-inset-right))*.4);justify-content:center;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 14px;border-radius:14px;font-size:16px}
+ .t-f .cfab{height:60px;left:calc(14px + env(safe-area-inset-left));right:auto;width:calc((100% - 38px - env(safe-area-inset-left) - env(safe-area-inset-right))*.4);box-sizing:border-box;justify-content:center;bottom:calc(14px + env(safe-area-inset-bottom));padding:0 14px;border-radius:14px;font-size:16px}
  .t-f .cfab svg{width:24px;height:24px}
  .t-k .fab,.t-k .fab.btn-g,.t-k .cfab{border-radius:3px}
  .t-s .fab,.t-s .fab.btn-g,.t-s .cfab{border-radius:999px}
@@ -972,8 +972,8 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 
 /* kontak: kartu hijau besar + peta (seperti Bricon Partner) */
 .kontak{position:relative;z-index:4;background:var(--bg);padding:84px 14px calc(clamp(64px,9vh,112px) + 28px)}
-.kt-card{position:relative;overflow:hidden;border-radius:28px;background:var(--sf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 24px 60px -36px rgba(11,61,39,.28)}
-.kt-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:72px 32px;align-items:center}
+.kt-card{position:relative;color:var(--ink)}
+.kt-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;padding:56px 32px 40px;align-items:center}
 .kt-h{position:relative;z-index:1}
 .kt-h .h2{color:var(--ink);font-size:clamp(30px,3.4vw,48px)}
 .kt-h .kt{margin-top:18px;font-size:17px;line-height:1.6;color:var(--mute);max-width:48ch}
@@ -981,8 +981,8 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .t-f .btn-w{height:56px;padding:0 24px;border-radius:14px;background:#fff;color:var(--deep);font:650 16px/1 "Archivo",sans-serif;box-shadow:0 12px 28px rgba(0,0,0,.16)}
 .t-f .btn-w svg{width:22px;height:22px;fill:var(--br)}
 .t-f .btn-w:hover{background:#EAF5EE;color:var(--deep);transform:translateY(-2px)}
-.kt-c{position:relative;z-index:1;border-radius:22px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:grid;gap:12px}
-.map{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/10;background:#E4EBE6;color:var(--ink);isolation:isolate}
+.kt-c{position:relative;z-index:1;display:grid;gap:20px}
+.map{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/10;background:#E4EBE6;color:var(--ink);isolation:isolate}
 .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .map:not(.on)::before{content:"Memuat peta...";position:absolute;inset:0;display:grid;place-items:center;font-size:13px;font-weight:600;color:rgba(22,32,27,.45)}
 .mapsw{position:absolute;left:12px;top:12px;z-index:2;display:flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
@@ -990,9 +990,10 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .mapsw button.on{background:var(--ink);color:#fff}
 .map .open{position:absolute;z-index:2;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font:650 13px/1 "Archivo",sans-serif;box-shadow:0 6px 16px -8px rgba(0,0,0,.4)}
 .map .open svg{width:15px;height:15px;fill:var(--br)}
-.cinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 24px;padding:6px 12px 10px;align-items:end}
+.cinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-items:center}
 .cinfo .ci{display:flex;align-items:flex-start;gap:12px;text-decoration:none;color:var(--ink)}
-.cinfo .ci i{display:none;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--br) 10%,transparent)}
+.cinfo .ci{align-items:center}
+.cinfo .ci i{display:flex;flex:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--br) 10%,transparent)}
 .cinfo .ci i svg{width:22px;height:22px;fill:var(--br);color:var(--br)}
 .cinfo small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
 .cinfo strong{display:block;margin-top:3px;font-size:15px;line-height:1.5;font-weight:600}
@@ -1002,14 +1003,12 @@ h1,h2,h3{font-weight:800;font-variation-settings:"wdth" 108;letter-spacing:-.03e
 .cinfo .ci.loco strong{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--br) 40%,transparent);text-underline-offset:4px}
 @media (max-width:900px){
  .kontak{padding:76px 10px calc(56px + 28px)}
- .kt-card{border-radius:30px}
- .kt-g{grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 18px 18px}
+ .kt-g{grid-template-columns:minmax(0,1fr);gap:28px;padding:36px 8px 12px}
  .kt-h .h2{font-size:clamp(27px,7.6vw,34px)}
  .kt-h .kt{font-size:16px;margin-top:14px}
  .kt-h .cta .btn{width:100%;justify-content:center}
- .kt-c{margin:0 -8px;padding:10px;border-radius:24px}
- .cinfo{grid-template-columns:minmax(0,1fr);padding:4px 8px 8px}
- .cinfo .ci i{display:flex}
+ .cinfo{grid-template-columns:minmax(0,1fr);gap:16px}
+ .cinfo .ci i{width:auto;height:auto;background:none;border-radius:0}
  .cinfo strong{font-size:13.5px}
  .cinfo .phn{font-size:21px}
  .mapsw{left:8px;top:8px}.mapsw button{padding:6px 10px;font-size:11.5px}
@@ -1042,6 +1041,22 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 @media (prefers-reduced-motion:reduce){.pgv{display:none}}
 .t-f .foot .f-lg{width:clamp(170px,16vw,210px);height:auto;display:block}
 .t-f .foot .fm{display:grid;grid-template-columns:repeat(2,minmax(0,auto));gap:10px 36px}
+.ph figure{cursor:zoom-in}
+.ph figure::after{content:"";position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230D7D3E'%3E%3Cpath d='M10 18a7.95 7.95 0 0 0 4.9-1.69l4.4 4.4 1.41-1.42-4.4-4.4A8 8 0 1 0 10 18zm0-14a6 6 0 1 1 0 12 6 6 0 0 1 0-12z'/%3E%3Cpath d='M11 7H9v2H7v2h2v2h2v-2h2V9h-2z'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s var(--ease)}
+.ph figure:hover::after{opacity:1;transform:none}
+.lb{position:fixed;inset:0;z-index:95;display:grid;place-items:center;background:rgba(8,20,15,.9);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;touch-action:pan-y}
+.lb.on{opacity:1;visibility:visible;transition:opacity .3s}
+.lb figure{margin:0;max-width:min(92vw,1100px);text-align:center}
+.lb img{max-width:100%;max-height:78svh;border-radius:14px;display:block;margin:0 auto;transform:scale(.96);transition:transform .4s var(--ease),opacity .25s}
+.lb.on img{transform:none}
+.lb figcaption{margin-top:14px;color:rgba(255,255,255,.9);font:500 15px/1.4 "Archivo",sans-serif}
+.lb figcaption small{display:block;margin-top:4px;color:rgba(255,255,255,.55);font-size:13px}
+.lb button{position:absolute;display:grid;place-items:center;width:52px;height:52px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;transition:background .2s}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb button svg{width:26px;height:26px;fill:#fff}
+.lb .lx{top:calc(16px + env(safe-area-inset-top));right:16px}
+.lb .lp{left:16px;top:50%;margin-top:-26px}.lb .ln{right:16px;top:50%;margin-top:-26px}
+@media (max-width:900px){.lb .lp,.lb .ln{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));margin:0}.lb .lp{left:calc(50% - 62px)}.lb .ln{right:calc(50% - 62px)}.lb img{max-height:70svh}.ph figure::after{opacity:1;transform:none;width:32px;height:32px;right:10px;top:10px;background-size:17px}}
 </style>
 </head>
 <body>
@@ -1052,7 +1067,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <script>(function(){var de=document.documentElement,el=document.getElementById('pre'),t0=performance.now(),RMp=matchMedia('(prefers-reduced-motion: reduce)').matches,three=!de.classList.contains('no3d')&&!RMp,ready=false,gone=false;
  /* preloader hanya saat pertama buka / refresh; kembali dari kalkulator atau tombol back tidak perlu */
  var nv=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
- if(de.classList.contains('pg-in')||nv==='back_forward'||(nv!=='reload'&&/\/kalkulator\//.test(document.referrer))){el.remove();window.PL_preReady=function(){return false};window.PL_preGone=function(){return true};window.PL_preFail=function(){};return}
+ if(de.classList.contains('pg-in')||nv==='back_forward'||(nv!=='reload'&&/\/kalkulator\//.test(document.referrer))){el.remove();window.PL_back=true;window.PL_preReady=function(){return false};window.PL_preGone=function(){return true};window.PL_preFail=function(){};return}
  if(three)de.classList.add('pre3');
  function end(){if(gone)return;gone=true;el.classList.add('out');setTimeout(function(){el.classList.add('gone')},350);setTimeout(function(){el.remove()},1000);if(!ready)de.classList.remove('pre3');if(window.PL_preGo)PL_preGo()}
  window.PL_preGone=function(){return gone};window.PL_preFail=function(){ready=false;end()};
@@ -1070,7 +1085,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <symbol id="i-isi" viewBox="0 0 24 24"><path d="M22 7.999a1 1 0 0 0-.516-.874l-9.022-5a1.003 1.003 0 0 0-.968 0l-8.978 4.96a1 1 0 0 0-.003 1.748l9.022 5.04a.995.995 0 0 0 .973.001l8.978-5A1 1 0 0 0 22 7.999zm-9.977 3.855L5.06 7.965l6.917-3.822 6.964 3.859-6.918 3.852z"/><path d="M20.515 11.126 12 15.856l-8.515-4.73-.971 1.748 9 5a1 1 0 0 0 .971 0l9-5-.97-1.748z"/><path d="M20.515 15.126 12 19.856l-8.515-4.73-.971 1.748 9 5a1 1 0 0 0 .971 0l9-5-.97-1.748z"/></symbol>
 <symbol id="i-ukur" viewBox="0 0 24 24"><path d="M20.875 7H3.125C1.953 7 1 7.897 1 9v6c0 1.103.953 2 2.125 2h17.75C22.047 17 23 16.103 23 15V9c0-1.103-.953-2-2.125-2zm0 8H3.125c-.057 0-.096-.016-.113-.016-.007 0-.011.002-.012.008l-.012-5.946c.007-.01.052-.046.137-.046H5v3h2V9h2v4h2V9h2v3h2V9h2v4h2V9h1.875c.079.001.122.028.125.008l.012 5.946c-.007.01-.052.046-.137.046z"/></symbol>
 <symbol id="i-pasang" viewBox="0 0 24 24"><path d="M5.122 21c.378.378.88.586 1.414.586S7.572 21.378 7.95 21l4.336-4.336a7.495 7.495 0 0 0 2.217.333 7.446 7.446 0 0 0 5.302-2.195 7.484 7.484 0 0 0 1.632-8.158l-.57-1.388-4.244 4.243-2.121-2.122 4.243-4.243-1.389-.571A7.478 7.478 0 0 0 14.499 2c-2.003 0-3.886.78-5.301 2.196a7.479 7.479 0 0 0-1.862 7.518L3 16.05a2.001 2.001 0 0 0 0 2.828L5.122 21zm4.548-8.791-.254-.616a5.486 5.486 0 0 1 1.196-5.983 5.46 5.46 0 0 1 4.413-1.585l-3.353 3.353 4.949 4.95 3.355-3.355a5.49 5.49 0 0 1-1.587 4.416c-1.55 1.55-3.964 2.027-5.984 1.196l-.615-.255-5.254 5.256h.001l-.001 1v-1l-2.122-2.122 5.256-5.255z"/></symbol>
-<symbol id="i-proyek" viewBox="0 0 24 24"><path d="M19 2H9c-1.103 0-2 .897-2 2v6H5c-1.103 0-2 .897-2 2v9a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V4c0-1.103-.897-2-2-2zM5 12h6v8H5v-8zm14 8h-6v-8c0-1.103-.897-2-2-2H9V4h10v16z"/><path d="M11 6h2v2h-2zm4 0h2v2h-2zm0 4.031h2V12h-2zM15 14h2v2h-2zm-8 .001h2v2H7z"/></symbol>
+<symbol id="i-proyek" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM5 19V5h14v14H5z"/><path d="m10 14-1-1-3 4h12l-5-7z"/><circle cx="8.5" cy="8.5" r="1.5"/></symbol>
 <symbol id="i-produk" viewBox="0 0 24 24"><path d="M22 8a.76.76 0 0 0 0-.21v-.08a.77.77 0 0 0-.07-.16.35.35 0 0 0-.05-.08l-.1-.13-.08-.06-.12-.09-9-5a1 1 0 0 0-1 0l-9 5-.09.07-.11.08a.41.41 0 0 0-.07.11.39.39 0 0 0-.08.1.59.59 0 0 0-.06.14.3.3 0 0 0 0 .1A.76.76 0 0 0 2 8v8a1 1 0 0 0 .52.87l9 5a.75.75 0 0 0 .13.06h.1a1.06 1.06 0 0 0 .5 0h.1l.14-.06 9-5A1 1 0 0 0 22 16V8zm-10 3.87L5.06 8l2.76-1.52 6.83 3.9zm0-7.72L18.94 8 16.7 9.25 9.87 5.34zM4 9.7l7 3.92v5.68l-7-3.89zm9 9.6v-5.68l3-1.68V15l2-1v-3.18l2-1.11v5.7z"/></symbol>
 <symbol id="i-t1" viewBox="0 0 24 24"><path d="M19.893 3.001H4c-1.103 0-2 .897-2 2v14c0 1.103.897 2 2 2h15.893c1.103 0 2-.897 2-2V5a2.003 2.003 0 0 0-2-1.999zM8 19.001H4V8h4v11.001zm6 0h-4V8h4v11.001zm2 0V8h3.893l.001 11.001H16z"/></symbol><symbol id="i-t2" viewBox="0 0 24 24"><path d="M12 1.993C6.486 1.994 2 6.48 2 11.994c0 5.513 4.486 9.999 10 10 5.514 0 10-4.486 10-10s-4.485-10-10-10.001zm0 18.001c-4.411-.001-8-3.59-8-8 0-4.411 3.589-8 8-8.001 4.411.001 8 3.59 8 8.001s-3.589 8-8 8z"/><path d="M13 8h-2v4H7.991l4.005 4.005L16 12h-3z"/></symbol><symbol id="i-t3" viewBox="0 0 24 24"><path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zm6 10 .002 8H6v-8h12zm-9-2V7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9z"/></symbol><symbol id="i-t4" viewBox="0 0 24 24"><path d="M13.707 2.293a.999.999 0 0 0-1.414 0l-5.84 5.84c-.015-.001-.029-.009-.044-.009a.997.997 0 0 0-.707.293L4.288 9.831a2.985 2.985 0 0 0-.878 2.122c0 .802.313 1.556.879 2.121l.707.707-2.122 2.122A2.92 2.92 0 0 0 2 19.012a2.968 2.968 0 0 0 1.063 2.308c.519.439 1.188.68 1.885.68.834 0 1.654-.341 2.25-.937l2.04-2.039.707.706c1.134 1.133 3.109 1.134 4.242.001l1.415-1.414a.997.997 0 0 0 .293-.707c0-.026-.013-.05-.015-.076l5.827-5.827a.999.999 0 0 0 0-1.414l-8-8zm-.935 16.024a1.023 1.023 0 0 1-1.414-.001l-1.414-1.413a.999.999 0 0 0-1.414 0l-2.746 2.745a1.19 1.19 0 0 1-.836.352.91.91 0 0 1-.594-.208A.978.978 0 0 1 4 19.01a.959.959 0 0 1 .287-.692l2.829-2.829a.999.999 0 0 0 0-1.414L5.701 12.66a.99.99 0 0 1-.292-.706c0-.268.104-.519.293-.708l.707-.707 7.071 7.072-.708.706zm1.889-2.392L8.075 9.339 13 4.414 19.586 11l-4.925 4.925z"/></symbol><symbol id="i-faq" viewBox="0 0 24 24"><path d="M12 2C6.49 2 2 6.49 2 12c0 2.14.69 4.22 1.96 5.93l-1.77 2.48A.997.997 0 0 0 3 21.99h9c5.51 0 10-4.49 10-10S17.51 2 12 2m0 18H4.94l1.08-1.52c.27-.38.24-.89-.06-1.24A8 8 0 0 1 3.99 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8Z"/><path d="M12 7.5c-1.65 0-3 1.35-3 3h2c0-.55.45-1 1-1s1 .45 1 1-.45 1-1 1h-1v2h1c1.65 0 3-1.35 3-3s-1.35-3-3-3"/><path d="M11 14.5h2v2h-2z"/></symbol>
 <symbol id="i-unggul" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4.6 12.28l-1.36 6.5a1 1 0 0 0 1.45 1.08L12 19.62l4.51 2.24a1 1 0 0 0 1.45-1.08l-1.36-6.5A7 7 0 0 0 12 2Zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-2.1 11.69A6.97 6.97 0 0 0 12 16c.73 0 1.44-.11 2.1-.31l.83 3.95-2.48-1.23a1 1 0 0 0-.9 0l-2.48 1.23.83-3.95ZM12 5.6l.97 1.97 2.17.32-1.57 1.53.37 2.16L12 10.56l-1.94 1.02.37-2.16-1.57-1.53 2.17-.32Z"/></symbol>
@@ -1103,7 +1118,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <a class="skip" href="#isi-utama">Lewati ke isi halaman</a>
 <header class="top" id="top">
  <a href="#atas" class="lg-a" aria-label="Panel Lantai Citicon, ke atas"><img class="lg-w" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="118" height="30"><img class="lg-c" src="assets/images/citicon-logo.svg" alt="" width="118" height="28" aria-hidden="true"></a><span class="hsec" id="hsec" aria-hidden="true"></span>
- <nav class="hn" id="hn" aria-label="Menu utama"><a href="#atas">Beranda</a><a href="#banding">Keunggulan</a><a href="#isi">Isi</a><a href="#ukuran">Ukuran</a><a href="#pasang">Pemasangan</a><a href="#proyek">Proyek</a><a href="#produk">Produk</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
+ <nav class="hn" id="hn" aria-label="Menu utama"><a href="#atas">Beranda</a><a href="#banding">Keunggulan</a><a href="#isi">Isi</a><a href="#ukuran">Ukuran</a><a href="#pasang">Pemasangan</a><a href="#proyek">Galeri</a><a href="#produk">Produk</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a></nav>
  <div class="r">
   <a class="hk" href="kalkulator/" data-pg><svg aria-hidden="true"><use href="#i-calc"/></svg>Kalkulator</a>
   <a class="btn btn-g wa hb" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><svg><use href="#wa"/></svg>Tanya harga</a>
@@ -1119,7 +1134,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   <a href="#isi" data-ic="isi"><svg><use href="#i-isi"/></svg>Isi</a>
   <a href="#ukuran" data-ic="ukur"><svg><use href="#i-ukur"/></svg>Ukuran</a>
   <a href="#pasang" data-ic="pasang"><svg><use href="#i-pasang"/></svg>Pemasangan</a>
-  <a href="#proyek" data-ic="proyek"><svg><use href="#i-proyek"/></svg>Proyek</a>
+  <a href="#proyek" data-ic="proyek"><svg><use href="#i-proyek"/></svg>Galeri</a>
   <a href="#produk" data-ic="produk"><svg><use href="#i-produk"/></svg>Produk</a>
   <a href="#faq" data-ic="faq"><svg><use href="#i-faq"/></svg>FAQ</a>
   <a href="#kontak" data-ic="kontak"><svg><use href="#i-kontak"/></svg>Kontak</a>
@@ -1128,7 +1143,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 </div>
 <div class="mshade" id="mshade" aria-hidden="true"></div>
 <nav class="rail" id="rail" aria-label="Bagian halaman">
- <a style="--n:0" href="#banding"><svg aria-hidden="true"><use href="#i-berat"/></svg><span>Lebih ringan</span></a><a style="--n:1" href="#isi"><svg aria-hidden="true"><use href="#i-isi"/></svg><span>Isi panel</span></a><a style="--n:2" href="#ukuran"><svg aria-hidden="true"><use href="#i-ukur"/></svg><span>Ukuran</span></a><a style="--n:3" href="#pasang"><svg aria-hidden="true"><use href="#i-pasang"/></svg><span>Cara pasang</span></a><a style="--n:4" href="#proyek"><svg aria-hidden="true"><use href="#i-proyek"/></svg><span>Proyek</span></a><a style="--n:5" href="#produk"><svg aria-hidden="true"><use href="#i-produk"/></svg><span>Produk</span></a><a style="--n:6" href="#faq"><svg aria-hidden="true"><use href="#i-faq"/></svg><span>Tanya jawab</span></a>
+ <a style="--n:0" href="#banding"><svg aria-hidden="true"><use href="#i-berat"/></svg><span>Lebih ringan</span></a><a style="--n:1" href="#isi"><svg aria-hidden="true"><use href="#i-isi"/></svg><span>Isi panel</span></a><a style="--n:2" href="#ukuran"><svg aria-hidden="true"><use href="#i-ukur"/></svg><span>Ukuran</span></a><a style="--n:3" href="#pasang"><svg aria-hidden="true"><use href="#i-pasang"/></svg><span>Cara pasang</span></a><a style="--n:4" href="#proyek"><svg aria-hidden="true"><use href="#i-proyek"/></svg><span>Galeri</span></a><a style="--n:5" href="#produk"><svg aria-hidden="true"><use href="#i-produk"/></svg><span>Produk</span></a><a style="--n:6" href="#faq"><svg aria-hidden="true"><use href="#i-faq"/></svg><span>Tanya jawab</span></a>
 </nav>
 
 <main id="isi-utama" tabindex="-1">
@@ -1208,8 +1223,8 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
 <section class="solid" id="proyek">
  <div class="mq"><p class="mq-t"><span class="sr">Kirim ke: </span><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i><span aria-hidden="true" class="mq-d"><span>Surabaya</span><i></i><span>Sidoarjo</span><i></i><span>Gresik</span><i></i><span>Malang</span><i></i><span>Mojokerto</span><i></i><span>Pasuruan</span><i></i><span>Jombang</span><i></i><span>Kediri</span><i></i></span></p></div>
  <div class="wrap">
-  <div class="hd"><h2 class="h2">Sudah terpasang di proyek Jawa Timur.</h2><p class="kt">Kirim langsung dari pabrik ke Surabaya, Sidoarjo, Gresik, Malang, Mojokerto, Pasuruan, Jombang, dan Kediri.</p></div>
-  <div class="ph">
+  <div class="hd"><h2 class="h2">Galeri proyek di Jawa Timur.</h2><p class="kt">Kirim langsung dari pabrik ke Surabaya, Sidoarjo, Gresik, Malang, Mojokerto, Pasuruan, Jombang, dan Kediri.</p></div>
+  <div class="ph" id="gal">
    <figure><img src="assets/images/foto/panel-terpasang-800.webp" srcset="assets/images/foto/panel-terpasang-400.webp 400w, assets/images/foto/panel-terpasang-800.webp 800w" sizes="(max-width:900px) 100vw, 560px" width="800" height="600" loading="lazy" alt="Tukang berdiri di atas hamparan panel lantai Citicon yang sudah terpasang"><figcaption>Sudah terpasang</figcaption></figure>
    <figure><img src="assets/images/foto/panel-gresik-400.webp" srcset="assets/images/foto/panel-gresik-400.webp 400w, assets/images/foto/panel-gresik-800.webp 800w" sizes="(max-width:900px) 50vw, 340px" width="400" height="300" loading="lazy" alt="Panel lantai Citicon di atas rangka baja, proyek di Gresik"><figcaption>Gresik</figcaption></figure>
    <figure><img src="assets/images/foto/panel-jombang-400.webp" srcset="assets/images/foto/panel-jombang-400.webp 400w, assets/images/foto/panel-jombang-800.webp 800w" sizes="(max-width:900px) 50vw, 340px" width="400" height="300" loading="lazy" alt="Tukang memasang panel lantai Citicon di bangunan rangka baja, Jombang"><figcaption>Jombang</figcaption></figure>
@@ -1260,13 +1275,11 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
    <div class="kt-c">
     <div class="map" id="map">
      <iframe title="Peta lokasi kantor penjualan panel lantai Citicon di Krian, Sidoarjo" data-src="https://www.google.com/maps?q=-7.424804,112.5843633&amp;hl=id&amp;z=17&amp;output=embed" referrerpolicy="no-referrer-when-downgrade" loading="lazy"></iframe>
-     <div class="mapsw" role="group" aria-label="Pilih lokasi di peta"><button type="button" class="on" aria-pressed="true" data-loc="kantor">Kantor</button><button type="button" aria-pressed="false" data-loc="loco">Pabrik</button></div>
      <a class="open" href="https://www.google.com/maps?q=-7.424804,112.5843633" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Buka di Google Maps</a>
     </div>
     <div class="cinfo">
      <div class="ci"><i><svg aria-hidden="true"><use href="#i-pin"/></svg></i><span><small>Kantor</small><strong>Jl. Flamboyan, Perumahan Puri Bagus A7/23, Krian, Sidoarjo 61262</strong></span></div>
      <a class="ci wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon."><i><svg aria-hidden="true"><use href="#wa"/></svg></i><span><small>WhatsApp &amp; telepon</small><span class="phn">0811-3237-070</span></span></a>
-     <a class="ci loco" href="https://maps.app.goo.gl/auw17AuvE4BuozXw5" target="_blank" rel="noopener"><i><svg aria-hidden="true"><use href="#i-produk"/></svg></i><span><small>Pabrik Citicon</small><strong>Jl. Raya Pacet KM 3, Pungging, Mojokerto</strong></span></a>
     </div>
    </div>
   </div>
@@ -1278,7 +1291,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  <div class="wrap">
   <div class="foot-top">
    <div class="col" style="max-width:340px"><img class="f-lg" src="assets/images/citicon-logo-white.svg" alt="CITICON" width="180" height="45"><p style="margin-top:12px">Penjualan panel lantai Citicon. Kantor di Krian, Sidoarjo, melayani pengiriman ke proyek di Jawa Timur.</p></div>
-   <div class="col"><small>Menu</small><div class="fm"><a href="#atas">Beranda</a><a href="#banding">Keunggulan</a><a href="#isi">Isi</a><a href="#ukuran">Ukuran</a><a href="#pasang">Pemasangan</a><a href="#proyek">Proyek</a><a href="#produk">Produk</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><a href="kalkulator/" data-pg>Kalkulator</a></div></div>
+   <div class="col"><small>Menu</small><div class="fm"><a href="#atas">Beranda</a><a href="#banding">Keunggulan</a><a href="#isi">Isi</a><a href="#ukuran">Ukuran</a><a href="#pasang">Pemasangan</a><a href="#proyek">Galeri</a><a href="#produk">Produk</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a><a href="kalkulator/" data-pg>Kalkulator</a></div></div>
    <div class="col"><small>Kontak</small><a class="wa" href="https://wa.me/628113237070" data-msg="Halo, saya mau tanya panel lantai Citicon.">WhatsApp 0811-3237-070</a><span>Kantor: Puri Bagus A7/23, Krian, Sidoarjo</span><span>Pabrik: Pungging, Mojokerto</span></div>
   </div>
   <div class="foot-bot">© 2026 Panel Lantai Citicon · dikelola Procon Persada, Sidoarjo</div>
@@ -1382,12 +1395,10 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
   tlEl.addEventListener('touchmove',function(e){if(tsw)return;var q=e.touches[0],dx=Math.abs(q.clientX-tx0),dy=Math.abs(q.clientY-ty0);if(dx>26&&dx>dy*1.3&&(window.PL_pp||0)<.97){tsw=true;shNudge()}},{passive:true});
   tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5&&Math.abs(e.deltaX)>8&&(window.PL_pp||0)<.97)shNudge()},{passive:true})}
  /* peta kontak: dimuat saat mendekat, bisa ganti kantor / pabrik */
- (function(){var mp=document.getElementById('map');if(!mp)return;var fr=mp.querySelector('iframe'),op=mp.querySelector('.open'),sw=mp.querySelector('.mapsw');
+ (function(){var mp=document.getElementById('map');if(!mp)return;var fr=mp.querySelector('iframe'),op=mp.querySelector('.open');
   function load(){if(fr.dataset.src){fr.addEventListener('load',function(){mp.classList.add('on')},{once:true});fr.src=fr.dataset.src;fr.removeAttribute('data-src')}}
   if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){load();o.disconnect()}})},{rootMargin:'600px 0px'}).observe(mp)}else load();
-  var LOC={kantor:{q:'-7.424804,112.5843633',z:17,t:'Peta lokasi kantor penjualan panel lantai Citicon di Krian, Sidoarjo',h:'https://www.google.com/maps?q=-7.424804,112.5843633'},loco:{q:'-7.5505246,112.5447245',z:15,t:'Peta lokasi pabrik Citicon di Pungging, Mojokerto',h:'https://maps.app.goo.gl/auw17AuvE4BuozXw5'}};
-  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.classList.contains('on'))return;var l=LOC[b.dataset.loc];[].forEach.call(sw.querySelectorAll('button'),function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
-   mp.classList.remove('on');fr.removeAttribute('data-src');fr.addEventListener('load',function(){mp.classList.add('on')},{once:true});fr.title=l.t;fr.src='https://www.google.com/maps?q='+l.q+'&hl=id&z='+l.z+'&output=embed';op.href=l.h})})();
+})();
  function countWt(){var b=document.querySelectorAll('.wt b');[].forEach.call(b,function(e){var z=+e.dataset.z||+e.textContent;e.dataset.z=z;tween(e,0,z,function(v){return String(Math.round(v))},1100)})}
 
  /* HP: teks tiap bagian dikecilkan sedikit kalau tidak muat, supaya pembagian 3D (atas) dan teks (bawah) tetap seimbang di layar apa pun */
@@ -1611,11 +1622,12 @@ let GR=null;
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(MOB?4:8,R.capabilities.getMaxAnisotropy());
  const gr=new THREE.Mesh(new THREE.PlaneGeometry(U,U),new THREE.MeshStandardMaterial({map:t,transparent:true,roughness:1,metalness:0,depthWrite:false,envMapIntensity:.15}));
  /* garis grid digambar di shader dengan anti-alias, tajam di jarak mana pun (tidak burik) */
- gr.material.onBeforeCompile=sh=>{sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vGP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGP=position.xy;');
+ const GU={uHM:{value:0},uHC:{value:new THREE.Vector2()},uHR:{value:20}};gr.material.userData.gu=GU;
+ gr.material.onBeforeCompile=sh=>{Object.assign(sh.uniforms,GU);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vGP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvGP=position.xy;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-varying vec2 vGP;
+varying vec2 vGP;uniform float uHM,uHR;uniform vec2 uHC;
 float gLine(vec2 q,float w){vec2 d=fwidth(q);vec2 a=abs(fract(q-.5)-.5)/max(d,vec2(1e-4));float l=min(a.x,a.y);return (1.-smoothstep(w-.5,w+.5,l))*(1.-smoothstep(.18,.5,max(d.x,d.y)));}`).replace('#include <map_fragment>',`#include <map_fragment>
-{float mi=gLine(vGP*.5,.75),ma=gLine(vGP*.1,1.1);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${PT.line}),max(mi*${PT.lw[0].toFixed(3)},ma*${PT.lw[1].toFixed(3)}));}`)};
+{float mi=gLine(vGP*.5,.75),ma=gLine(vGP*.1,1.1),hm=mix(1.,1.-smoothstep(uHR*.35,uHR,distance(vGP,uHC)),uHM);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${PT.line}),max(mi*mix(${PT.lw[0].toFixed(3)},.1,uHM),ma*mix(${PT.lw[1].toFixed(3)},.26,uHM))*hm);}`)};
  gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;gr.renderOrder=-1;S.add(gr);GR=gr}
 
 await yieldM();
@@ -1764,13 +1776,13 @@ const SH={
  isi:    {c:[-24,18,35],  t:[0,9.6,0],   f:30,ox:.25,k:1.2,  oy:.01, p:[0,9.5,0], r:[0,.38,0],     d:[-6,-2,5]},
  ukuran: {c:[-2,62,27],   t:[-2,2,2],    f:30,ox:-.25,k:1.3, oy:0,   p:[0,4,0],   r:[0,0,0],       d:[6,-4,-6]},
  pasang: {c:[-52,H+18,64],t:[-2,H-6,0],   f:32,ox:.25,k:1.5, oy:0,   p:[0,H+17,0],r:[0,0,0],       d:[14,9,-8]},
- penutup:{c:[4,8,64],  t:[-1,6,EZ],f:24,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
+ penutup:{c:[4,10.5,60],  t:[-1,2.6,EZ+.5],f:24,ox:0,k:1.05,  oy:.02,p:[0,HY,0],  r:[0,0,0],       d:[10,2,-6]}
 };
 const MSH={/* HP: objek di separuh atas layar */
  hero:{c:[12,27,60],t:[0,9,0],k:1.22,r:[.18,1.0,-.12]},banding:{c:[-11,13,28],t:[0,10.2,0],k:1,r:[.38,.72,-.22]},isi:{c:[-26,22,42],t:[0,10,0],k:1.15,r:[0,.7,0]},
- ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[4,8,64],t:[-1,5,EZ],k:1}};/* HP: etalase lurus menghadap kamera, tepat di tengah */
+ ukuran:{c:[-2,62,27],t:[-2,2,2],k:1.75},pasang:{c:[-62,H+28,76],t:[0,H+3,0],k:1.1},penutup:{c:[SC.x,11.5,60],t:[SC.x,2.4,EZ+.5],k:1}};/* HP: etalase lurus menghadap kamera, tepat di tengah */
 const PHD={c:[-86,H+34,114],t:[0,H-8,0],f:32,oy:0},PHM={c:[-104,H+62,156],t:[2,H-12,0],f:40,oy:.06};
-const MR={hero:12.5,banding:10.5,isi:12,ukuran:20,pasang:33,penutup:14.5};
+const MR={hero:12.5,banding:10.5,isi:12,ukuran:20,pasang:33,penutup:13};
 const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1;
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
@@ -1803,7 +1815,7 @@ const shot=k=>{const s=SH[k],m=MOBL?MSH[k]:null,i=KEYS.indexOf(k),cc=m?m.c:s.c,t
  else if((k!=='hero'||window.PL_SPLIT)&&FW[i]){const dx=cc[0]-tt[0],dy=cc[1]-tt[1],dz=cc[2]-tt[2],dl=Math.hypot(dx,dy,dz);kk=Math.max(kk,fitW(k,i,s.f)/dl)}
  return{c:cc.map((v,j)=>tt[j]+(v-tt[j])*kk),t:m?m.t:s.t,f:s.f+(MOBL?6:0),ox:MOBL?0:(((k==='hero'&&!window.PL_SPLIT)||k==='penutup'||!FW[i])?s.ox:(FX[i]-vw/2)/vw),oy:MOBL?(MOY[i]??.19):(k==='hero'&&window.PL_SPLIT?.02:(k==='hero'||k==='penutup')?(MOY[i]??s.oy):s.oy),p:s.p,r:m&&m.r?m.r:s.r,d:s.d}};
 const C=new THREE.Vector3(),TG=new THREE.Vector3(),P=new THREE.Vector3(),Rr=new THREE.Euler(),Q=new THREE.Vector3();
-let last=performance.now(),px=0,py=0,spx=0,spy=0,stepOn=-1,lastKey='',introT=RM?1:0,ftA=16,fc=0,lastShadow='',shF=0,ambF=0;
+let last=performance.now(),px=0,py=0,spx=0,spy=0,stepOn=-1,lastKey='',introT=RM||window.PL_back?1:0,ftA=16,fc=0,lastShadow='',shF=0,ambF=0;
 if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{px=e.clientX/vw-.5;py=e.clientY/vh-.5},{passive:true});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(measure,120)});document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);
 measure();
@@ -1853,13 +1865,14 @@ if(R.extensions.has('KHR_parallel_shader_compile'))await R.compileAsync(S,cam);e
 {const TX=new Set();S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{for(const k of['map','normalMap','roughnessMap','alphaMap'])if(m[k])TX.add(m[k])})});for(const t of TX){R.initTexture(t);await yieldM()}}
 measure();R.render(S,cam);V.forEach((g,i)=>g.visible=i===vi);asm.visible=false;
 
-let built=false,u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
+let fst=!!window.PL_back,built=false,u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
 function frame(now,sy){
   const rdt=Math.min(.12,(now-last)/1000),dt=Math.min(.05,rdt);last=now;
   if(introT<1)introT=Math.min(1,introT+dt/3.2);
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
+  if(fst){fst=false;u=tgt;uv=0}/* kembali dari kalkulator: langsung di pose section terakhir */
   if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
   if(jA!==jAs){if(jAs===1)cv.style.transition='opacity 0s,transform .62s cubic-bezier(.7,0,.2,1)';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
@@ -1904,12 +1917,14 @@ function frame(now,sy){
   if(asm.visible&&!leave){const g=eOut(clamp(wAsm*1.25));cols.forEach(c=>c.scale.y=Math.max(.001,g));wb.scale.y=wr.scale.y=stair.scale.y=Math.max(.001,g);stub.forEach(c=>c.visible=g>.98);beams.forEach(b=>b.position.y=H+(1-eOut(clamp(wAsm*1.4-.15)))*26);
     const dropT=u>4.2?Math.max(pT,clamp((u-4)*4)):pT*clamp(wAsm*2-1);
     others.forEach((o,j)=>{const d=eOut(clamp((dropT-.1-j*.06)/.13));o.position.y=H+(1-d)*44;o.rotation.z=(1-d)*.25*(j%2?1:-1);o.visible=d>0})}
+  /* langkah terakhir (siap finishing): dinding & atap kembali, jadi rumah utuh */
+  if(!PRE.on){const fin=asm.visible?sm(clamp((pT-.84)/.15)):0;shl.visible=fin>0;if(fin>0)shP.forEach(g=>shSet(g,1-fin))}
   if(u>3&&u<4){P.z+=34*Math.sin(Math.PI*clamp((fe-.12)/.8))}
   if(u>3&&u<=4.0001){const land=sm(clamp((pT-.58)/.24));P.y=mix(P.y,HY,u>=3.98?land:0)}
   if(u>4)P.y=mix(mix(H+17,HY,sm(clamp((pT-.58)/.24))),HY,clamp((u-4)*3));
   if(away>0){P.x-=away*90;P.z-=away*600}
-    show.visible=u>4.2;hbg.visible=show.visible;
-  if(GR)GR.material.opacity=.3+.7*sm(clamp(u*1.4));
+    show.visible=u>4.2;hbg.visible=show.visible;if(hbg.visible){if(MOBL){hbg.position.set(-12,0,6);hbg.scale.setScalar(.18);hbg.rotation.y=-.5}else{hbg.position.set(-28,0,28);hbg.scale.setScalar(.15);hbg.rotation.y=-.4}}
+  if(GR){const hw=1-sm(clamp(u*1.4)),gu=GR.material.userData.gu;GR.material.opacity=.3+.7*(1-hw)+.7*hw;gu.uHM.value=hw;gu.uHC.value.set(P.x,-(P.z-6));gu.uHR.value=LENS[vi]/100*.8+10}
   if(PRE.on){/* intro: rumah jadi -> satu panel lantainya ternyata Citicon -> panel naik, jadi tokoh di hero */
    const s=PRE.t,ph=MOBL?PHM:PHD,lift=sm(clamp((s-1.3)/.8)),go=sm(clamp((s-1.8)/1.5)),aw=sm(clamp((s-1.9)/1.2)),gl=1-sm(clamp((s-2.1)/.6));
    asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=s>1.2);
@@ -1964,12 +1979,28 @@ var f=document.getElementById('fab');if(f&&'MutationObserver' in window)new Muta
 
 
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeri foto" hidden><figure><img alt=""><figcaption></figcaption></figure>
+ <button class="lx" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24"><path d="m16.19 6.4-4.24 4.24-4.24-4.24-1.42 1.42 4.24 4.24-4.24 4.24 1.42 1.42 4.24-4.24 4.24 4.24 1.42-1.42-4.24-4.24 4.24-4.24z"/></svg></button>
+ <button class="lp" type="button" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24"><path d="M14.29 6.29 8.59 12l5.7 5.71 1.42-1.42L11.41 12l4.3-4.29z"/></svg></button>
+ <button class="ln" type="button" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24"><path d="m9.71 17.71 5.7-5.71-5.7-5.71-1.42 1.42L12.59 12l-4.3 4.29z"/></svg></button></div>
+<script>/* galeri: klik foto untuk memperbesar, geser/panah untuk ganti */(function(){var g=document.getElementById('gal'),lb=document.getElementById('lb');if(!g||!lb)return;var F=[].slice.call(g.querySelectorAll('figure')),im=lb.querySelector('img'),cap=lb.querySelector('figcaption'),k=0,last=null;
+ function src(f){var i=f.querySelector('img'),ss=i.getAttribute('srcset')||'';var m=ss.match(/(\S+)\s+800w/);return m?m[1]:i.src}
+ function show(n){k=(n+F.length)%F.length;var f=F[k],i=f.querySelector('img');im.style.opacity=0;var u=src(f);var t=new Image();t.onload=t.onerror=function(){im.src=u;im.alt=i.alt;im.style.opacity=1};t.src=u;cap.innerHTML='';cap.textContent=f.querySelector('figcaption').textContent;var sm=document.createElement('small');sm.textContent=(k+1)+' / '+F.length;cap.appendChild(sm)}
+ function open(n){last=document.activeElement;lb.hidden=false;show(n);requestAnimationFrame(function(){lb.classList.add('on')});document.documentElement.style.overflow='hidden';lb.querySelector('.lx').focus({preventScroll:true})}
+ function close(){lb.classList.remove('on');document.documentElement.style.overflow='';setTimeout(function(){lb.hidden=true},300);if(last)last.focus({preventScroll:true})}
+ F.forEach(function(f,n){f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Perbesar foto: '+f.querySelector('figcaption').textContent);f.addEventListener('click',function(){open(n)});f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(n)}})});
+ lb.querySelector('.lx').onclick=close;lb.querySelector('.lp').onclick=function(){show(k-1)};lb.querySelector('.ln').onclick=function(){show(k+1)};
+ lb.addEventListener('click',function(e){if(e.target===lb)close()});
+ addEventListener('keydown',function(e){if(lb.hidden)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')show(k-1);else if(e.key==='ArrowRight')show(k+1)});
+ var x0=null;lb.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(e){if(x0==null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(k+(d<0?1:-1));x0=null},{passive:true});
+})();</script>
 <div class="pgv" aria-hidden="true"><img src="assets/images/citicon-logo-white.svg" alt="" width="210" height="52"></div>
 <script>/* transisi pindah halaman (beranda <-> kalkulator) */(function(){var de=document.documentElement;
 function go(){requestAnimationFrame(function(){requestAnimationFrame(function(){de.classList.add('pg-go');setTimeout(function(){de.classList.remove('pg-in','pg-go')},900)})})}
 if(de.classList.contains('pg-in')){document.readyState==='loading'?addEventListener('DOMContentLoaded',go):go()}
 addEventListener('pageshow',function(e){if(e.persisted)de.classList.remove('pg-out','pg-in','pg-go')});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pg]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();try{sessionStorage.setItem('pl-pg','1')}catch(x){}de.classList.add('pg-out');setTimeout(function(){location.href=a.href},500)});
+/* kembali dari kalkulator: buka lagi di posisi terakhir */try{var yy=sessionStorage.getItem('pl-y');if(yy!==null&&de.classList.contains('pg-in')){sessionStorage.removeItem('pl-y');if('scrollRestoration' in history)history.scrollRestoration='manual';var ry=function(){var ss=de.style.scrollSnapType;de.style.scrollSnapType='none';var tg=document.getElementById(yy);if(tg)scrollTo(0,tg.getBoundingClientRect().top+scrollY);requestAnimationFrame(function(){de.style.scrollSnapType=ss})};document.readyState==='loading'?addEventListener('DOMContentLoaded',ry):ry()}}catch(x){}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pg]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;try{if(/kalkulator/.test(a.getAttribute('href'))){var mid=scrollY+innerHeight*.5,sid='';[].forEach.call(document.querySelectorAll('main>section[id],section.kontak[id]'),function(x){if(x.getBoundingClientRect().top+scrollY<=mid)sid=x.id});sessionStorage.setItem('pl-y',sid)}}catch(x){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();try{sessionStorage.setItem('pl-pg','1')}catch(x){}de.classList.add('pg-out');setTimeout(function(){location.href=a.href},500)});
 })();</script>
 </body>
 </html>
