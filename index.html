@@ -3,6 +3,13 @@
 <head>
 <script>try{if(sessionStorage.getItem('pl-pg')){sessionStorage.removeItem('pl-pg');document.documentElement.classList.add('pg-in')}}catch(e){}</script>
 <meta charset="UTF-8">
+<!-- Google tag (gtag.js): dimuat setelah interaksi pertama atau 3 detik, supaya halaman tetap cepat; event antre di dataLayer -->
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','G-QL1C85510P');
+(function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-QL1C85510P';document.head.appendChild(s)}
+['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,3000)})})();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Panel Lantai Citicon: Harga, Ukuran &amp; Kirim Jawa Timur</title>
 <meta name="description" content="Panel lantai Citicon pengganti dak cor, tanpa bekisting. Lebar 60 cm, panjang 1,47–3,22 m. Hitung kebutuhan per m² dan tanya harga sampai lokasi lewat WhatsApp.">
@@ -1481,7 +1488,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
    e.preventDefault();
    var u='https://wa.me/'+WA+'?text='+encodeURIComponent(a.dataset.msg||'Halo, saya mau tanya panel lantai Citicon.');
    var w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=u;
-   try{if(typeof gtag==='function')gtag('event','klik_wa')}catch(x){}
+   try{if(typeof gtag==='function'){var sc=a.closest('section,header,footer,nav,[id]');gtag('event','klik_wa',{cta_lokasi:(sc&&(sc.id||sc.tagName.toLowerCase()))||'lain',cta_teks:(a.textContent||'').trim().slice(0,40)})}}catch(x){}
   });
  });
  var de=document.documentElement,RMm=matchMedia('(prefers-reduced-motion: reduce)').matches;
