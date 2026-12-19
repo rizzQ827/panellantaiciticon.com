@@ -1106,7 +1106,7 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var sy0=0;try{sy0=+sessionStorage.getItem('pl-sy')||0}catch(x){}
  var hs=location.hash&&location.hash!=='#atas'&&location.hash!=='#',away=hs||(nv==='reload'&&sy0>innerHeight*.5);
  addEventListener('pagehide',function(){try{sessionStorage.setItem('pl-sy',String(Math.round(scrollY)))}catch(x){}});
- if(away)three=false;
+ if(away){three=false;window.PL_away=true}
  if(three)de.classList.add('pre3','prelock');
  /* urutan: logo di latar putih -> latar rumah muncul di belakang logo -> logo hilang */
  if(three)setTimeout(function(){el.classList.add('bgon')},560);
@@ -1851,7 +1851,7 @@ const shot=k=>{const s=SH[k],m=MOBL?MSH[k]:null,i=KEYS.indexOf(k),cc=m?m.c:s.c,t
  else if((k!=='hero'||window.PL_SPLIT)&&FW[i]){const dx=cc[0]-tt[0],dy=cc[1]-tt[1],dz=cc[2]-tt[2],dl=Math.hypot(dx,dy,dz);kk=Math.max(kk,fitW(k,i,s.f)/dl)}
  return{c:cc.map((v,j)=>tt[j]+(v-tt[j])*kk),t:m?m.t:s.t,f:s.f+(MOBL?6:0),ox:MOBL?0:(((k==='hero'&&!window.PL_SPLIT)||k==='penutup'||!FW[i])?s.ox:(FX[i]-vw/2)/vw),oy:MOBL?(MOY[i]??.19):(k==='hero'&&window.PL_SPLIT?.02:(k==='hero'||k==='penutup')?(MOY[i]??s.oy):s.oy),p:s.p,r:m&&m.r?m.r:s.r,d:s.d}};
 const C=new THREE.Vector3(),TG=new THREE.Vector3(),P=new THREE.Vector3(),Rr=new THREE.Euler(),Q=new THREE.Vector3();
-let last=performance.now(),px=0,py=0,spx=0,spy=0,stepOn=-1,lastKey='',introT=RM||window.PL_back?1:0,ftA=16,fc=0,lastShadow='',shF=0,ambF=0;
+let last=performance.now(),px=0,py=0,spx=0,spy=0,stepOn=-1,lastKey='',introT=RM||window.PL_back||window.PL_away?1:0,ftA=16,fc=0,lastShadow='',shF=0,ambF=0;
 if(!RM&&matchMedia('(pointer:fine)').matches)addEventListener('pointermove',e=>{px=e.clientX/vw-.5;py=e.clientY/vh-.5},{passive:true});
 let rz=0;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(measure,120)});document.fonts&&document.fonts.ready.then(measure);addEventListener('load',measure);
 measure();
@@ -1901,14 +1901,14 @@ if(R.extensions.has('KHR_parallel_shader_compile'))await R.compileAsync(S,cam);e
 {const TX=new Set();S.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{for(const k of['map','normalMap','roughnessMap','alphaMap'])if(m[k])TX.add(m[k])})});for(const t of TX){R.initTexture(t);await yieldM()}}
 measure();R.render(S,cam);V.forEach((g,i)=>g.visible=i===vi);asm.visible=false;
 
-let fst=!!window.PL_back,built=false,u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
+let fst=!!(window.PL_back||window.PL_away),fstT=window.PL_away?performance.now()+1500:0,built=false,u=0,uv=0,pT=0,lenS=1,lastVi=vi,cycT=0,cyc=BASE,bid=0;
 function frame(now,sy){
   const rdt=Math.min(.12,(now-last)/1000),dt=Math.min(.05,rdt);last=now;
   if(introT<1)introT=Math.min(1,introT+dt/3.2);
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
-  if(fst){fst=false;u=tgt;uv=0}/* kembali dari kalkulator: langsung di pose section terakhir */
+  if(fst||performance.now()<fstT){fst=false;u=tgt;uv=0}/* kembali dari kalkulator: langsung di pose section terakhir */
   if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
   if(jA!==jAs){if(jAs===1)cv.style.transition='opacity 0s,transform .62s cubic-bezier(.7,0,.2,1)';jAs=jA;const o=(jA*jA*(3-2*jA)).toFixed(3);cv.style.opacity=o;tagsEl.style.opacity=o}
