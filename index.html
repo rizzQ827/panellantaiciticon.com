@@ -979,6 +979,9 @@ html.t-f::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--br) 22%,var
  .svc b{font-size:12.5px;line-height:1.25}.svc small{font-size:11px;line-height:1.3;margin-top:1px}
  .svc b,.svc small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 }
+/* ikon timeline = tombol langkah */
+button.tl-ic{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.tl-t li{cursor:pointer}
 /* preloader: halaman dikunci */
 html.prelock,html.prelock body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:900px){
@@ -1248,14 +1251,13 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
    <h2 class="h2">Cara pasang panel lantai, satu per satu.</h2>
    <div class="tl" id="tl">
     <ol class="tl-t" id="tlt">
-     <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t1"/></svg></span><b>Balok siap</b><p>Balok baja WF atau balok beton terpasang rata, jaraknya sesuai panjang panel.</p></li>
-     <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t2"/></svg></span><b>Panel diletakkan</b><p>Tiap panel ditumpu di kedua ujung, dirapatkan lewat sisi lidah dan alurnya.</p></li>
-     <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t3"/></svg></span><b>Celah dikunci</b><p>Celah antar panel diisi mortar grouting dan besi pengikat sesuai gambar pabrik.</p></li>
-     <li data-tl><span class="tl-ic"><svg aria-hidden="true"><use href="#i-t4"/></svg></span><b>Siap finishing</b><p>Permukaan diratakan, lanjut pasang keramik atau lantai pilihanmu.</p></li>
+     <li data-tl><button type="button" class="tl-ic" aria-label="Langkah 1: Balok siap"><svg aria-hidden="true"><use href="#i-t1"/></svg></button><b>Balok siap</b><p>Balok baja WF atau balok beton terpasang rata, jaraknya sesuai panjang panel.</p></li>
+     <li data-tl><button type="button" class="tl-ic" aria-label="Langkah 2: Panel diletakkan"><svg aria-hidden="true"><use href="#i-t2"/></svg></button><b>Panel diletakkan</b><p>Tiap panel ditumpu di kedua ujung, dirapatkan lewat sisi lidah dan alurnya.</p></li>
+     <li data-tl><button type="button" class="tl-ic" aria-label="Langkah 3: Celah dikunci"><svg aria-hidden="true"><use href="#i-t3"/></svg></button><b>Celah dikunci</b><p>Celah antar panel diisi mortar grouting dan besi pengikat sesuai gambar pabrik.</p></li>
+     <li data-tl><button type="button" class="tl-ic" aria-label="Langkah 4: Siap finishing"><svg aria-hidden="true"><use href="#i-t4"/></svg></button><b>Siap finishing</b><p>Permukaan diratakan, lanjut pasang keramik atau lantai pilihanmu.</p></li>
     </ol>
    </div>
   </div>
-  <div class="shh" id="shh" role="status" aria-live="polite"><span class="shh-ic" aria-hidden="true"><i class="shh-w"><svg viewBox="0 0 24 24"><path class="whl" d="M11 6h2v6h-2z"/><path d="M12 22c3.86 0 7-3.14 7-7V9c0-3.86-3.14-7-7-7S5 5.14 5 9v6c0 3.86 3.14 7 7 7M7 9c0-2.76 2.24-5 5-5s5 2.24 5 5v6c0 2.76-2.24 5-5 5s-5-2.24-5-5z"/></svg></i><i class="shh-h"><svg aria-hidden="true"><use href="#i-swipe"/></svg></i></span><span class="shh-t"><b><span class="d">Scroll ke bawah</span><span class="m">Usap layar ke atas</span></b><small><span class="d">untuk lanjut ke langkah berikutnya</span><span class="m">bukan geser ke samping</span></small></span></div>
  </div>
 </section>
 
@@ -1425,9 +1427,12 @@ try{if(c.saveData&&!q)throw 0;var t=document.createElement('canvas'),g=t.getCont
  var shEl=document.getElementById('shh'),shLast=performance.now(),shOn=false;
  function shSet(o){if(!shEl||o===shOn)return;shOn=o;shEl.classList.toggle('on',o);if(!o)shEl.classList.remove('nudge')}
  function shNudge(){if(!shEl)return;shLast=performance.now()-9999;shSet(true);shEl.classList.remove('nudge');void shEl.offsetWidth;shEl.classList.add('nudge')}
- if(tlEl){var tx0=0,ty0=0,tsw=false;tlEl.addEventListener('touchstart',function(e){var q=e.touches[0];tx0=q.clientX;ty0=q.clientY;tsw=false},{passive:true});
-  tlEl.addEventListener('touchmove',function(e){if(tsw)return;var q=e.touches[0],dx=Math.abs(q.clientX-tx0),dy=Math.abs(q.clientY-ty0);if(dx>26&&dx>dy*1.3&&(window.PL_pp||0)<.97){tsw=true;shNudge()}},{passive:true});
-  tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.5&&Math.abs(e.deltaX)>8&&(window.PL_pp||0)<.97)shNudge()},{passive:true})}
+ /* timeline pasang: bisa digulir, digeser ke samping, atau ketuk ikon langkahnya */
+ function tlGo(k){if(!tlEl)return;k=Math.max(0,Math.min(tlI.length-1,k));var t=tlEl.getBoundingClientRect().top+scrollY,h=tlEl.offsetHeight-innerHeight,y=Math.round(t+h*k/(tlI.length-1));if(window.PL_to)PL_to(y);else scrollTo({top:y,behavior:'smooth'})}
+ tlI.forEach(function(li,k){li.addEventListener('click',function(){tlGo(k)})});
+ if(tlEl){var tx0=0,ty0=0,tst=0;tlEl.addEventListener('touchstart',function(e){var q=e.touches[0];tx0=q.clientX;ty0=q.clientY;tst=1},{passive:true});
+  tlEl.addEventListener('touchend',function(e){if(!tst)return;tst=0;var q=e.changedTouches[0],dx=q.clientX-tx0,dy=q.clientY-ty0;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3)tlGo(Math.max(0,tlOn)+(dx<0?1:-1))},{passive:true});
+  var wx=0,wT=0;tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5)return;var n=performance.now();if(n-wT<700)return;wx+=e.deltaX;if(Math.abs(wx)>40){wT=n;tlGo(Math.max(0,tlOn)+(wx>0?1:-1));wx=0}},{passive:true})}
  /* peta kontak: dimuat saat mendekat, bisa ganti kantor / pabrik */
  (function(){var mp=document.getElementById('map');if(!mp)return;var fr=mp.querySelector('iframe'),op=mp.querySelector('.open');
   function load(){if(fr.dataset.src){fr.addEventListener('load',function(){mp.classList.add('on')},{once:true});fr.src=fr.dataset.src;fr.removeAttribute('data-src')}}
