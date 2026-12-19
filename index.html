@@ -916,8 +916,9 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
 .tl-t p{margin-top:6px;font-size:15px;line-height:1.55;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.tl-t li{transition:none}}
 /* HP/sentuh: FAQ sampai footer satu zona gulir bebas (tidak dipaksa berhenti per section) */
-.snapt{position:absolute;left:0;top:0;width:1px;height:0;opacity:0;pointer-events:none;scroll-snap-align:start;scroll-snap-stop:normal}
-#faq,.kontak,.foot{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+html.sfree{scroll-snap-type:none!important}
+.kontak,.foot{scroll-snap-align:none!important;scroll-snap-stop:normal!important}
+#faq{scroll-snap-align:start!important;scroll-snap-stop:normal!important}
 /* HP: Keunggulan dipadatkan supaya teks tidak di-zoom kecil */
 @media (max-width:900px){
  .t-f .wt.vs{margin-top:18px;gap:14px}
@@ -982,6 +983,7 @@ html.t-f::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--br) 22%,var
 /* ikon timeline = tombol langkah */
 button.tl-ic{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
 .tl-t li{cursor:pointer}
+@media (max-width:900px){.t-f #faq{padding-bottom:32px!important}.kontak{padding-top:20px}.kt-g{padding-top:16px}}
 /* preloader: halaman dikunci */
 html.prelock,html.prelock body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:900px){
@@ -2032,8 +2034,8 @@ if(de.classList.contains('pg-in')){document.readyState==='loading'?addEventListe
 addEventListener('pageshow',function(e){if(e.persisted)de.classList.remove('pg-out','pg-in','pg-go')});
 /* kembali dari kalkulator: buka lagi di posisi terakhir */try{var yy=sessionStorage.getItem('pl-y');if(yy!==null&&de.classList.contains('pg-in')){sessionStorage.removeItem('pl-y');if('scrollRestoration' in history)history.scrollRestoration='manual';var ry=function(){var ss=de.style.scrollSnapType;de.style.scrollSnapType='none';var tg=document.getElementById(yy);if(tg)scrollTo(0,tg.getBoundingClientRect().top+scrollY);requestAnimationFrame(function(){de.style.scrollSnapType=ss})};document.readyState==='loading'?addEventListener('DOMContentLoaded',ry):ry()}}catch(x){}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-pg]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target==='_blank')return;try{if(/kalkulator/.test(a.getAttribute('href'))){var mid=scrollY+innerHeight*.5,sid='';[].forEach.call(document.querySelectorAll('main>section[id],section.kontak[id]'),function(x){if(x.getBoundingClientRect().top+scrollY<=mid)sid=x.id});sessionStorage.setItem('pl-y',sid)}}catch(x){}if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;e.preventDefault();try{sessionStorage.setItem('pl-pg','1')}catch(x){}de.classList.add('pg-out');setTimeout(function(){location.href=a.href},500)});
-/* zona gulir bebas FAQ→footer: satu area snap yang lebih tinggi dari layar */
-(function(){var f=document.getElementById('faq');if(!f)return;var m=document.createElement('i');m.className='snapt';m.setAttribute('aria-hidden','true');document.body.appendChild(m);function up(){var t=f.getBoundingClientRect().top+scrollY,ft=document.querySelector('.foot'),h=(ft?ft.getBoundingClientRect().bottom+scrollY:t+f.offsetHeight)-t;m.style.top=t+'px';m.style.height=Math.max(h,innerHeight+1)+'px'}up();addEventListener('load',up);addEventListener('resize',up);if(window.ResizeObserver)new ResizeObserver(up).observe(document.querySelector('main'))})();
+/* zona gulir bebas FAQ→footer: snap dimatikan selama berada di FAQ ke bawah */
+(function(){var f=document.getElementById('faq');if(!f)return;var on=false,q=0;function chk(){q=0;var t=f.getBoundingClientRect().top+scrollY,v=scrollY>=t-2;if(v!==on){on=v;document.documentElement.classList.toggle('sfree',v)}}addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(chk)},{passive:true});chk()})();
 })();</script>
 </body>
 </html>
