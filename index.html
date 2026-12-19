@@ -972,6 +972,13 @@ html.t-f::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--br) 22%,var
  .svc b{font-size:14.5px}.svc small{font-size:12.5px;margin-top:2px}
 }
 .no3d .svc{position:static;translate:none;margin:20px auto 0;width:auto}
+/* HP: kartu survei mungil, maks 2 baris tiap teks, tidak menutupi 3D */
+@media (max-width:900px){
+ .svc{top:calc(84px + env(safe-area-inset-top));width:min(300px,calc(100% - 32px));max-width:none;padding:7px 12px 7px 7px;gap:9px;border-radius:12px;box-shadow:0 0 0 1px var(--line),0 8px 22px rgba(10,30,20,.12)}
+ .svc i{width:30px;height:30px;border-radius:9px}.svc i svg{width:17px;height:17px}
+ .svc b{font-size:12.5px;line-height:1.25}.svc small{font-size:11px;line-height:1.3;margin-top:1px}
+ .svc b,.svc small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+}
 /* preloader: halaman dikunci */
 html.prelock,html.prelock body{overflow:hidden;overscroll-behavior:none}
 @media (max-width:900px){
