@@ -1975,10 +1975,11 @@ const KEYS=['hero','banding','isi','ukuran','pasang','penutup'],NK=KEYS.length-1
 const beats=KEYS.map(k=>document.querySelector(`[data-k="${k}"]`));
 const steps=[...document.querySelectorAll('[data-step]')];
 
-window.PL_remeasure=()=>measure();let MOBL=false,vw=1,vh=1,anc=[],geo=[],dirty=true,MOY=[],MK=[],CT=[],FX=[],FW=[],SX=[],DOY=[],DH=[];
+window.PL_remeasure=()=>measure();let GAL=null,MOBL=false,vw=1,vh=1,anc=[],geo=[],dirty=true,MOY=[],MK=[],CT=[],FX=[],FW=[],SX=[],DOY=[],DH=[];
 function measure(){MOBL=matchMedia(PL_MQ).matches;vw=cv.clientWidth||innerWidth;vh=innerHeight;R.setSize(vw,vh,false);cam.aspect=vw/vh;
   const y=window.PL_sy?PL_sy():scrollY;
   geo=beats.map(b=>{const r=b.getBoundingClientRect();return{top:r.top+y,h:b.offsetHeight}});
+  {const g=document.getElementById('proyek');if(g){const r=g.getBoundingClientRect();GAL={top:r.top+y,h:g.offsetHeight}}}
   anc=geo.map(g=>g.top+g.h/2-vh/2);
   /* HP: 3D ditaruh di ruang kosong antara header dan blok teks, diperkecil kalau ruangnya sempit */
   const hdr=document.getElementById('top').offsetHeight||64;
@@ -2078,6 +2079,8 @@ function frame(now,sy){
   /* bagian aktif = bagian 3D yang menempati tengah layar; 3D berpindah sendiri dengan pegas halus */
   let tgt=0,vis=false;const mid=sy+vh*.5;
   for(let i=0;i<geo.length;i++){const g=geo[i];if(g.top<=mid)tgt=i;if(g.top<sy+vh&&g.top+g.h>sy)vis=true}
+  /* galeri (latar solid menutupi 3D): pose produk disiapkan di belakangnya, rumah sudah pergi */
+  if(GAL&&tgt===4&&GAL.top<=mid){tgt=5;if(!jPh&&GAL.top<=sy+2&&GAL.top+GAL.h>=sy+vh-2){u=5;uv=0}}
   if(fst||performance.now()<fstT){fst=false;u=tgt;uv=0}/* kembali dari kalkulator: langsung di pose section terakhir */
   if(RM){u=tgt;uv=0}else if(jPh){if(jPh===1){jA=Math.max(0,jA-rdt/.24);if(jA===0){u=jT;uv=0;jPh=2;jS=now}}else{u=jT;uv=0;if(jPh===2&&(Math.abs(sy-jY)<4||now-jS>1500))jPh=3;if(jPh===3){jA=Math.min(1,jA+rdt/.65);if(jA===1)jPh=0}}}else{const sl=Math.max(tgt,u)>3.02&&Math.min(tgt,u)>2.98,k=sl?5:15,c=sl?4.5:7.6;/* semua perpindahan yang menyentuh cara pasang pelan, dari atas maupun dari bawah */uv+=((tgt-u)*k-uv*c)*dt;u+=uv*dt;if(Math.abs(tgt-u)<.0005&&Math.abs(uv)<.0005){u=tgt;uv=0}}
   u=clamp(u,0,NK);
@@ -2136,7 +2139,7 @@ function frame(now,sy){
    asm.visible=aw<.999;cols.forEach(c=>c.scale.y=1);wb.scale.y=wr.scale.y=stair.scale.y=1;stub.forEach(c=>c.visible=true);stubSet(1-sm(clamp((s-.59)/.7)));
    shl.visible=s<1.6;if(shl.visible)shP.forEach(g=>shSet(g,sm(clamp((s-.45-g.userData.dl)/.7))));beams.forEach(b=>b.position.y=H);others.forEach(o=>{o.position.y=H;o.rotation.z=0;o.visible=true});asm.position.set(-aw*90,0,-aw*600);hero.visible=true;
    const ang=s*.05-.08,dx=ph.c[0]-ph.t[0],dz=ph.c[2]-ph.t[2],ca=Math.cos(ang),sa=Math.sin(ang),hx=ph.t[0]+dx*ca-dz*sa,hz=ph.t[2]+dx*sa+dz*ca;
-   /* close-up lantai 2 (saat logo) -> mundur ke rumah utuh */const zk=MOBL?.64:.52,ty=mix(H+11,ph.t[1],zo),tx=ph.t[0]+(MOBL?(1-zo)*6:0),tz=ph.t[2],kz=mix(zk,1,zo),cx=tx+(hx-ph.t[0])*kz,cy=ty+(ph.c[1]-ph.t[1])*kz,cz=tz+(hz-ph.t[2])*kz;C.set(mix(cx,C.x,go),mix(cy,C.y,go),mix(cz,C.z,go));TG.set(mix(tx,TG.x,go),mix(ty,TG.y,go),mix(tz,TG.z,go));fov=mix(ph.f,fov,go);ox=mix(0,ox,go);oy=mix(ph.oy,oy,go);
+   /* close-up lantai 2 (saat logo) -> mundur ke rumah utuh */const zk=MOBL?.95:.85,ty=mix(H+11,ph.t[1],zo),tx=ph.t[0]+(MOBL?(1-zo)*6:0),tz=ph.t[2],kz=mix(zk,1,zo),cx=tx+(hx-ph.t[0])*kz,cy=ty+(ph.c[1]-ph.t[1])*kz,cz=tz+(hz-ph.t[2])*kz;C.set(mix(cx,C.x,go),mix(cy,C.y,go),mix(cz,C.z,go));TG.set(mix(tx,TG.x,go),mix(ty,TG.y,go),mix(tz,TG.z,go));fov=mix(ph.f,fov,go);/* close-up: rumah di kiri bawah logo */ox=mix(mix(MOBL?.06:-.15,0,zo),ox,go);oy=mix(mix(MOBL?-.2:-.2,ph.oy,zo),oy,go);
    P.set(mix(0,P.x,go),mix(HY+lift*7,P.y,go),mix(lift*2.5,P.z,go));Rr.set(mix(lift*.1,Rr.x,go),mix(lift*.3,Rr.y,go),mix(0,Rr.z,go));
    const pul=(.55+.45*Math.sin(s*5.4))*sm(clamp((s-1.2)/.4))*gl,pp2=V[vi].userData.parts;for(const m of pp2.cmats){m.emissive.setHex(0x0D7D3E);m.emissiveIntensity=pul*.55}pp2.edges.material.color.setHex(0x16B85A);pp2.edges.material.opacity=pul;
   }
