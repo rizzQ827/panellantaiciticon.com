@@ -4,11 +4,12 @@
 <script>try{if(sessionStorage.getItem('pl-pg')){sessionStorage.removeItem('pl-pg');document.documentElement.classList.add('pg-in')}}catch(e){}</script>
 <script>document.documentElement.classList.add('t-f');addEventListener('DOMContentLoaded',function(){var i=document.querySelector('.top img');if(i)i.src='/assets/images/citicon-logo.svg'})</script>
 <meta charset="utf-8">
-<!-- Google tag (gtag.js): dimuat setelah interaksi pertama atau 3 detik, supaya halaman tetap cepat; event antre di dataLayer -->
+<!-- Google tag (gtag.js) untuk GA4 + Google Ads: dimuat setelah interaksi pertama atau 3 detik supaya halaman tetap cepat (event antre di dataLayer). Pengunjung dari iklan (ada gclid/gbraid/wbraid) dimuat langsung supaya klik iklannya tercatat. -->
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
-gtag('js',new Date());gtag('config','G-QL1C85510P');
+gtag('js',new Date());gtag('config','G-QL1C85510P');gtag('config','AW-18644449034');
 (function(){var d=0;function g(){if(d)return;d=1;var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=G-QL1C85510P';document.head.appendChild(s)}
+if(/[?&](gclid|gbraid|wbraid)=/.test(location.search))g();
 ['pointerdown','keydown','touchstart','wheel','scroll'].forEach(function(e){addEventListener(e,g,{once:true,passive:true})});addEventListener('load',function(){setTimeout(g,3000)})})();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -225,7 +226,7 @@ html.pg-in.pg-go .pgv img{opacity:0;transform:translate3d(0,-24px,0);transition:
   wa.dataset.msg=n?'Halo, saya mau tanya harga panel lantai Citicon. Ukuran lantai '+nf(W,1)+' × '+nf(D,1)+' m (sekitar '+nf(L,1)+' m²), panel panjang '+nf(P,2)+' m tebal 125 mm, perkiraan '+nf(n)+' biji. Lokasi proyek di …':'Halo, saya mau tanya harga panel lantai Citicon. Luas lantai sekitar … m², lokasi proyek di …';
  }
  pr.addEventListener('input',calc);lr.addEventListener('input',calc);calc();
- wa.addEventListener('click',function(e){e.preventDefault();var u='https://wa.me/'+WA+'?text='+encodeURIComponent(wa.dataset.msg);var w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=u;try{if(typeof gtag==='function')gtag('event','klik_wa',{sumber:'kalkulator'})}catch(x){}});
+ wa.addEventListener('click',function(e){e.preventDefault();var u='https://wa.me/'+WA+'?text='+encodeURIComponent(wa.dataset.msg);try{if(typeof gtag==='function'){gtag('event','klik_wa',{sumber:'kalkulator'});gtag('event','conversion',{send_to:'AW-18644449034/luJKCKfgwtAdEIrurrpF'})}}catch(x){}var w=window.open(u,'_blank');if(w){try{w.opener=null}catch(x){}}else location.href=u});
 })();
 </script>
 <div class="pgv" aria-hidden="true"><img src="/assets/images/citicon-logo-white.svg" alt="" width="210" height="52"></div>
